@@ -44,7 +44,7 @@ void main() {
   test('an export counts as the core action, valid in the dictionary', () {
     Rating.stickerExported();
     expect(sent.map((s) => s.$1), contains('core_action'));
-    for (final (event, props) in sent) {
+    for (final (event, _) in sent) {
       expect(appDictionary.events.containsKey(event), isTrue, reason: event);
     }
     expect(sent.firstWhere((s) => s.$1 == 'core_action').$2, {
