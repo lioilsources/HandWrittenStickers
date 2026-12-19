@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ol1n_liveops/ol1n_liveops.dart';
 import 'package:ol1n_telemetry/ol1n_telemetry.dart';
 
 import '../l10n/l10n.dart';
@@ -104,6 +105,7 @@ Future<bool?> showPaywall(
 }) async {
   final props = {'pack': _packValue(pack.id), 'source': source};
   final flow = Telemetry.flow('paywall', props, () => props);
+  Ol1nLiveOps.paywallView();
   final owned = await showModalBottomSheet<bool>(
     context: context,
     isScrollControlled: true,
@@ -116,6 +118,8 @@ Future<bool?> showPaywall(
     ),
   );
   flow.end(owned == true ? 'ok' : 'cancel', props);
+  // No rating prompt right after a paywall closed without a purchase.
+  if (owned != true) Ol1nLiveOps.paywallClosed();
   return owned;
 }
 

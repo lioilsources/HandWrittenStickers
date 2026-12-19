@@ -271,4 +271,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get statsToggleSubtitle =>
       'Which screens and features get used, so the app can get better. Never what you type, no account, no identifier.';
+
+  @override
+  String get rateApp => 'Rate the app';
 }

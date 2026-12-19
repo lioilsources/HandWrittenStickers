@@ -276,5 +276,10 @@ final appDictionary = TelemetryDictionary(
       'from': const EnumProp({'packs', 'paywall'}),
       'owned': const IntProp(100),
     },
+    // Rating prompt and main action, sent by ol1n_liveops (lib/services/rating.dart).
+    ...TelemetryDictionary.liveOps(
+      coreActions: {'sticker_exported'},
+      moments: {'sticker_exported'},
+    ),
   },
 );

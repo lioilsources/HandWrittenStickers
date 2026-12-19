@@ -125,6 +125,9 @@ and on day 1, 2, 7 and 30.
 | `start` | enum | `cold`, `resume` |
 | `session_band_first` | bool | the first session of this install in its `session_band` |
 | `days_band_first` | bool | the first session of this install in its `days_band` |
+| `day_first` | bool | the first `app_open` of this device on this local calendar day |
+| `week_first` | bool | the first `app_open` of this device in this week (Monday start) |
+| `month_first` | bool | the first `app_open` of this device in this calendar month |
 | `campaign` | campaign | optional; QR campaign of a new install, `^[a-z0-9-]{1,24}$` |
 
 ### `screen_view`
@@ -298,6 +301,35 @@ where.
 |---|---|---|
 | `from` | enum | `packs`, `paywall` |
 | `owned` | int | packs owned after the restore |
+
+### `core_action`
+
+The main action of the app happened: a sticker was saved or shared
+(`ol1n_liveops`). Answers: how often people get to the point of the app; it
+also feeds the rating rules.
+
+| Property | Type | Values |
+|---|---|---|
+| `action` | enum | `sticker_exported` |
+
+### `paywall_view`
+
+A paywall was shown (`ol1n_liveops`; the rating prompt waits after a paywall
+closed without a purchase). No properties.
+
+### `review_requested`
+
+The native store rating dialog was asked for after a successful export.
+Whether it actually showed is up to the system. Answers: how often the
+prompt fires.
+
+| Property | Type | Values |
+|---|---|---|
+| `moment` | enum | `sticker_exported` |
+
+### `store_review_link`
+
+"Rate the app" in the about sheet opened the store page. No properties.
 
 ## Reading the data
 
