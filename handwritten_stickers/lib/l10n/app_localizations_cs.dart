@@ -272,4 +272,7 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get statsToggleSubtitle =>
       'Které obrazovky a funkce se používají, aby se aplikace mohla zlepšovat. Nikdy to, co napíšeš, bez účtu a bez identifikátoru.';
+
+  @override
+  String get rateApp => 'Ohodnotit appku';
 }

@@ -11,6 +11,7 @@ import 'screens/home_screen.dart';
 import 'services/entitlement_service.dart';
 import 'services/font_licenses.dart';
 import 'services/preset_store.dart';
+import 'services/rating.dart';
 import 'telemetry/telemetry_dictionary.dart';
 
 void main() {
@@ -20,8 +21,9 @@ void main() {
   runApp(const HandwrittenStickersApp());
 }
 
-/// Anonymous usage statistics (`docs/telemetry.md`). Without
-/// `TELEMETRY_KEY` and `TELEMETRY_HOST` this records and sends nothing.
+/// Anonymous usage statistics (`docs/telemetry.md`), then the rating
+/// prompt. Without `TELEMETRY_KEY` and `TELEMETRY_HOST` statistics record
+/// and send nothing.
 Future<void> _startTelemetry() async {
   if (kIsWeb) return;
   final Directory dir;
@@ -49,6 +51,7 @@ Future<void> _startTelemetry() async {
       EntitlementService.cacheFile,
     ].any((f) => File('${dir.path}${Platform.pathSeparator}$f').existsSync()),
   );
+  await Rating.start('${dir.path}${Platform.pathSeparator}liveops');
 }
 
 class HandwrittenStickersApp extends StatelessWidget {

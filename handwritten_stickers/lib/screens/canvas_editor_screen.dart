@@ -16,6 +16,7 @@ import '../services/glyph_loader.dart';
 import '../services/glyph_renderer.dart';
 import '../services/image_exporter.dart';
 import '../services/preset_store.dart';
+import '../services/rating.dart';
 import '../telemetry/telemetry_dictionary.dart';
 import '../widgets/emoji_picker.dart';
 import '../widgets/emoji_sticker.dart';
@@ -563,9 +564,11 @@ class _CanvasEditorScreenState extends State<CanvasEditorScreen> {
     } else if (success) {
       flow.end('ok', end);
       Telemetry.activation();
+      Rating.stickerExported();
     } else {
       flow.end('error', end);
       Telemetry.errorShown('save');
+      Rating.exportFailed();
     }
     if (!mounted || success == null) return;
 
@@ -606,11 +609,13 @@ class _CanvasEditorScreenState extends State<CanvasEditorScreen> {
       } else {
         flow.end('ok', end);
         Telemetry.activation();
+        Rating.stickerExported();
       }
     } catch (e) {
       debugPrint('CanvasEditor: share failed ($e)');
       flow.end('error', end);
       Telemetry.errorShown('share');
+      Rating.exportFailed();
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
@@ -628,12 +633,9 @@ class _CanvasEditorScreenState extends State<CanvasEditorScreen> {
     );
   }
 
-  /// Licences, plus the statistics switch when the build can send any.
+  /// Licences, Rate the app, and the statistics switch when the build can
+  /// send any.
   void _openAbout() {
-    if (!Telemetry.isConfigured) {
-      _openLicences();
-      return;
-    }
     showModalBottomSheet<void>(
       context: context,
       showDragHandle: true,
@@ -653,17 +655,27 @@ class _CanvasEditorScreenState extends State<CanvasEditorScreen> {
                     _openLicences();
                   },
                 ),
-                SwitchListTile(
-                  key: const ValueKey('about-stats'),
-                  secondary: const Icon(Icons.insights_outlined),
-                  title: Text(l10n.statsToggle),
-                  subtitle: Text(l10n.statsToggleSubtitle),
-                  value: Telemetry.isEnabled,
-                  onChanged: (on) async {
-                    await Telemetry.setEnabled(on);
-                    setSheetState(() {});
+                ListTile(
+                  key: const ValueKey('about-rate'),
+                  leading: const Icon(Icons.star_outline),
+                  title: Text(l10n.rateApp),
+                  onTap: () {
+                    Navigator.pop(context);
+                    Rating.openStorePage();
                   },
                 ),
+                if (Telemetry.isConfigured)
+                  SwitchListTile(
+                    key: const ValueKey('about-stats'),
+                    secondary: const Icon(Icons.insights_outlined),
+                    title: Text(l10n.statsToggle),
+                    subtitle: Text(l10n.statsToggleSubtitle),
+                    value: Telemetry.isEnabled,
+                    onChanged: (on) async {
+                      await Telemetry.setEnabled(on);
+                      setSheetState(() {});
+                    },
+                  ),
               ],
             );
           },
