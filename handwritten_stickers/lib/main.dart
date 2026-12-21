@@ -10,6 +10,7 @@ import 'l10n/l10n.dart';
 import 'screens/home_screen.dart';
 import 'services/entitlement_service.dart';
 import 'services/font_licenses.dart';
+import 'services/pass_access.dart';
 import 'services/preset_store.dart';
 import 'services/rating.dart';
 import 'telemetry/telemetry_dictionary.dart';
@@ -18,6 +19,7 @@ void main() {
   WidgetsFlutterBinding.ensureInitialized();
   FontLicenses.register();
   unawaited(_startTelemetry());
+  unawaited(PassAccess.init());
   runApp(const HandwrittenStickersApp());
 }
 

@@ -8,6 +8,7 @@ import 'package:path_provider/path_provider.dart';
 import '../models/content_pack.dart';
 import '../models/glyph_sheet.dart';
 import '../models/preset.dart';
+import 'pass_access.dart';
 import 'purchases/purchase_backend.dart';
 import 'purchases/store_purchase_backend.dart';
 
@@ -99,7 +100,9 @@ class EntitlementService extends ChangeNotifier {
     final hasStore =
         !kIsWeb && (Platform.isIOS || Platform.isAndroid || Platform.isMacOS);
     if (testing || !hasStore) return EntitlementService.unlocked();
-    return EntitlementService(backend: StorePurchaseBackend());
+    return PassAccess.attach(
+      EntitlementService(backend: StorePurchaseBackend()),
+    );
   }
 
   /// Prices of the fake store, close to the real ones.
@@ -147,8 +150,28 @@ class EntitlementService extends ChangeNotifier {
     notifyListeners();
   }
 
+  ValueListenable<bool>? _pass;
+  Future<void> Function()? _restorePass;
+
+  /// The user owns Ol1n Pass, which unlocks every pack while it lasts.
+  /// Never cached here: the Pass package keeps its own cache, and a refunded
+  /// Pass takes the packs back.
+  bool get hasPass => _pass?.value ?? false;
+
+  /// Makes Ol1n Pass a second way to own every pack, and [restore] part of
+  /// "Restore purchases".
+  void attachPass(
+    ValueListenable<bool> hasPass, {
+    Future<void> Function()? restore,
+  }) {
+    _pass?.removeListener(notifyListeners);
+    _pass = hasPass..addListener(notifyListeners);
+    _restorePass = restore;
+    notifyListeners();
+  }
+
   bool ownsPack(String? packId) {
-    if (packId == null || _unlockAll) return true;
+    if (packId == null || _unlockAll || hasPass) return true;
     if (_owned.contains(packId)) return true;
     final all = _packs.all;
     return all != null && _owned.contains(all.id);
@@ -199,6 +222,11 @@ class EntitlementService extends ChangeNotifier {
   /// "Restore purchases" button. Apple requires it; never call it
   /// unprompted, it can ask for the Apple ID password.
   Future<void> restore() async {
+    try {
+      await _restorePass?.call();
+    } catch (e) {
+      debugPrint('Entitlements: Pass restore failed ($e)');
+    }
     try {
       await _backend.restore();
     } catch (e) {
@@ -269,6 +297,7 @@ class EntitlementService extends ChangeNotifier {
 
   @override
   void dispose() {
+    _pass?.removeListener(notifyListeners);
     _subscription?.cancel();
     _backend.dispose();
     super.dispose();

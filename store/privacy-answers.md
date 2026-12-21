@@ -85,6 +85,24 @@ are Google Play Billing's data, not ours), messages, photos and videos (the
 app only adds the sticker to the gallery when asked and never reads it), files
 and docs, contacts, web browsing, device or other IDs.
 
+## From the first build with Ol1n Pass
+
+A build with `RC_IOS_KEY` / `RC_ANDROID_KEY` talks to RevenueCat (a service
+provider checking purchases) under a random Pass ID kept in the device
+keychain (iOS) or shared with other Ol1n apps on the device. Add, keep the
+rest:
+
+- **App Store → App Privacy:** Identifiers → **User ID** and Purchases →
+  **Purchase History**, both **linked to the user**, not tracking, purpose
+  **App Functionality**.
+- **Google Play → Data safety:** Personal info → **User IDs** and Financial
+  info → **Purchase history**, collected, not shared (processor), required,
+  purpose **App functionality**. Deletion requests: **Yes**, by email to
+  `business@olin.now`.
+
+The Firebase tester APK and the desktop builds have no Pass key, so they
+send none of this.
+
 ## Places outside this repository
 
 - App Store Connect → App Privacy: the answers above.
