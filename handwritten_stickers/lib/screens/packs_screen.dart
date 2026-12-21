@@ -8,6 +8,7 @@ import '../models/glyph_sheet.dart';
 import '../models/preset.dart';
 import '../services/entitlement_service.dart';
 import '../services/glyph_loader.dart';
+import '../services/pass_access.dart';
 import '../widgets/paywall_sheet.dart';
 import '../widgets/sheet_sample.dart';
 
@@ -50,6 +51,7 @@ class PacksScreen extends StatelessWidget {
       appBar: AppBar(
         title: Text(l10n.packs),
         actions: [
+          PassButton(entitlements: entitlements),
           TextButton(
             key: const ValueKey('packs-restore'),
             onPressed: () async {

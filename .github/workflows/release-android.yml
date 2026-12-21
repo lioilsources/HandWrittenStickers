@@ -64,7 +64,7 @@ jobs:
 
       - name: Build release AAB
         working-directory: handwritten_stickers
-        run: flutter build appbundle --release --dart-define=TELEMETRY_KEY=${{ secrets.TELEMETRY_KEY }} --dart-define=TELEMETRY_HOST=${{ secrets.TELEMETRY_HOST }}
+        run: flutter build appbundle --release --dart-define=RC_ANDROID_KEY=${{ secrets.RC_ANDROID_KEY }} --dart-define=TELEMETRY_KEY=${{ secrets.TELEMETRY_KEY }} --dart-define=TELEMETRY_HOST=${{ secrets.TELEMETRY_HOST }}
 
       - name: Build release APK
         working-directory: handwritten_stickers

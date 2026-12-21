@@ -41,6 +41,13 @@ dependencies:
   image: ^4.9.2
   file_picker: ^13.0.0
   in_app_purchase: ^3.3.1
+  # Ol1n Pass: one purchase that unlocks every Ol1n app. On when the build
+  # has the RevenueCat keys, see lib/services/pass_access.dart.
+  ol1n_pass:
+    git:
+      url: https://github.com/lioilsources/Pass.git
+      ref: e50d21dd253cafd61998246baf609991531e6b17
+      path: ol1n_pass
   ol1n_telemetry:
     git:
       url: https://github.com/lioilsources/Ol1nTelemetry.git
@@ -49,6 +56,14 @@ dependencies:
     git:
       url: https://github.com/lioilsources/ol1n_liveops.git
       ref: v0.1.0
+
+dependency_overrides:
+  # ol1n_pass needs secure storage on iOS only; keep the native desktop
+  # implementations (libsecret on Linux) out of the desktop builds.
+  flutter_secure_storage_linux:
+    path: packages/flutter_secure_storage_stub_linux
+  flutter_secure_storage_windows:
+    path: packages/flutter_secure_storage_stub_windows
 
 dev_dependencies:
   flutter_test:

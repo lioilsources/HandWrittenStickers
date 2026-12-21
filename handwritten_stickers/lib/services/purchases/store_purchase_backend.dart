@@ -40,6 +40,8 @@ class StorePurchaseBackend extends PurchaseBackend {
 
   Future<void> _onPurchases(List<PurchaseDetails> purchases) async {
     for (final p in purchases) {
+      // Ol1n Pass belongs to RevenueCat, which finishes its transactions.
+      if (isPassProduct(p.productID)) continue;
       final kind = switch (p.status) {
         PurchaseStatus.purchased ||
         PurchaseStatus.restored => PurchaseEventKind.owned,
@@ -59,6 +61,9 @@ class StorePurchaseBackend extends PurchaseBackend {
       }
     }
   }
+
+  static bool isPassProduct(String id) =>
+      id.startsWith('com.ol1n.pass.') || id.startsWith('pass_');
 
   String _storeId(String appId) {
     final id = _lowercaseIds ? appId.toLowerCase() : appId;
