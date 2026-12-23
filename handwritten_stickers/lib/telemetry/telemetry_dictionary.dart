@@ -2,7 +2,7 @@ import 'package:ol1n_telemetry/ol1n_telemetry.dart';
 
 /// The app version this build reports; `test/telemetry_test.dart` keeps it
 /// equal to `version:` in `pubspec.yaml`.
-const kAppVersion = '1.0.1';
+const kAppVersion = '1.1.0';
 
 /// Id of the app at the collector (`apps.yaml` in StoreMetrics).
 const kTelemetryApp = 'handwrittenstickers';
