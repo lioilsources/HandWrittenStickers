@@ -127,7 +127,7 @@ Náhledy: [rukopis](glyph_sheets_handwriting.png), [kaligrafie](glyph_sheets_cal
 - [ ] **T16 Produkty v obchodech**: Paid Apps smlouva, daně a banka
   v App Store Connect; 7 non-consumable produktů
   `com.ol1n.handwrittenStickers.pack.{handwriting,calligraphy,poster,kids,materials,presets,all}`
-  (balíčky tier 0,99 USD, `all` 99 Kč ručně pro CZ / ~3,99 USD jinde),
+  (balíčky tier 0,99 USD, `all` 4,99 USD, v ČR 129 Kč),
   stejné produkty v Play Console, sandbox testeři. Do té doby release build
   ukazuje u balíčků „Zatím není v prodeji“ a placený obsah jen v náhledu.
   Podrobnosti: [PRESETS_MONETIZATION_PLAN.md](PRESETS_MONETIZATION_PLAN.md).

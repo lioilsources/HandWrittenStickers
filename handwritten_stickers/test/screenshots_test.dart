@@ -246,7 +246,7 @@ void main() {
         FakePurchaseBackend(
           prices: {
             for (final e in EntitlementService.fakePrices.entries)
-              e.key: _t(e.value, e.key.endsWith('.all') ? r'$3.99' : r'$0.99'),
+              e.key: _t(e.value, e.key.endsWith('.all') ? r'$4.99' : r'$0.99'),
           },
         ),
       ),

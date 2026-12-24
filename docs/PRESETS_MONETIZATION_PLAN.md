@@ -235,8 +235,8 @@ stejném duchu, až jich bude víc než jedna sada. Teď jsou všechna emoji
 zdarma.
 
 Ceny: balíček = nejnižší Apple tier (0,99 USD, v ČR ~25 Kč), Komplet =
-100 Kč (v App Store Connect nastavit CZ cenu ručně na 99 Kč, ostatní měny
-nechat přepočítat z tieru ~3,99 USD). Kód cenu vždy čte z obchodu, nikde
+4,99 USD (úroveň „celá appka“, srovnáno 24. 12. 2026; v ČR 129 Kč, ostatní měny
+přepočte obchod). Kód cenu vždy čte z obchodu, nikde
 natvrdo. Komplet je samostatný non-consumable (Apple nepočítá slevu za už
 koupené balíčky), takže v paywallu se nabízí jen tomu, kdo nemá nic nebo
 jeden balíček; od dvou balíčků už by se nevyplatil.
@@ -310,7 +310,7 @@ je podstrčí.
 - `PaywallSheet` (`lib/widgets/paywall_sheet.dart`, `showModalBottomSheet`,
   `isScrollControlled`) pro **jeden balíček**: název, popis, řádek
   `sampleText` vyrenderovaný ve 3 sadách balíčku, seznam presetů, cena
-  z obchodu, tlačítka **Koupit za 25 Kč** / **Komplet za 99 Kč** (jen pokud
+  z obchodu, tlačítka **Koupit za 25 Kč** / **Komplet za 129 Kč** (jen pokud
   uživatel nevlastní ≥ 2 balíčky) / **Obnovit nákupy**, odkaz na privacy
   policy. Stavy: načítání produktu, chyba obchodu (SnackBar), zrušení (nic).
 - `SheetSelector` a řádek presetů: zámek na chipu u obsahu z nevlastněného
