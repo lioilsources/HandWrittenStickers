@@ -115,7 +115,7 @@ class EntitlementService extends ChangeNotifier {
     'com.ol1n.handwrittenStickers.pack.emoji_marker': '25 Kč',
     'com.ol1n.handwrittenStickers.pack.emoji_clay': '25 Kč',
     'com.ol1n.handwrittenStickers.pack.presets': '25 Kč',
-    'com.ol1n.handwrittenStickers.pack.all': '99 Kč',
+    'com.ol1n.handwrittenStickers.pack.all': '129 Kč',
   };
 
   bool get isInitialized => _initialized;

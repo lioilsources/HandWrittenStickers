@@ -188,7 +188,7 @@ ids, so Play sells the lowercase form (`com.ol1n.handwrittenstickers.pack.kids`)
 match `assets/packs/packs.json`. The limits here are kept short enough for
 both stores.
 
-Planned prices: 0.99 USD each (25 Kč), `all` 3.99 USD (99 Kč). The two emoji style packs (paper emoji stay free) were created on 2026-11-13: App Store Connect with texts, USD + CZK price and availability, Play active. They ship with the own emoji set (docs/EMOJI_SET_PLAN.md) from v1.0.10.
+Planned prices: 0.99 USD each (25 Kč), `all` 4.99 USD (129 Kč; tier 3 "whole app", decided 2026-12-24). The two emoji style packs (paper emoji stay free) were created on 2026-11-13: App Store Connect with texts, USD + CZK price and availability, Play active. They ship with the own emoji set (docs/EMOJI_SET_PLAN.md) from v1.0.10.
 
 | Product id | Name en (≤30) | Description en (≤45) | Name cs (≤30) | Description cs (≤45) |
 |---|---|---|---|---|
