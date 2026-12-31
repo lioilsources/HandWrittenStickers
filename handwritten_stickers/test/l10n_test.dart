@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:handwritten_stickers/l10n/content_language.dart';
 import 'package:handwritten_stickers/l10n/l10n.dart';
 import 'package:handwritten_stickers/models/content_pack.dart';
 import 'package:handwritten_stickers/models/glyph_sheet.dart';
@@ -25,15 +26,32 @@ void main() {
     expect(keys(arb('cs')), keys(arb('en')));
   });
 
-  test('Slovak devices get Czech, everyone else English', () {
+  test('the app follows the device language, English otherwise', () {
     const supported = AppLocalizations.supportedLocales;
-    expect(
-      resolveAppLocale(const Locale('cs', 'CZ'), supported).languageCode,
-      'cs',
-    );
-    expect(resolveAppLocale(const Locale('sk'), supported).languageCode, 'cs');
-    expect(resolveAppLocale(const Locale('de'), supported).languageCode, 'en');
-    expect(resolveAppLocale(null, supported).languageCode, 'en');
+    String tag(Locale? device) {
+      final l = resolveAppLocale(device, supported);
+      return contentLanguageOf(l);
+    }
+
+    expect(tag(const Locale('cs', 'CZ')), 'cs');
+    expect(tag(const Locale('sk')), 'sk');
+    expect(tag(const Locale('de', 'AT')), 'de');
+    expect(tag(const Locale('pt', 'BR')), 'pt-BR');
+    expect(tag(const Locale('pt', 'PT')), 'pt-PT');
+    expect(tag(const Locale('sw')), 'en');
+    expect(tag(null), 'en');
+  });
+
+  test('every language has the same strings as English', () {
+    final en = keys(arb('en'));
+    for (final locale in AppLocalizations.supportedLocales) {
+      final name = [
+        locale.languageCode,
+        if (locale.scriptCode != null) locale.scriptCode,
+        if (locale.countryCode != null) locale.countryCode,
+      ].join('_');
+      expect(keys(arb(name)), en, reason: 'app_$name.arb');
+    }
   });
 
   test('Czech counts use all three plural forms', () {

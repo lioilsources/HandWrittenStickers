@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 
+import '../l10n/content_language.dart';
+
 /// A paid content pack: a curated set of glyph sheets and presets, or a
 /// feature (saving presets). One non-consumable store product each.
 ///
@@ -47,10 +49,8 @@ class ContentPack {
     String language = 'cs',
   }) {
     String? optional(Object? v) {
-      if (v is Map) {
-        return (v[language] ?? v['en'] ?? v.values.first) as String;
-      }
-      return v as String?;
+      if (v == null) return null;
+      return pickLocalized(v, language);
     }
 
     String text(Object? v) => optional(v) ?? '';

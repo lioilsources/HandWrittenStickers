@@ -43,7 +43,7 @@ Data flow: `GlyphSheetIndex` → `GlyphLoader` → `GlyphRenderer.layoutText()` 
 - Content packs: all features free except saving presets; everything else paid is content. No `pack` = free (`packs_test.dart` pins the free sheet list).
 - Anonymous statistics (`ol1n_telemetry`): the event dictionary is `lib/telemetry/telemetry_dictionary.dart` = `docs/telemetry.md`, kept in step by `test/telemetry_test.dart`; details in `docs/architecture.md`.
 - Privacy manifests (`ios/` and `macos/Runner/PrivacyInfo.xcprivacy`), `store/privacy-answers.md` and the policy in `site/` change together with any new telemetry event or property.
-- Localisation: English ARB is the template; `l10n_test.dart` keeps `app_en.arb` and `app_cs.arb` in step.
+- Localisation: 45 languages; English ARB is the template, `l10n_test.dart` keeps every `app_*.arb` in step with it. Store texts: `store/listing.md` (cs, en) and `handwritten_stickers/fastlane/metadata/` (all languages).
 - Widget tests that open the editor more than once per file need `addTearDown(rootBundle.clear)`.
 - The own emoji set is generated on L40S, never SPARK (`docs/EMOJI_SET_PLAN.md`).
 

@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
+import '../l10n/content_language.dart';
+
 /// Visual category of a sheet, used to group the sheet selector.
 enum SheetCategory {
   handwriting,
@@ -63,9 +65,7 @@ class GlyphSheet {
     final names = json['name'];
     return GlyphSheet(
       id: json['id'] as String,
-      name: names is Map
-          ? (names[language] ?? names['en'] ?? names.values.first) as String
-          : names as String,
+      name: pickLocalized(names, language),
       path: path,
       source: (json['source'] as String?) ?? 'handwriting',
       category: SheetCategory.parse(json['category'] as String?),
