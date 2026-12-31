@@ -9,10 +9,10 @@ class AppLocalizationsCa extends AppLocalizations {
   AppLocalizationsCa([String locale = 'ca']) : super(locale);
 
   @override
-  String get navTextEditor => 'Editor de text';
+  String get navEditor => 'Editor de text';
 
   @override
-  String get navGridAlignment => 'Alinear la graella';
+  String get navGrid => 'Alinear la graella';
 
   @override
   String get editorTitle => 'Text manuscrit';
@@ -21,22 +21,22 @@ class AppLocalizationsCa extends AppLocalizations {
   String get packs => 'Paquets';
 
   @override
-  String get emojiForMessage => 'Emoji del missatge';
+  String get aboutAndLicences => 'Quant a l\'app i llicències';
+
+  @override
+  String get emojiTag => 'Emoji del missatge';
+
+  @override
+  String get emojiRecent => 'Recents';
+
+  @override
+  String get noEmoji => 'Sense emoji';
 
   @override
   String get saveToGallery => 'Desa a la galeria';
 
   @override
   String get share => 'Comparteix';
-
-  @override
-  String get previewEmpty => 'Escriu alguna cosa a sota…';
-
-  @override
-  String get textHint => 'Escriu el teu text aquí…';
-
-  @override
-  String get advancedSettings => 'Configuració avançada';
 
   @override
   String get savedToGallery => 'Desat a la galeria!';
@@ -48,20 +48,16 @@ class AppLocalizationsCa extends AppLocalizations {
   String get shareFailed => 'No s’ha pogut compartir';
 
   @override
-  String presetSheetMissing(String preset, String sheet) {
-    return 'La lletra del predefinit «$preset» no està disponible; s’utilitza $sheet.';
-  }
+  String get emptyCanvasHint => 'Escriu alguna cosa a sota…';
 
   @override
-  String presetDefaultName(String sheet, DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
-    final String dateString = dateDateFormat.format(date);
-
-    return '$sheet – $dateString';
-  }
+  String get textHint => 'Escriu el teu text aquí…';
 
   @override
-  String get presetFallbackName => 'Predefinit';
+  String get advancedSettings => 'Configuració avançada';
+
+  @override
+  String get presetDefaultName => 'Predefinit';
 
   @override
   String get newPreset => 'Predefinit nou';
@@ -70,39 +66,59 @@ class AppLocalizationsCa extends AppLocalizations {
   String get renamePreset => 'Canvia el nom del predefinit';
 
   @override
+  String presetSheetMissing(String preset, String sheet) {
+    return 'La lletra del predefinit «$preset» no està disponible; s’utilitza $sheet.';
+  }
+
+  @override
+  String get save => 'Desa';
+
+  @override
+  String get savePresetTooltip =>
+      'Desa la lletra i l’estil actuals com a predefinit';
+
+  @override
+  String get saveAsNewPreset => 'Desa l’actual com a predefinit nou';
+
+  @override
+  String get overwritePreset => 'Sobreescriu amb la configuració actual';
+
+  @override
+  String get rename => 'Canvia el nom';
+
+  @override
+  String get delete => 'Suprimeix';
+
+  @override
+  String get cancel => 'Cancel·la';
+
+  @override
+  String get nameLabel => 'Nom';
+
+  @override
+  String get deletePresetTitle => 'Vols suprimir el predefinit?';
+
+  @override
+  String deletePresetBody(String name) {
+    return '«$name» se suprimirà. El text de l’editor es manté.';
+  }
+
+  @override
   String get restorePurchases => 'Restaura les compres';
 
   @override
   String get purchasesRestored => 'Compres restaurades.';
 
   @override
-  String get packsIntro =>
-      'Totes les funcions de l’app són gratuïtes. Els paquets afegeixen més lletres i predefinits.';
+  String get purchasesRestoredUnlocked =>
+      'Compres restaurades. Tot el que has comprat està desbloquejat.';
 
   @override
   String get owned => 'Comprat';
 
   @override
-  String fontCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count lletres',
-      one: '$count lletra',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String presetCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count predefinits',
-      one: '$count predefinit',
-    );
-    return '$_temp0';
-  }
+  String get packsIntro =>
+      'Totes les funcions de l’app són gratuïtes. Els paquets afegeixen més lletres i predefinits.';
 
   @override
   String get purchasePending =>
@@ -111,26 +127,6 @@ class AppLocalizationsCa extends AppLocalizations {
   @override
   String get purchaseFailed =>
       'La compra no s’ha pogut fer. Torna-ho a provar.';
-
-  @override
-  String get purchasesRestoredUnlocked =>
-      'Compres restaurades. Tot el que has comprat està desbloquejat.';
-
-  @override
-  String paywallPresets(String names) {
-    return 'Predefinits: $names';
-  }
-
-  @override
-  String get unlimitedPresets => 'Predefinits propis il·limitats';
-
-  @override
-  String get buyOnce =>
-      'Compra una vegada i és teu per sempre, també als altres dispositius';
-
-  @override
-  String get allFeaturesFree =>
-      'Totes les funcions de l’app continuen sent gratuïtes';
 
   @override
   String get storeUnavailable =>
@@ -142,47 +138,11 @@ class AppLocalizationsCa extends AppLocalizations {
   }
 
   @override
-  String get notForSale => 'Encara no està a la venda';
+  String get notForSaleYet => 'Encara no està a la venda';
 
   @override
-  String get loadingPrice => 'S’està carregant el preu…';
-
-  @override
-  String buyAllFor(String bundle, String price) {
-    return '$bundle: tots els paquets per $price';
-  }
-
-  @override
-  String get save => 'Desa';
-
-  @override
-  String get presetSaveTooltip =>
-      'Desa la lletra i l’estil actuals com a predefinit';
-
-  @override
-  String get presetSaveAsNew => 'Desa l’actual com a predefinit nou';
-
-  @override
-  String get presetOverwrite => 'Sobreescriu amb la configuració actual';
-
-  @override
-  String get rename => 'Canvia el nom';
-
-  @override
-  String get delete => 'Suprimeix';
-
-  @override
-  String get presetName => 'Nom';
-
-  @override
-  String get cancel => 'Cancel·la';
-
-  @override
-  String get deletePresetTitle => 'Vols suprimir el predefinit?';
-
-  @override
-  String deletePresetBody(String name) {
-    return '«$name» se suprimirà. El text de l’editor es manté.';
+  String allPacksFor(String name, String price) {
+    return '$name: tots els paquets per $price';
   }
 
   @override
@@ -219,49 +179,102 @@ class AppLocalizationsCa extends AppLocalizations {
   String get categoryMaterial => 'Materials';
 
   @override
-  String get noEmoji => 'Sense emoji';
-
-  @override
-  String get saveAlignedImage => 'Desa la imatge alineada';
-
-  @override
-  String savedPath(String path) {
+  String gridSaved(String path) {
     return 'Desat: $path';
   }
 
   @override
-  String errorMessage(String error) {
+  String gridError(String error) {
     return 'Error: $error';
   }
 
   @override
-  String gridAlignmentFile(String file) {
-    return 'Alinear la graella — $file';
+  String get gridSaveDialogTitle => 'Desa la imatge alineada';
+
+  @override
+  String get gridOpenAnother => 'Obre una altra imatge';
+
+  @override
+  String get gridHide => 'Amaga la graella';
+
+  @override
+  String get gridShow => 'Mostra la graella';
+
+  @override
+  String get gridReset => 'Restableix la graella';
+
+  @override
+  String get gridExport => 'Exporta la imatge alineada';
+
+  @override
+  String get gridOpenImage => 'Obre una imatge';
+
+  @override
+  String get gridOpenHint => 'Obre una foto de la teva plantilla escrita a mà';
+
+  @override
+  String get gridDragHint =>
+      'Arrossega les 4 cantonades perquè la graella encaixi a la foto\ni després exporta la imatge amb la perspectiva corregida.';
+
+  @override
+  String sheetCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lletres',
+      one: '$count lletra',
+    );
+    return '$_temp0';
   }
 
   @override
-  String get openAnotherImage => 'Obre una altra imatge';
+  String presetCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count predefinits',
+      one: '$count predefinit',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get hideGrid => 'Amaga la graella';
+  String emojiCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count emojis',
+      one: '$count emoji',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get showGrid => 'Mostra la graella';
+  String presetsList(String names) {
+    return 'Predefinits: $names';
+  }
 
   @override
-  String get resetGrid => 'Restableix la graella';
+  String get unlimitedPresets => 'Predefinits propis il·limitats';
 
   @override
-  String get exportAlignedImage => 'Exporta la imatge alineada';
+  String get buyOnceKeepForever =>
+      'Compra una vegada i és teu per sempre, també als altres dispositius';
 
   @override
-  String get openTemplatePhoto =>
-      'Obre una foto de la teva plantilla escrita a mà';
+  String get featuresStayFree =>
+      'Totes les funcions de l’app continuen sent gratuïtes';
 
   @override
-  String get openImage => 'Obre una imatge';
+  String get loadingPrice => 'S’està carregant el preu…';
 
   @override
-  String get gridInstructions =>
-      'Arrossega les 4 cantonades perquè la graella encaixi a la foto\ni després exporta la imatge amb la perspectiva corregida.';
+  String get statsToggle => 'Estadístiques d\'ús anònimes';
+
+  @override
+  String get statsToggleSubtitle =>
+      'Quines pantalles i funcions s\'utilitzen, perquè l\'app pugui millorar. Mai el que escrius, sense compte i sense identificador.';
+
+  @override
+  String get rateApp => 'Valora l\'app';
 }

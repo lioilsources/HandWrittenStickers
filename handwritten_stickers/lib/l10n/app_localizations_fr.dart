@@ -9,10 +9,10 @@ class AppLocalizationsFr extends AppLocalizations {
   AppLocalizationsFr([String locale = 'fr']) : super(locale);
 
   @override
-  String get navTextEditor => 'Éditeur de texte';
+  String get navEditor => 'Éditeur de texte';
 
   @override
-  String get navGridAlignment => 'Alignement de la grille';
+  String get navGrid => 'Alignement de la grille';
 
   @override
   String get editorTitle => 'Texte manuscrit';
@@ -21,22 +21,22 @@ class AppLocalizationsFr extends AppLocalizations {
   String get packs => 'Packs';
 
   @override
-  String get emojiForMessage => 'Emoji du message';
+  String get aboutAndLicences => 'À propos de l\'app et licences';
+
+  @override
+  String get emojiTag => 'Emoji du message';
+
+  @override
+  String get emojiRecent => 'Récents';
+
+  @override
+  String get noEmoji => 'Sans emoji';
 
   @override
   String get saveToGallery => 'Enregistrer dans la galerie';
 
   @override
   String get share => 'Partager';
-
-  @override
-  String get previewEmpty => 'Écris quelque chose ci-dessous…';
-
-  @override
-  String get textHint => 'Écris ton texte ici…';
-
-  @override
-  String get advancedSettings => 'Réglages avancés';
 
   @override
   String get savedToGallery => 'Enregistré dans la galerie !';
@@ -48,20 +48,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get shareFailed => 'Échec du partage';
 
   @override
-  String presetSheetMissing(String preset, String sheet) {
-    return 'La police du préréglage « $preset » n’est pas disponible, $sheet est utilisée.';
-  }
+  String get emptyCanvasHint => 'Écris quelque chose ci-dessous…';
 
   @override
-  String presetDefaultName(String sheet, DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
-    final String dateString = dateDateFormat.format(date);
-
-    return '$sheet – $dateString';
-  }
+  String get textHint => 'Écris ton texte ici…';
 
   @override
-  String get presetFallbackName => 'Préréglage';
+  String get advancedSettings => 'Réglages avancés';
+
+  @override
+  String get presetDefaultName => 'Préréglage';
 
   @override
   String get newPreset => 'Nouveau préréglage';
@@ -70,41 +66,59 @@ class AppLocalizationsFr extends AppLocalizations {
   String get renamePreset => 'Renommer le préréglage';
 
   @override
+  String presetSheetMissing(String preset, String sheet) {
+    return 'La police du préréglage « $preset » n’est pas disponible, $sheet est utilisée.';
+  }
+
+  @override
+  String get save => 'Enregistrer';
+
+  @override
+  String get savePresetTooltip =>
+      'Enregistrer la police et le style actuels comme préréglage';
+
+  @override
+  String get saveAsNewPreset => 'Enregistrer comme nouveau préréglage';
+
+  @override
+  String get overwritePreset => 'Remplacer par les réglages actuels';
+
+  @override
+  String get rename => 'Renommer';
+
+  @override
+  String get delete => 'Supprimer';
+
+  @override
+  String get cancel => 'Annuler';
+
+  @override
+  String get nameLabel => 'Nom';
+
+  @override
+  String get deletePresetTitle => 'Supprimer le préréglage ?';
+
+  @override
+  String deletePresetBody(String name) {
+    return '« $name » sera supprimé. Le texte de l’éditeur reste.';
+  }
+
+  @override
   String get restorePurchases => 'Restaurer les achats';
 
   @override
   String get purchasesRestored => 'Achats restaurés.';
 
   @override
-  String get packsIntro =>
-      'Toutes les fonctions de l’app sont gratuites. Les packs ajoutent des polices et des préréglages.';
+  String get purchasesRestoredUnlocked =>
+      'Achats restaurés. Tout ce que tu as acheté est débloqué.';
 
   @override
   String get owned => 'Acheté';
 
   @override
-  String fontCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count polices',
-      many: '$count polices',
-      one: '$count police',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String presetCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count préréglages',
-      many: '$count préréglages',
-      one: '$count préréglage',
-    );
-    return '$_temp0';
-  }
+  String get packsIntro =>
+      'Toutes les fonctions de l’app sont gratuites. Les packs ajoutent des polices et des préréglages.';
 
   @override
   String get purchasePending =>
@@ -112,26 +126,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get purchaseFailed => 'L’achat a échoué. Réessaie, s’il te plaît.';
-
-  @override
-  String get purchasesRestoredUnlocked =>
-      'Achats restaurés. Tout ce que tu as acheté est débloqué.';
-
-  @override
-  String paywallPresets(String names) {
-    return 'Préréglages : $names';
-  }
-
-  @override
-  String get unlimitedPresets => 'Préréglages personnels illimités';
-
-  @override
-  String get buyOnce =>
-      'Achète une fois, garde-le pour toujours, aussi sur tes autres appareils';
-
-  @override
-  String get allFeaturesFree =>
-      'Toutes les fonctions de l’app restent gratuites';
 
   @override
   String get storeUnavailable =>
@@ -143,47 +137,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get notForSale => 'Pas encore en vente';
+  String get notForSaleYet => 'Pas encore en vente';
 
   @override
-  String get loadingPrice => 'Chargement du prix…';
-
-  @override
-  String buyAllFor(String bundle, String price) {
-    return '$bundle : tous les packs pour $price';
-  }
-
-  @override
-  String get save => 'Enregistrer';
-
-  @override
-  String get presetSaveTooltip =>
-      'Enregistrer la police et le style actuels comme préréglage';
-
-  @override
-  String get presetSaveAsNew => 'Enregistrer comme nouveau préréglage';
-
-  @override
-  String get presetOverwrite => 'Remplacer par les réglages actuels';
-
-  @override
-  String get rename => 'Renommer';
-
-  @override
-  String get delete => 'Supprimer';
-
-  @override
-  String get presetName => 'Nom';
-
-  @override
-  String get cancel => 'Annuler';
-
-  @override
-  String get deletePresetTitle => 'Supprimer le préréglage ?';
-
-  @override
-  String deletePresetBody(String name) {
-    return '« $name » sera supprimé. Le texte de l’éditeur reste.';
+  String allPacksFor(String name, String price) {
+    return '$name : tous les packs pour $price';
   }
 
   @override
@@ -220,49 +178,105 @@ class AppLocalizationsFr extends AppLocalizations {
   String get categoryMaterial => 'Matières';
 
   @override
-  String get noEmoji => 'Sans emoji';
-
-  @override
-  String get saveAlignedImage => 'Enregistrer l’image alignée';
-
-  @override
-  String savedPath(String path) {
+  String gridSaved(String path) {
     return 'Enregistré : $path';
   }
 
   @override
-  String errorMessage(String error) {
+  String gridError(String error) {
     return 'Erreur : $error';
   }
 
   @override
-  String gridAlignmentFile(String file) {
-    return 'Alignement de la grille — $file';
+  String get gridSaveDialogTitle => 'Enregistrer l’image alignée';
+
+  @override
+  String get gridOpenAnother => 'Ouvrir une autre image';
+
+  @override
+  String get gridHide => 'Masquer la grille';
+
+  @override
+  String get gridShow => 'Afficher la grille';
+
+  @override
+  String get gridReset => 'Réinitialiser la grille';
+
+  @override
+  String get gridExport => 'Exporter l’image alignée';
+
+  @override
+  String get gridOpenImage => 'Ouvrir une image';
+
+  @override
+  String get gridOpenHint => 'Ouvre une photo de ton modèle rempli à la main';
+
+  @override
+  String get gridDragHint =>
+      'Fais glisser les 4 coins pour caler la grille sur la photo,\npuis exporte l’image à la perspective corrigée.';
+
+  @override
+  String sheetCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count polices',
+      many: '$count polices',
+      one: '$count police',
+    );
+    return '$_temp0';
   }
 
   @override
-  String get openAnotherImage => 'Ouvrir une autre image';
+  String presetCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count préréglages',
+      many: '$count préréglages',
+      one: '$count préréglage',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get hideGrid => 'Masquer la grille';
+  String emojiCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count emojis',
+      many: '$count emojis',
+      one: '$count emoji',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get showGrid => 'Afficher la grille';
+  String presetsList(String names) {
+    return 'Préréglages : $names';
+  }
 
   @override
-  String get resetGrid => 'Réinitialiser la grille';
+  String get unlimitedPresets => 'Préréglages personnels illimités';
 
   @override
-  String get exportAlignedImage => 'Exporter l’image alignée';
+  String get buyOnceKeepForever =>
+      'Achète une fois, garde-le pour toujours, aussi sur tes autres appareils';
 
   @override
-  String get openTemplatePhoto =>
-      'Ouvre une photo de ton modèle rempli à la main';
+  String get featuresStayFree =>
+      'Toutes les fonctions de l’app restent gratuites';
 
   @override
-  String get openImage => 'Ouvrir une image';
+  String get loadingPrice => 'Chargement du prix…';
 
   @override
-  String get gridInstructions =>
-      'Fais glisser les 4 coins pour caler la grille sur la photo,\npuis exporte l’image à la perspective corrigée.';
+  String get statsToggle => 'Statistiques d\'utilisation anonymes';
+
+  @override
+  String get statsToggleSubtitle =>
+      'Quels écrans et fonctions sont utilisés, pour que l\'app puisse s\'améliorer. Jamais ce que tu écris, sans compte et sans identifiant.';
+
+  @override
+  String get rateApp => 'Note l\'app';
 }

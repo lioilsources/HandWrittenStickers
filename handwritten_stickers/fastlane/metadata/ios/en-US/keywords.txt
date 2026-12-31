@@ -1,1 +1,1 @@
-handwriting,stickers,font,calligraphy,lettering,emoji,GIF,PNG,message,text,handwritten
+handwriting,sticker,calligraphy,lettering,font,text,greeting,card,note,emoji,gif,kids,bubble,message

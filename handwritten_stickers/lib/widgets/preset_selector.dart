@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/l10n.dart';
 import '../models/glyph_sheet.dart';
 import '../models/preset.dart';
-import '../l10n/app_localizations.dart';
 
-/// Horizontal row of presets: built-in ones, then the user's own, then a
-/// chip that saves the current look.
+/// Horizontal row of presets: a chip that saves the current look, the
+/// user's own presets, then the built-in ones.
 ///
 /// Tapping a chip applies the preset; a long press opens its actions
 /// ([showPresetActions]). The applied preset shows a dot once the look has
@@ -50,17 +50,19 @@ class PresetSelector extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       child: Row(
         children: [
-          for (final p in builtIns) _chip(context, p),
-          if (userPresets.isNotEmpty)
-            const SizedBox(height: 24, child: VerticalDivider(width: 16)),
-          for (final p in userPresets) _chip(context, p),
+          // First, not after 18 built-ins: at the end of the row nobody
+          // found it (TestFlight, 2026-11-13).
           ActionChip(
             key: const ValueKey('preset-save'),
             avatar: const Icon(Icons.bookmark_add_outlined, size: 18),
-            label: Text(AppLocalizations.of(context).save),
-            tooltip: AppLocalizations.of(context).presetSaveTooltip,
+            label: Text(context.l10n.save),
+            tooltip: context.l10n.savePresetTooltip,
             onPressed: onSave,
           ),
+          const SizedBox(width: 8),
+          for (final p in userPresets) _chip(context, p),
+          const SizedBox(height: 24, child: VerticalDivider(width: 16)),
+          for (final p in builtIns) _chip(context, p),
         ],
       ),
     );
@@ -72,7 +74,7 @@ class PresetSelector extends StatelessWidget {
     final sheet = sheetById(preset.sheetId);
     final locked = isLocked(preset);
     return Padding(
-      padding: const EdgeInsetsDirectional.only(end: 8),
+      padding: const EdgeInsets.only(right: 8),
       child: GestureDetector(
         onLongPress: () => onLongPress(preset),
         child: ChoiceChip(
@@ -95,7 +97,7 @@ class PresetSelector extends StatelessWidget {
               Text(preset.name),
               if (isSelected && modified)
                 Padding(
-                  padding: const EdgeInsetsDirectional.only(start: 4),
+                  padding: const EdgeInsets.only(left: 4),
                   child: Icon(
                     Icons.circle,
                     key: const ValueKey('preset-modified'),
@@ -145,24 +147,24 @@ Future<PresetAction?> showPresetActions(
           ),
           ListTile(
             leading: const Icon(Icons.bookmark_add_outlined),
-            title: Text(AppLocalizations.of(context).presetSaveAsNew),
+            title: Text(context.l10n.saveAsNewPreset),
             onTap: () => Navigator.pop(context, PresetAction.saveAsNew),
           ),
           if (!preset.builtIn) ...[
             ListTile(
               leading: const Icon(Icons.save_outlined),
-              title: Text(AppLocalizations.of(context).presetOverwrite),
+              title: Text(context.l10n.overwritePreset),
               enabled: modified,
               onTap: () => Navigator.pop(context, PresetAction.overwrite),
             ),
             ListTile(
               leading: const Icon(Icons.edit_outlined),
-              title: Text(AppLocalizations.of(context).rename),
+              title: Text(context.l10n.rename),
               onTap: () => Navigator.pop(context, PresetAction.rename),
             ),
             ListTile(
               leading: const Icon(Icons.delete_outline),
-              title: Text(AppLocalizations.of(context).delete),
+              title: Text(context.l10n.delete),
               onTap: () => Navigator.pop(context, PresetAction.delete),
             ),
           ],
@@ -223,21 +225,19 @@ class _PresetNameDialogState extends State<_PresetNameDialog> {
         controller: _controller,
         autofocus: true,
         maxLength: 40,
-        decoration: InputDecoration(
-          labelText: AppLocalizations.of(context).presetName,
-        ),
+        decoration: InputDecoration(labelText: context.l10n.nameLabel),
         onChanged: (_) => setState(() {}),
         onSubmitted: (_) => _submit(),
       ),
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: Text(AppLocalizations.of(context).cancel),
+          child: Text(context.l10n.cancel),
         ),
         FilledButton(
           key: const ValueKey('preset-name-ok'),
           onPressed: _controller.text.trim().isEmpty ? null : _submit,
-          child: Text(AppLocalizations.of(context).save),
+          child: Text(context.l10n.save),
         ),
       ],
     );
@@ -249,17 +249,17 @@ Future<bool> confirmPresetDelete(BuildContext context, Preset preset) async {
   final ok = await showDialog<bool>(
     context: context,
     builder: (context) => AlertDialog(
-      title: Text(AppLocalizations.of(context).deletePresetTitle),
-      content: Text(AppLocalizations.of(context).deletePresetBody(preset.name)),
+      title: Text(context.l10n.deletePresetTitle),
+      content: Text(context.l10n.deletePresetBody(preset.name)),
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context, false),
-          child: Text(AppLocalizations.of(context).cancel),
+          child: Text(context.l10n.cancel),
         ),
         FilledButton(
           key: const ValueKey('preset-delete-ok'),
           onPressed: () => Navigator.pop(context, true),
-          child: Text(AppLocalizations.of(context).delete),
+          child: Text(context.l10n.delete),
         ),
       ],
     ),

@@ -13,7 +13,8 @@ class ContentPack {
   /// Pack id, e.g. `calligraphy`. [allId] is the bundle of every pack.
   final String id;
 
-  /// Store product id, the same in App Store Connect and Play Console.
+  /// Store product id as App Store Connect has it. Play allows no capitals
+  /// and sells it lowercased (`StorePurchaseBackend` maps the two).
   final String productId;
   final String name;
   final String description;
@@ -47,14 +48,19 @@ class ContentPack {
     Map<String, dynamic> json, {
     String language = 'cs',
   }) {
-    String text(Object? v) => pickLocalized(v, language);
+    String? optional(Object? v) {
+      if (v == null) return null;
+      return pickLocalized(v, language);
+    }
+
+    String text(Object? v) => optional(v) ?? '';
 
     return ContentPack(
       id: json['id'] as String,
       productId: json['product'] as String,
       name: text(json['name']),
       description: text(json['description']),
-      sampleText: json['sampleText'] as String?,
+      sampleText: optional(json['sampleText']),
       feature: json['feature'] as String?,
       includesAll: json['includes'] == '*',
       order: (json['order'] as num?)?.toInt() ?? 0,
@@ -85,9 +91,11 @@ class PackIndex {
     return null;
   }
 
+  /// Case-insensitive: Play reports the lowercase form of [productId].
   ContentPack? byProduct(String productId) {
+    final id = productId.toLowerCase();
     for (final p in packs) {
-      if (p.productId == productId) return p;
+      if (p.productId.toLowerCase() == id) return p;
     }
     return null;
   }

@@ -9,10 +9,10 @@ class AppLocalizationsFi extends AppLocalizations {
   AppLocalizationsFi([String locale = 'fi']) : super(locale);
 
   @override
-  String get navTextEditor => 'Tekstieditori';
+  String get navEditor => 'Tekstieditori';
 
   @override
-  String get navGridAlignment => 'Ruudukon kohdistus';
+  String get navGrid => 'Ruudukon kohdistus';
 
   @override
   String get editorTitle => 'Käsin kirjoitettu teksti';
@@ -21,22 +21,22 @@ class AppLocalizationsFi extends AppLocalizations {
   String get packs => 'Paketit';
 
   @override
-  String get emojiForMessage => 'Emoji viestiin';
+  String get aboutAndLicences => 'Tietoja sovelluksesta ja lisenssit';
+
+  @override
+  String get emojiTag => 'Emoji viestiin';
+
+  @override
+  String get emojiRecent => 'Viimeksi käytetyt';
+
+  @override
+  String get noEmoji => 'Ei emojia';
 
   @override
   String get saveToGallery => 'Tallenna galleriaan';
 
   @override
   String get share => 'Jaa';
-
-  @override
-  String get previewEmpty => 'Kirjoita jotain alle…';
-
-  @override
-  String get textHint => 'Kirjoita tekstisi tähän…';
-
-  @override
-  String get advancedSettings => 'Lisäasetukset';
 
   @override
   String get savedToGallery => 'Tallennettu galleriaan!';
@@ -48,20 +48,16 @@ class AppLocalizationsFi extends AppLocalizations {
   String get shareFailed => 'Jakaminen epäonnistui';
 
   @override
-  String presetSheetMissing(String preset, String sheet) {
-    return 'Esiasetuksen ”$preset” fontti ei ole saatavilla, käytetään fonttia $sheet.';
-  }
+  String get emptyCanvasHint => 'Kirjoita jotain alle…';
 
   @override
-  String presetDefaultName(String sheet, DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
-    final String dateString = dateDateFormat.format(date);
-
-    return '$sheet – $dateString';
-  }
+  String get textHint => 'Kirjoita tekstisi tähän…';
 
   @override
-  String get presetFallbackName => 'Esiasetus';
+  String get advancedSettings => 'Lisäasetukset';
+
+  @override
+  String get presetDefaultName => 'Esiasetus';
 
   @override
   String get newPreset => 'Uusi esiasetus';
@@ -70,39 +66,59 @@ class AppLocalizationsFi extends AppLocalizations {
   String get renamePreset => 'Nimeä esiasetus uudelleen';
 
   @override
+  String presetSheetMissing(String preset, String sheet) {
+    return 'Esiasetuksen ”$preset” fontti ei ole saatavilla, käytetään fonttia $sheet.';
+  }
+
+  @override
+  String get save => 'Tallenna';
+
+  @override
+  String get savePresetTooltip =>
+      'Tallenna nykyinen fontti ja tyyli esiasetukseksi';
+
+  @override
+  String get saveAsNewPreset => 'Tallenna nykyinen uutena esiasetuksena';
+
+  @override
+  String get overwritePreset => 'Korvaa nykyisillä asetuksilla';
+
+  @override
+  String get rename => 'Nimeä uudelleen';
+
+  @override
+  String get delete => 'Poista';
+
+  @override
+  String get cancel => 'Peruuta';
+
+  @override
+  String get nameLabel => 'Nimi';
+
+  @override
+  String get deletePresetTitle => 'Poistetaanko esiasetus?';
+
+  @override
+  String deletePresetBody(String name) {
+    return '”$name” poistetaan. Editorin teksti säilyy.';
+  }
+
+  @override
   String get restorePurchases => 'Palauta ostot';
 
   @override
   String get purchasesRestored => 'Ostot palautettu.';
 
   @override
-  String get packsIntro =>
-      'Kaikki sovelluksen toiminnot ovat ilmaisia. Paketit tuovat lisää fontteja ja esiasetuksia.';
+  String get purchasesRestoredUnlocked =>
+      'Ostot palautettu. Kaikki ostamasi on avattu.';
 
   @override
   String get owned => 'Ostettu';
 
   @override
-  String fontCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count fonttia',
-      one: '$count fontti',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String presetCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count esiasetusta',
-      one: '$count esiasetus',
-    );
-    return '$_temp0';
-  }
+  String get packsIntro =>
+      'Kaikki sovelluksen toiminnot ovat ilmaisia. Paketit tuovat lisää fontteja ja esiasetuksia.';
 
   @override
   String get purchasePending =>
@@ -110,25 +126,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get purchaseFailed => 'Osto epäonnistui. Yritä uudelleen.';
-
-  @override
-  String get purchasesRestoredUnlocked =>
-      'Ostot palautettu. Kaikki ostamasi on avattu.';
-
-  @override
-  String paywallPresets(String names) {
-    return 'Esiasetukset: $names';
-  }
-
-  @override
-  String get unlimitedPresets => 'Rajattomasti omia esiasetuksia';
-
-  @override
-  String get buyOnce => 'Osta kerran, pidä ikuisesti, myös muilla laitteillasi';
-
-  @override
-  String get allFeaturesFree =>
-      'Kaikki sovelluksen toiminnot pysyvät ilmaisina';
 
   @override
   String get storeUnavailable =>
@@ -140,47 +137,11 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get notForSale => 'Ei vielä myynnissä';
+  String get notForSaleYet => 'Ei vielä myynnissä';
 
   @override
-  String get loadingPrice => 'Ladataan hintaa…';
-
-  @override
-  String buyAllFor(String bundle, String price) {
-    return '$bundle: kaikki paketit hintaan $price';
-  }
-
-  @override
-  String get save => 'Tallenna';
-
-  @override
-  String get presetSaveTooltip =>
-      'Tallenna nykyinen fontti ja tyyli esiasetukseksi';
-
-  @override
-  String get presetSaveAsNew => 'Tallenna nykyinen uutena esiasetuksena';
-
-  @override
-  String get presetOverwrite => 'Korvaa nykyisillä asetuksilla';
-
-  @override
-  String get rename => 'Nimeä uudelleen';
-
-  @override
-  String get delete => 'Poista';
-
-  @override
-  String get presetName => 'Nimi';
-
-  @override
-  String get cancel => 'Peruuta';
-
-  @override
-  String get deletePresetTitle => 'Poistetaanko esiasetus?';
-
-  @override
-  String deletePresetBody(String name) {
-    return '”$name” poistetaan. Editorin teksti säilyy.';
+  String allPacksFor(String name, String price) {
+    return '$name: kaikki paketit hintaan $price';
   }
 
   @override
@@ -217,48 +178,102 @@ class AppLocalizationsFi extends AppLocalizations {
   String get categoryMaterial => 'Materiaalit';
 
   @override
-  String get noEmoji => 'Ei emojia';
-
-  @override
-  String get saveAlignedImage => 'Tallenna kohdistettu kuva';
-
-  @override
-  String savedPath(String path) {
+  String gridSaved(String path) {
     return 'Tallennettu: $path';
   }
 
   @override
-  String errorMessage(String error) {
+  String gridError(String error) {
     return 'Virhe: $error';
   }
 
   @override
-  String gridAlignmentFile(String file) {
-    return 'Ruudukon kohdistus — $file';
+  String get gridSaveDialogTitle => 'Tallenna kohdistettu kuva';
+
+  @override
+  String get gridOpenAnother => 'Avaa toinen kuva';
+
+  @override
+  String get gridHide => 'Piilota ruudukko';
+
+  @override
+  String get gridShow => 'Näytä ruudukko';
+
+  @override
+  String get gridReset => 'Palauta ruudukko';
+
+  @override
+  String get gridExport => 'Vie kohdistettu kuva';
+
+  @override
+  String get gridOpenImage => 'Avaa kuva';
+
+  @override
+  String get gridOpenHint => 'Avaa kuva täyttämästäsi pohjasta';
+
+  @override
+  String get gridDragHint =>
+      'Vedä 4 kulmaa niin, että ruudukko osuu kuvaan,\nja vie sitten perspektiiviltään korjattu kuva.';
+
+  @override
+  String sheetCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fonttia',
+      one: '$count fontti',
+    );
+    return '$_temp0';
   }
 
   @override
-  String get openAnotherImage => 'Avaa toinen kuva';
+  String presetCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count esiasetusta',
+      one: '$count esiasetus',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get hideGrid => 'Piilota ruudukko';
+  String emojiCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count emojia',
+      one: '$count emoji',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get showGrid => 'Näytä ruudukko';
+  String presetsList(String names) {
+    return 'Esiasetukset: $names';
+  }
 
   @override
-  String get resetGrid => 'Palauta ruudukko';
+  String get unlimitedPresets => 'Rajattomasti omia esiasetuksia';
 
   @override
-  String get exportAlignedImage => 'Vie kohdistettu kuva';
+  String get buyOnceKeepForever =>
+      'Osta kerran, pidä ikuisesti, myös muilla laitteillasi';
 
   @override
-  String get openTemplatePhoto => 'Avaa kuva täyttämästäsi pohjasta';
+  String get featuresStayFree =>
+      'Kaikki sovelluksen toiminnot pysyvät ilmaisina';
 
   @override
-  String get openImage => 'Avaa kuva';
+  String get loadingPrice => 'Ladataan hintaa…';
 
   @override
-  String get gridInstructions =>
-      'Vedä 4 kulmaa niin, että ruudukko osuu kuvaan,\nja vie sitten perspektiiviltään korjattu kuva.';
+  String get statsToggle => 'Nimettömät käyttötilastot';
+
+  @override
+  String get statsToggleSubtitle =>
+      'Mitä näkymiä ja toimintoja käytetään, jotta sovellus voi kehittyä. Ei koskaan sitä, mitä kirjoitat, ei tiliä eikä tunnistetta.';
+
+  @override
+  String get rateApp => 'Arvioi sovellus';
 }

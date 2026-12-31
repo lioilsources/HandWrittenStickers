@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/l10n.dart';
 import '../models/glyph_sheet.dart';
-import '../l10n/app_localizations.dart';
 
 /// Chip rows for choosing which glyph sheet ("handwriting") to use, grouped
 /// by [SheetCategory].
@@ -27,6 +27,7 @@ class SheetSelector extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = context.l10n;
     final groups = <SheetCategory, List<GlyphSheet>>{};
     for (final sheet in sheets) {
       groups.putIfAbsent(sheet.category, () => []).add(sheet);
@@ -38,14 +39,14 @@ class SheetSelector extends StatelessWidget {
       children: [
         for (final category in SheetCategory.values)
           if (groups.containsKey(category))
-            _buildRow(context, theme, category, groups[category]!),
+            _buildRow(theme, l10n, category, groups[category]!),
       ],
     );
   }
 
   Widget _buildRow(
-    BuildContext context,
     ThemeData theme,
+    AppLocalizations l10n,
     SheetCategory category,
     List<GlyphSheet> rowSheets,
   ) {
@@ -57,7 +58,7 @@ class SheetSelector extends StatelessWidget {
           SizedBox(
             width: 84,
             child: Text(
-              _categoryLabel(AppLocalizations.of(context), category),
+              category.localizedLabel(l10n),
               style: theme.textTheme.labelSmall?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
               ),
@@ -65,7 +66,7 @@ class SheetSelector extends StatelessWidget {
           ),
           for (final sheet in rowSheets)
             Padding(
-              padding: const EdgeInsetsDirectional.only(end: 8),
+              padding: const EdgeInsets.only(right: 8),
               child: ChoiceChip(
                 avatar: Icon(
                   isLocked(sheet)
@@ -95,13 +96,4 @@ class SheetSelector extends StatelessWidget {
       ),
     );
   }
-
-  static String _categoryLabel(AppLocalizations l, SheetCategory category) =>
-      switch (category) {
-        SheetCategory.handwriting => l.categoryHandwriting,
-        SheetCategory.calligraphy => l.categoryCalligraphy,
-        SheetCategory.typography => l.categoryTypography,
-        SheetCategory.kids => l.categoryKids,
-        SheetCategory.material => l.categoryMaterial,
-      };
 }

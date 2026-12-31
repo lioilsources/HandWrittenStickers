@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:handwritten_stickers/l10n/l10n.dart';
 import 'package:handwritten_stickers/models/preset.dart';
 import 'package:handwritten_stickers/models/style_params.dart';
 import 'package:handwritten_stickers/screens/canvas_editor_screen.dart';
 import 'package:handwritten_stickers/services/preset_store.dart';
 import 'package:handwritten_stickers/widgets/handwritten_canvas.dart';
 import 'package:handwritten_stickers/widgets/sheet_selector.dart';
-import 'package:handwritten_stickers/l10n/app_localizations.dart';
 
 void main() {
   /// Sheets and glyph images load from real assets, in real time.
@@ -30,9 +30,9 @@ void main() {
     final presets = store ?? PresetStore.inMemory();
     await tester.pumpWidget(
       MaterialApp(
-        locale: const Locale('cs'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
+        locale: const Locale('cs'),
         home: CanvasEditorScreen(presetStore: presets),
       ),
     );

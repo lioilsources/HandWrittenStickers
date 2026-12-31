@@ -9,10 +9,10 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get navTextEditor => 'Text Editor';
+  String get navEditor => 'Text Editor';
 
   @override
-  String get navGridAlignment => 'Grid Alignment';
+  String get navGrid => 'Grid Alignment';
 
   @override
   String get editorTitle => 'Handwritten Text';
@@ -21,22 +21,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get packs => 'Packs';
 
   @override
-  String get emojiForMessage => 'Emoji for the message';
+  String get aboutAndLicences => 'About and licences';
+
+  @override
+  String get emojiTag => 'Emoji tag';
+
+  @override
+  String get emojiRecent => 'Recent';
+
+  @override
+  String get noEmoji => 'No emoji';
 
   @override
   String get saveToGallery => 'Save to Gallery';
 
   @override
   String get share => 'Share';
-
-  @override
-  String get previewEmpty => 'Type something below…';
-
-  @override
-  String get textHint => 'Type your text here…';
-
-  @override
-  String get advancedSettings => 'Advanced Settings';
 
   @override
   String get savedToGallery => 'Saved to gallery!';
@@ -48,20 +48,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shareFailed => 'Sharing failed';
 
   @override
-  String presetSheetMissing(String preset, String sheet) {
-    return 'The font of preset “$preset” is not available, using $sheet.';
-  }
+  String get emptyCanvasHint => 'Type something below...';
 
   @override
-  String presetDefaultName(String sheet, DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
-    final String dateString = dateDateFormat.format(date);
-
-    return '$sheet – $dateString';
-  }
+  String get textHint => 'Type your text here...';
 
   @override
-  String get presetFallbackName => 'Preset';
+  String get advancedSettings => 'Advanced Settings';
+
+  @override
+  String get presetDefaultName => 'Preset';
 
   @override
   String get newPreset => 'New preset';
@@ -70,64 +66,65 @@ class AppLocalizationsEn extends AppLocalizations {
   String get renamePreset => 'Rename preset';
 
   @override
+  String presetSheetMissing(String preset, String sheet) {
+    return 'The font of preset “$preset” is not available, using $sheet.';
+  }
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get savePresetTooltip => 'Save the current font and style as a preset';
+
+  @override
+  String get saveAsNewPreset => 'Save current as a new preset';
+
+  @override
+  String get overwritePreset => 'Overwrite with the current settings';
+
+  @override
+  String get rename => 'Rename';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get nameLabel => 'Name';
+
+  @override
+  String get deletePresetTitle => 'Delete preset?';
+
+  @override
+  String deletePresetBody(String name) {
+    return '“$name” will be deleted. The text in the editor stays.';
+  }
+
+  @override
   String get restorePurchases => 'Restore purchases';
 
   @override
   String get purchasesRestored => 'Purchases restored.';
 
   @override
-  String get packsIntro =>
-      'Every feature of the app is free. Packs add more fonts and presets.';
+  String get purchasesRestoredUnlocked =>
+      'Purchases restored. What you bought is unlocked.';
 
   @override
   String get owned => 'Owned';
 
   @override
-  String fontCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count fonts',
-      one: '$count font',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String presetCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count presets',
-      one: '$count preset',
-    );
-    return '$_temp0';
-  }
+  String get packsIntro =>
+      'Every feature of the app is free. Packs add more fonts and presets.';
 
   @override
   String get purchasePending =>
-      'The purchase is waiting for approval. It unlocks by itself.';
+      'The purchase is waiting for approval. It will unlock by itself.';
 
   @override
   String get purchaseFailed => 'The purchase failed. Please try again.';
-
-  @override
-  String get purchasesRestoredUnlocked =>
-      'Purchases restored. Everything you bought is unlocked.';
-
-  @override
-  String paywallPresets(String names) {
-    return 'Presets: $names';
-  }
-
-  @override
-  String get unlimitedPresets => 'Unlimited presets of your own';
-
-  @override
-  String get buyOnce => 'Buy once, keep forever, on your other devices too';
-
-  @override
-  String get allFeaturesFree => 'Every feature of the app stays free';
 
   @override
   String get storeUnavailable =>
@@ -139,46 +136,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get notForSale => 'Not on sale yet';
+  String get notForSaleYet => 'Not for sale yet';
 
   @override
-  String get loadingPrice => 'Loading price…';
-
-  @override
-  String buyAllFor(String bundle, String price) {
-    return '$bundle: all packs for $price';
-  }
-
-  @override
-  String get save => 'Save';
-
-  @override
-  String get presetSaveTooltip => 'Save the current font and style as a preset';
-
-  @override
-  String get presetSaveAsNew => 'Save current as a new preset';
-
-  @override
-  String get presetOverwrite => 'Overwrite with current settings';
-
-  @override
-  String get rename => 'Rename';
-
-  @override
-  String get delete => 'Delete';
-
-  @override
-  String get presetName => 'Name';
-
-  @override
-  String get cancel => 'Cancel';
-
-  @override
-  String get deletePresetTitle => 'Delete preset?';
-
-  @override
-  String deletePresetBody(String name) {
-    return '“$name” will be deleted. The text in the editor stays.';
+  String allPacksFor(String name, String price) {
+    return '$name: all packs for $price';
   }
 
   @override
@@ -215,48 +177,101 @@ class AppLocalizationsEn extends AppLocalizations {
   String get categoryMaterial => 'Material';
 
   @override
-  String get noEmoji => 'No emoji';
-
-  @override
-  String get saveAlignedImage => 'Save Aligned Image';
-
-  @override
-  String savedPath(String path) {
+  String gridSaved(String path) {
     return 'Saved: $path';
   }
 
   @override
-  String errorMessage(String error) {
+  String gridError(String error) {
     return 'Error: $error';
   }
 
   @override
-  String gridAlignmentFile(String file) {
-    return 'Grid Alignment — $file';
+  String get gridSaveDialogTitle => 'Save Aligned Image';
+
+  @override
+  String get gridOpenAnother => 'Open Another Image';
+
+  @override
+  String get gridHide => 'Hide Grid';
+
+  @override
+  String get gridShow => 'Show Grid';
+
+  @override
+  String get gridReset => 'Reset Grid';
+
+  @override
+  String get gridExport => 'Export Aligned Image';
+
+  @override
+  String get gridOpenImage => 'Open Image';
+
+  @override
+  String get gridOpenHint => 'Open a photo of your handwriting template';
+
+  @override
+  String get gridDragHint =>
+      'Drag the 4 corners to align the grid on the photo,\nthen export the perspective-corrected image.';
+
+  @override
+  String sheetCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fonts',
+      one: '1 font',
+    );
+    return '$_temp0';
   }
 
   @override
-  String get openAnotherImage => 'Open Another Image';
+  String presetCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count presets',
+      one: '1 preset',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get hideGrid => 'Hide Grid';
+  String emojiCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count emoji',
+      one: '1 emoji',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get showGrid => 'Show Grid';
+  String presetsList(String names) {
+    return 'Presets: $names';
+  }
 
   @override
-  String get resetGrid => 'Reset Grid';
+  String get unlimitedPresets => 'Unlimited presets of your own';
 
   @override
-  String get exportAlignedImage => 'Export Aligned Image';
+  String get buyOnceKeepForever =>
+      'Buy once, keep forever, on your other devices too';
 
   @override
-  String get openTemplatePhoto => 'Open a photo of your handwriting template';
+  String get featuresStayFree => 'Every feature of the app stays free';
 
   @override
-  String get openImage => 'Open Image';
+  String get loadingPrice => 'Loading price…';
 
   @override
-  String get gridInstructions =>
-      'Drag the 4 corners to align the grid on the photo,\nthen export the perspective-corrected image.';
+  String get statsToggle => 'Anonymous usage statistics';
+
+  @override
+  String get statsToggleSubtitle =>
+      'Which screens and features get used, so the app can get better. Never what you type, no account, no identifier.';
+
+  @override
+  String get rateApp => 'Rate the app';
 }

@@ -9,10 +9,10 @@ class AppLocalizationsHr extends AppLocalizations {
   AppLocalizationsHr([String locale = 'hr']) : super(locale);
 
   @override
-  String get navTextEditor => 'Uređivač teksta';
+  String get navEditor => 'Uređivač teksta';
 
   @override
-  String get navGridAlignment => 'Poravnanje mreže';
+  String get navGrid => 'Poravnanje mreže';
 
   @override
   String get editorTitle => 'Rukom pisani tekst';
@@ -21,22 +21,22 @@ class AppLocalizationsHr extends AppLocalizations {
   String get packs => 'Paketi';
 
   @override
-  String get emojiForMessage => 'Emoji uz poruku';
+  String get aboutAndLicences => 'O aplikaciji i licencije';
+
+  @override
+  String get emojiTag => 'Emoji uz poruku';
+
+  @override
+  String get emojiRecent => 'Nedavno';
+
+  @override
+  String get noEmoji => 'Bez emojija';
 
   @override
   String get saveToGallery => 'Spremi u galeriju';
 
   @override
   String get share => 'Podijeli';
-
-  @override
-  String get previewEmpty => 'Napiši nešto ispod…';
-
-  @override
-  String get textHint => 'Ovdje napiši svoj tekst…';
-
-  @override
-  String get advancedSettings => 'Napredne postavke';
 
   @override
   String get savedToGallery => 'Spremljeno u galeriju!';
@@ -48,20 +48,16 @@ class AppLocalizationsHr extends AppLocalizations {
   String get shareFailed => 'Dijeljenje nije uspjelo';
 
   @override
-  String presetSheetMissing(String preset, String sheet) {
-    return 'Font predloška „$preset” nije dostupan, koristi se $sheet.';
-  }
+  String get emptyCanvasHint => 'Napiši nešto ispod…';
 
   @override
-  String presetDefaultName(String sheet, DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
-    final String dateString = dateDateFormat.format(date);
-
-    return '$sheet – $dateString';
-  }
+  String get textHint => 'Ovdje napiši svoj tekst…';
 
   @override
-  String get presetFallbackName => 'Predložak';
+  String get advancedSettings => 'Napredne postavke';
+
+  @override
+  String get presetDefaultName => 'Predložak';
 
   @override
   String get newPreset => 'Novi predložak';
@@ -70,65 +66,64 @@ class AppLocalizationsHr extends AppLocalizations {
   String get renamePreset => 'Preimenuj predložak';
 
   @override
+  String presetSheetMissing(String preset, String sheet) {
+    return 'Font predloška „$preset” nije dostupan, koristi se $sheet.';
+  }
+
+  @override
+  String get save => 'Spremi';
+
+  @override
+  String get savePresetTooltip => 'Spremi trenutačni font i stil kao predložak';
+
+  @override
+  String get saveAsNewPreset => 'Spremi trenutačno kao novi predložak';
+
+  @override
+  String get overwritePreset => 'Prepiši trenutačnim postavkama';
+
+  @override
+  String get rename => 'Preimenuj';
+
+  @override
+  String get delete => 'Izbriši';
+
+  @override
+  String get cancel => 'Odustani';
+
+  @override
+  String get nameLabel => 'Naziv';
+
+  @override
+  String get deletePresetTitle => 'Izbrisati predložak?';
+
+  @override
+  String deletePresetBody(String name) {
+    return '„$name” bit će izbrisan. Tekst u uređivaču ostaje.';
+  }
+
+  @override
   String get restorePurchases => 'Vrati kupnje';
 
   @override
   String get purchasesRestored => 'Kupnje vraćene.';
 
   @override
-  String get packsIntro =>
-      'Sve funkcije aplikacije su besplatne. Paketi donose dodatne fontove i predloške.';
+  String get purchasesRestoredUnlocked =>
+      'Kupnje vraćene. Sve što si kupio/la je otključano.';
 
   @override
   String get owned => 'Kupljeno';
 
   @override
-  String fontCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count fontova',
-      few: '$count fonta',
-      one: '$count font',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String presetCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count predložaka',
-      few: '$count predloška',
-      one: '$count predložak',
-    );
-    return '$_temp0';
-  }
+  String get packsIntro =>
+      'Sve funkcije aplikacije su besplatne. Paketi donose dodatne fontove i predloške.';
 
   @override
   String get purchasePending => 'Kupnja čeka odobrenje. Otključat će se sama.';
 
   @override
   String get purchaseFailed => 'Kupnja nije uspjela. Pokušaj ponovno.';
-
-  @override
-  String get purchasesRestoredUnlocked =>
-      'Kupnje vraćene. Sve što si kupio/la je otključano.';
-
-  @override
-  String paywallPresets(String names) {
-    return 'Predlošci: $names';
-  }
-
-  @override
-  String get unlimitedPresets => 'Neograničeno vlastitih predložaka';
-
-  @override
-  String get buyOnce => 'Kupiš jednom, imaš zauvijek, i na drugim uređajima';
-
-  @override
-  String get allFeaturesFree => 'Sve funkcije aplikacije ostaju besplatne';
 
   @override
   String get storeUnavailable =>
@@ -140,46 +135,11 @@ class AppLocalizationsHr extends AppLocalizations {
   }
 
   @override
-  String get notForSale => 'Još nije u prodaji';
+  String get notForSaleYet => 'Još nije u prodaji';
 
   @override
-  String get loadingPrice => 'Učitavam cijenu…';
-
-  @override
-  String buyAllFor(String bundle, String price) {
-    return '$bundle: svi paketi za $price';
-  }
-
-  @override
-  String get save => 'Spremi';
-
-  @override
-  String get presetSaveTooltip => 'Spremi trenutačni font i stil kao predložak';
-
-  @override
-  String get presetSaveAsNew => 'Spremi trenutačno kao novi predložak';
-
-  @override
-  String get presetOverwrite => 'Prepiši trenutačnim postavkama';
-
-  @override
-  String get rename => 'Preimenuj';
-
-  @override
-  String get delete => 'Izbriši';
-
-  @override
-  String get presetName => 'Naziv';
-
-  @override
-  String get cancel => 'Odustani';
-
-  @override
-  String get deletePresetTitle => 'Izbrisati predložak?';
-
-  @override
-  String deletePresetBody(String name) {
-    return '„$name” bit će izbrisan. Tekst u uređivaču ostaje.';
+  String allPacksFor(String name, String price) {
+    return '$name: svi paketi za $price';
   }
 
   @override
@@ -216,49 +176,104 @@ class AppLocalizationsHr extends AppLocalizations {
   String get categoryMaterial => 'Materijali';
 
   @override
-  String get noEmoji => 'Bez emojija';
-
-  @override
-  String get saveAlignedImage => 'Spremi poravnatu sliku';
-
-  @override
-  String savedPath(String path) {
+  String gridSaved(String path) {
     return 'Spremljeno: $path';
   }
 
   @override
-  String errorMessage(String error) {
+  String gridError(String error) {
     return 'Pogreška: $error';
   }
 
   @override
-  String gridAlignmentFile(String file) {
-    return 'Poravnanje mreže — $file';
+  String get gridSaveDialogTitle => 'Spremi poravnatu sliku';
+
+  @override
+  String get gridOpenAnother => 'Otvori drugu sliku';
+
+  @override
+  String get gridHide => 'Sakrij mrežu';
+
+  @override
+  String get gridShow => 'Prikaži mrežu';
+
+  @override
+  String get gridReset => 'Vrati mrežu';
+
+  @override
+  String get gridExport => 'Izvezi poravnatu sliku';
+
+  @override
+  String get gridOpenImage => 'Otvori sliku';
+
+  @override
+  String get gridOpenHint => 'Otvori fotografiju svog ispunjenog predloška';
+
+  @override
+  String get gridDragHint =>
+      'Povuci 4 kuta tako da mreža sjedne na fotografiju,\nzatim izvezi sliku s ispravljenom perspektivom.';
+
+  @override
+  String sheetCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fontova',
+      few: '$count fonta',
+      one: '$count font',
+    );
+    return '$_temp0';
   }
 
   @override
-  String get openAnotherImage => 'Otvori drugu sliku';
+  String presetCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count predložaka',
+      few: '$count predloška',
+      one: '$count predložak',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get hideGrid => 'Sakrij mrežu';
+  String emojiCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count emoji',
+      few: '$count emoji',
+      one: '$count emoji',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get showGrid => 'Prikaži mrežu';
+  String presetsList(String names) {
+    return 'Predlošci: $names';
+  }
 
   @override
-  String get resetGrid => 'Vrati mrežu';
+  String get unlimitedPresets => 'Neograničeno vlastitih predložaka';
 
   @override
-  String get exportAlignedImage => 'Izvezi poravnatu sliku';
+  String get buyOnceKeepForever =>
+      'Kupiš jednom, imaš zauvijek, i na drugim uređajima';
 
   @override
-  String get openTemplatePhoto =>
-      'Otvori fotografiju svog ispunjenog predloška';
+  String get featuresStayFree => 'Sve funkcije aplikacije ostaju besplatne';
 
   @override
-  String get openImage => 'Otvori sliku';
+  String get loadingPrice => 'Učitavam cijenu…';
 
   @override
-  String get gridInstructions =>
-      'Povuci 4 kuta tako da mreža sjedne na fotografiju,\nzatim izvezi sliku s ispravljenom perspektivom.';
+  String get statsToggle => 'Anonimna statistika korištenja';
+
+  @override
+  String get statsToggleSubtitle =>
+      'Koji se zasloni i funkcije koriste, kako bi se aplikacija mogla poboljšati. Nikad ono što pišeš, bez računa i bez identifikatora.';
+
+  @override
+  String get rateApp => 'Ocijeni aplikaciju';
 }

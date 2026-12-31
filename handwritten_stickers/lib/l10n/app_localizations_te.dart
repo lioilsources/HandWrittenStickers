@@ -9,10 +9,10 @@ class AppLocalizationsTe extends AppLocalizations {
   AppLocalizationsTe([String locale = 'te']) : super(locale);
 
   @override
-  String get navTextEditor => 'టెక్స్ట్ ఎడిటర్';
+  String get navEditor => 'టెక్స్ట్ ఎడిటర్';
 
   @override
-  String get navGridAlignment => 'గ్రిడ్ అమరిక';
+  String get navGrid => 'గ్రిడ్ అమరిక';
 
   @override
   String get editorTitle => 'చేతిరాత టెక్స్ట్';
@@ -21,22 +21,22 @@ class AppLocalizationsTe extends AppLocalizations {
   String get packs => 'ప్యాక్‌లు';
 
   @override
-  String get emojiForMessage => 'సందేశానికి ఎమోజీ';
+  String get aboutAndLicences => 'యాప్ గురించి మరియు లైసెన్సులు';
+
+  @override
+  String get emojiTag => 'సందేశానికి ఎమోజీ';
+
+  @override
+  String get emojiRecent => 'ఇటీవలివి';
+
+  @override
+  String get noEmoji => 'ఎమోజీ లేదు';
 
   @override
   String get saveToGallery => 'గ్యాలరీలో సేవ్ చేయండి';
 
   @override
   String get share => 'షేర్ చేయండి';
-
-  @override
-  String get previewEmpty => 'కింద ఏదైనా రాయండి…';
-
-  @override
-  String get textHint => 'మీ టెక్స్ట్‌ను ఇక్కడ రాయండి…';
-
-  @override
-  String get advancedSettings => 'అధునాతన సెట్టింగ్‌లు';
 
   @override
   String get savedToGallery => 'గ్యాలరీలో సేవ్ అయింది!';
@@ -48,20 +48,16 @@ class AppLocalizationsTe extends AppLocalizations {
   String get shareFailed => 'షేర్ చేయలేకపోయాం';
 
   @override
-  String presetSheetMissing(String preset, String sheet) {
-    return 'ప్రీసెట్ “$preset” ఫాంట్ అందుబాటులో లేదు, $sheet ఉపయోగించాం.';
-  }
+  String get emptyCanvasHint => 'కింద ఏదైనా రాయండి…';
 
   @override
-  String presetDefaultName(String sheet, DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
-    final String dateString = dateDateFormat.format(date);
-
-    return '$sheet – $dateString';
-  }
+  String get textHint => 'మీ టెక్స్ట్‌ను ఇక్కడ రాయండి…';
 
   @override
-  String get presetFallbackName => 'ప్రీసెట్';
+  String get advancedSettings => 'అధునాతన సెట్టింగ్‌లు';
+
+  @override
+  String get presetDefaultName => 'ప్రీసెట్';
 
   @override
   String get newPreset => 'కొత్త ప్రీసెట్';
@@ -70,39 +66,59 @@ class AppLocalizationsTe extends AppLocalizations {
   String get renamePreset => 'ప్రీసెట్ పేరు మార్చండి';
 
   @override
+  String presetSheetMissing(String preset, String sheet) {
+    return 'ప్రీసెట్ “$preset” ఫాంట్ అందుబాటులో లేదు, $sheet ఉపయోగించాం.';
+  }
+
+  @override
+  String get save => 'సేవ్ చేయండి';
+
+  @override
+  String get savePresetTooltip =>
+      'ప్రస్తుత ఫాంట్, శైలిని ప్రీసెట్‌గా సేవ్ చేయండి';
+
+  @override
+  String get saveAsNewPreset => 'ప్రస్తుతాన్ని కొత్త ప్రీసెట్‌గా సేవ్ చేయండి';
+
+  @override
+  String get overwritePreset => 'ప్రస్తుత సెట్టింగ్‌లతో మార్చండి';
+
+  @override
+  String get rename => 'పేరు మార్చండి';
+
+  @override
+  String get delete => 'తొలగించండి';
+
+  @override
+  String get cancel => 'రద్దు చేయండి';
+
+  @override
+  String get nameLabel => 'పేరు';
+
+  @override
+  String get deletePresetTitle => 'ప్రీసెట్‌ను తొలగించాలా?';
+
+  @override
+  String deletePresetBody(String name) {
+    return '“$name” తొలగించబడుతుంది. ఎడిటర్‌లోని టెక్స్ట్ అలాగే ఉంటుంది.';
+  }
+
+  @override
   String get restorePurchases => 'కొనుగోళ్లను పునరుద్ధరించండి';
 
   @override
   String get purchasesRestored => 'కొనుగోళ్లు పునరుద్ధరించబడ్డాయి.';
 
   @override
-  String get packsIntro =>
-      'యాప్‌లోని అన్ని ఫీచర్లు ఉచితం. ప్యాక్‌లు మరిన్ని ఫాంట్‌లు, ప్రీసెట్‌లను జోడిస్తాయి.';
+  String get purchasesRestoredUnlocked =>
+      'కొనుగోళ్లు పునరుద్ధరించబడ్డాయి. మీరు కొన్నవన్నీ అన్‌లాక్ అయ్యాయి.';
 
   @override
   String get owned => 'మీ దగ్గర ఉంది';
 
   @override
-  String fontCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count ఫాంట్‌లు',
-      one: '$count ఫాంట్',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String presetCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count ప్రీసెట్‌లు',
-      one: '$count ప్రీసెట్',
-    );
-    return '$_temp0';
-  }
+  String get packsIntro =>
+      'యాప్‌లోని అన్ని ఫీచర్లు ఉచితం. ప్యాక్‌లు మరిన్ని ఫాంట్‌లు, ప్రీసెట్‌లను జోడిస్తాయి.';
 
   @override
   String get purchasePending =>
@@ -111,24 +127,6 @@ class AppLocalizationsTe extends AppLocalizations {
   @override
   String get purchaseFailed =>
       'కొనుగోలు విఫలమైంది. దయచేసి మళ్లీ ప్రయత్నించండి.';
-
-  @override
-  String get purchasesRestoredUnlocked =>
-      'కొనుగోళ్లు పునరుద్ధరించబడ్డాయి. మీరు కొన్నవన్నీ అన్‌లాక్ అయ్యాయి.';
-
-  @override
-  String paywallPresets(String names) {
-    return 'ప్రీసెట్‌లు: $names';
-  }
-
-  @override
-  String get unlimitedPresets => 'అపరిమిత సొంత ప్రీసెట్‌లు';
-
-  @override
-  String get buyOnce => 'ఒక్కసారి కొనండి, ఎప్పటికీ మీదే, ఇతర పరికరాల్లోనూ';
-
-  @override
-  String get allFeaturesFree => 'యాప్‌లోని అన్ని ఫీచర్లు ఉచితంగానే ఉంటాయి';
 
   @override
   String get storeUnavailable =>
@@ -140,47 +138,11 @@ class AppLocalizationsTe extends AppLocalizations {
   }
 
   @override
-  String get notForSale => 'ఇంకా అమ్మకానికి లేదు';
+  String get notForSaleYet => 'ఇంకా అమ్మకానికి లేదు';
 
   @override
-  String get loadingPrice => 'ధర లోడ్ అవుతోంది…';
-
-  @override
-  String buyAllFor(String bundle, String price) {
-    return '$bundle: అన్ని ప్యాక్‌లు $priceకి';
-  }
-
-  @override
-  String get save => 'సేవ్ చేయండి';
-
-  @override
-  String get presetSaveTooltip =>
-      'ప్రస్తుత ఫాంట్, శైలిని ప్రీసెట్‌గా సేవ్ చేయండి';
-
-  @override
-  String get presetSaveAsNew => 'ప్రస్తుతాన్ని కొత్త ప్రీసెట్‌గా సేవ్ చేయండి';
-
-  @override
-  String get presetOverwrite => 'ప్రస్తుత సెట్టింగ్‌లతో మార్చండి';
-
-  @override
-  String get rename => 'పేరు మార్చండి';
-
-  @override
-  String get delete => 'తొలగించండి';
-
-  @override
-  String get presetName => 'పేరు';
-
-  @override
-  String get cancel => 'రద్దు చేయండి';
-
-  @override
-  String get deletePresetTitle => 'ప్రీసెట్‌ను తొలగించాలా?';
-
-  @override
-  String deletePresetBody(String name) {
-    return '“$name” తొలగించబడుతుంది. ఎడిటర్‌లోని టెక్స్ట్ అలాగే ఉంటుంది.';
+  String allPacksFor(String name, String price) {
+    return '$name: అన్ని ప్యాక్‌లు $priceకి';
   }
 
   @override
@@ -217,48 +179,101 @@ class AppLocalizationsTe extends AppLocalizations {
   String get categoryMaterial => 'పదార్థాలు';
 
   @override
-  String get noEmoji => 'ఎమోజీ లేదు';
-
-  @override
-  String get saveAlignedImage => 'అమర్చిన చిత్రాన్ని సేవ్ చేయండి';
-
-  @override
-  String savedPath(String path) {
+  String gridSaved(String path) {
     return 'సేవ్ అయింది: $path';
   }
 
   @override
-  String errorMessage(String error) {
+  String gridError(String error) {
     return 'లోపం: $error';
   }
 
   @override
-  String gridAlignmentFile(String file) {
-    return 'గ్రిడ్ అమరిక — $file';
+  String get gridSaveDialogTitle => 'అమర్చిన చిత్రాన్ని సేవ్ చేయండి';
+
+  @override
+  String get gridOpenAnother => 'మరో చిత్రాన్ని తెరవండి';
+
+  @override
+  String get gridHide => 'గ్రిడ్ దాచండి';
+
+  @override
+  String get gridShow => 'గ్రిడ్ చూపండి';
+
+  @override
+  String get gridReset => 'గ్రిడ్ రీసెట్ చేయండి';
+
+  @override
+  String get gridExport => 'అమర్చిన చిత్రాన్ని ఎగుమతి చేయండి';
+
+  @override
+  String get gridOpenImage => 'చిత్రాన్ని తెరవండి';
+
+  @override
+  String get gridOpenHint => 'మీరు నింపిన టెంప్లేట్ ఫోటోను తెరవండి';
+
+  @override
+  String get gridDragHint =>
+      'నాలుగు మూలలను లాగి గ్రిడ్‌ను ఫోటోకు సరిపెట్టండి,\nఆపై దృక్కోణం సరిచేసిన చిత్రాన్ని ఎగుమతి చేయండి.';
+
+  @override
+  String sheetCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ఫాంట్‌లు',
+      one: '$count ఫాంట్',
+    );
+    return '$_temp0';
   }
 
   @override
-  String get openAnotherImage => 'మరో చిత్రాన్ని తెరవండి';
+  String presetCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ప్రీసెట్‌లు',
+      one: '$count ప్రీసెట్',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get hideGrid => 'గ్రిడ్ దాచండి';
+  String emojiCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ఎమోజీలు',
+      one: '$count ఎమోజీ',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get showGrid => 'గ్రిడ్ చూపండి';
+  String presetsList(String names) {
+    return 'ప్రీసెట్‌లు: $names';
+  }
 
   @override
-  String get resetGrid => 'గ్రిడ్ రీసెట్ చేయండి';
+  String get unlimitedPresets => 'అపరిమిత సొంత ప్రీసెట్‌లు';
 
   @override
-  String get exportAlignedImage => 'అమర్చిన చిత్రాన్ని ఎగుమతి చేయండి';
+  String get buyOnceKeepForever =>
+      'ఒక్కసారి కొనండి, ఎప్పటికీ మీదే, ఇతర పరికరాల్లోనూ';
 
   @override
-  String get openTemplatePhoto => 'మీరు నింపిన టెంప్లేట్ ఫోటోను తెరవండి';
+  String get featuresStayFree => 'యాప్‌లోని అన్ని ఫీచర్లు ఉచితంగానే ఉంటాయి';
 
   @override
-  String get openImage => 'చిత్రాన్ని తెరవండి';
+  String get loadingPrice => 'ధర లోడ్ అవుతోంది…';
 
   @override
-  String get gridInstructions =>
-      'నాలుగు మూలలను లాగి గ్రిడ్‌ను ఫోటోకు సరిపెట్టండి,\nఆపై దృక్కోణం సరిచేసిన చిత్రాన్ని ఎగుమతి చేయండి.';
+  String get statsToggle => 'అనామక వినియోగ గణాంకాలు';
+
+  @override
+  String get statsToggleSubtitle =>
+      'యాప్ మెరుగుపడేందుకు ఏ స్క్రీన్‌లు, ఫీచర్లు వాడుతున్నారో మాత్రమే. మీరు రాసేది ఎప్పటికీ కాదు, ఖాతా లేదు, ఐడెంటిఫైయర్ లేదు.';
+
+  @override
+  String get rateApp => 'యాప్‌ను రేట్ చేయండి';
 }

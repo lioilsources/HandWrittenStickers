@@ -9,10 +9,10 @@ class AppLocalizationsUk extends AppLocalizations {
   AppLocalizationsUk([String locale = 'uk']) : super(locale);
 
   @override
-  String get navTextEditor => 'Текстовий редактор';
+  String get navEditor => 'Текстовий редактор';
 
   @override
-  String get navGridAlignment => 'Вирівнювання сітки';
+  String get navGrid => 'Вирівнювання сітки';
 
   @override
   String get editorTitle => 'Рукописний текст';
@@ -21,22 +21,22 @@ class AppLocalizationsUk extends AppLocalizations {
   String get packs => 'Набори';
 
   @override
-  String get emojiForMessage => 'Емодзі до повідомлення';
+  String get aboutAndLicences => 'Про застосунок і ліцензії';
+
+  @override
+  String get emojiTag => 'Емодзі до повідомлення';
+
+  @override
+  String get emojiRecent => 'Нещодавні';
+
+  @override
+  String get noEmoji => 'Без емодзі';
 
   @override
   String get saveToGallery => 'Зберегти в галерею';
 
   @override
   String get share => 'Поділитися';
-
-  @override
-  String get previewEmpty => 'Напиши щось нижче…';
-
-  @override
-  String get textHint => 'Напиши тут свій текст…';
-
-  @override
-  String get advancedSettings => 'Додаткові налаштування';
 
   @override
   String get savedToGallery => 'Збережено в галерею!';
@@ -48,20 +48,16 @@ class AppLocalizationsUk extends AppLocalizations {
   String get shareFailed => 'Не вдалося поділитися';
 
   @override
-  String presetSheetMissing(String preset, String sheet) {
-    return 'Шрифт пресета «$preset» недоступний, використано $sheet.';
-  }
+  String get emptyCanvasHint => 'Напиши щось нижче…';
 
   @override
-  String presetDefaultName(String sheet, DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
-    final String dateString = dateDateFormat.format(date);
-
-    return '$sheet – $dateString';
-  }
+  String get textHint => 'Напиши тут свій текст…';
 
   @override
-  String get presetFallbackName => 'Пресет';
+  String get advancedSettings => 'Додаткові налаштування';
+
+  @override
+  String get presetDefaultName => 'Пресет';
 
   @override
   String get newPreset => 'Новий пресет';
@@ -70,43 +66,58 @@ class AppLocalizationsUk extends AppLocalizations {
   String get renamePreset => 'Перейменувати пресет';
 
   @override
+  String presetSheetMissing(String preset, String sheet) {
+    return 'Шрифт пресета «$preset» недоступний, використано $sheet.';
+  }
+
+  @override
+  String get save => 'Зберегти';
+
+  @override
+  String get savePresetTooltip => 'Зберегти поточний шрифт і стиль як пресет';
+
+  @override
+  String get saveAsNewPreset => 'Зберегти поточне як новий пресет';
+
+  @override
+  String get overwritePreset => 'Перезаписати поточними налаштуваннями';
+
+  @override
+  String get rename => 'Перейменувати';
+
+  @override
+  String get delete => 'Видалити';
+
+  @override
+  String get cancel => 'Скасувати';
+
+  @override
+  String get nameLabel => 'Назва';
+
+  @override
+  String get deletePresetTitle => 'Видалити пресет?';
+
+  @override
+  String deletePresetBody(String name) {
+    return '«$name» буде видалено. Текст у редакторі залишиться.';
+  }
+
+  @override
   String get restorePurchases => 'Відновити покупки';
 
   @override
   String get purchasesRestored => 'Покупки відновлено.';
 
   @override
-  String get packsIntro =>
-      'Усі функції застосунку безкоштовні. Набори додають нові шрифти й пресети.';
+  String get purchasesRestoredUnlocked =>
+      'Покупки відновлено. Усе, що ти купив(-ла), розблоковано.';
 
   @override
   String get owned => 'Куплено';
 
   @override
-  String fontCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count шрифту',
-      many: '$count шрифтів',
-      few: '$count шрифти',
-      one: '$count шрифт',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String presetCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count пресета',
-      many: '$count пресетів',
-      few: '$count пресети',
-      one: '$count пресет',
-    );
-    return '$_temp0';
-  }
+  String get packsIntro =>
+      'Усі функції застосунку безкоштовні. Набори додають нові шрифти й пресети.';
 
   @override
   String get purchasePending =>
@@ -114,26 +125,6 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get purchaseFailed => 'Покупка не вдалася. Спробуй ще раз.';
-
-  @override
-  String get purchasesRestoredUnlocked =>
-      'Покупки відновлено. Усе, що ти купив(-ла), розблоковано.';
-
-  @override
-  String paywallPresets(String names) {
-    return 'Пресети: $names';
-  }
-
-  @override
-  String get unlimitedPresets => 'Необмежено власних пресетів';
-
-  @override
-  String get buyOnce =>
-      'Купуєш один раз — твоє назавжди, і на інших пристроях теж';
-
-  @override
-  String get allFeaturesFree =>
-      'Усі функції застосунку залишаються безкоштовними';
 
   @override
   String get storeUnavailable => 'Магазин зараз недоступний. Спробуй пізніше.';
@@ -144,46 +135,11 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get notForSale => 'Поки що не продається';
+  String get notForSaleYet => 'Поки що не продається';
 
   @override
-  String get loadingPrice => 'Завантаження ціни…';
-
-  @override
-  String buyAllFor(String bundle, String price) {
-    return '$bundle: усі набори за $price';
-  }
-
-  @override
-  String get save => 'Зберегти';
-
-  @override
-  String get presetSaveTooltip => 'Зберегти поточний шрифт і стиль як пресет';
-
-  @override
-  String get presetSaveAsNew => 'Зберегти поточне як новий пресет';
-
-  @override
-  String get presetOverwrite => 'Перезаписати поточними налаштуваннями';
-
-  @override
-  String get rename => 'Перейменувати';
-
-  @override
-  String get delete => 'Видалити';
-
-  @override
-  String get presetName => 'Назва';
-
-  @override
-  String get cancel => 'Скасувати';
-
-  @override
-  String get deletePresetTitle => 'Видалити пресет?';
-
-  @override
-  String deletePresetBody(String name) {
-    return '«$name» буде видалено. Текст у редакторі залишиться.';
+  String allPacksFor(String name, String price) {
+    return '$name: усі набори за $price';
   }
 
   @override
@@ -220,48 +176,108 @@ class AppLocalizationsUk extends AppLocalizations {
   String get categoryMaterial => 'Матеріали';
 
   @override
-  String get noEmoji => 'Без емодзі';
-
-  @override
-  String get saveAlignedImage => 'Зберегти вирівняне зображення';
-
-  @override
-  String savedPath(String path) {
+  String gridSaved(String path) {
     return 'Збережено: $path';
   }
 
   @override
-  String errorMessage(String error) {
+  String gridError(String error) {
     return 'Помилка: $error';
   }
 
   @override
-  String gridAlignmentFile(String file) {
-    return 'Вирівнювання сітки — $file';
+  String get gridSaveDialogTitle => 'Зберегти вирівняне зображення';
+
+  @override
+  String get gridOpenAnother => 'Відкрити інше зображення';
+
+  @override
+  String get gridHide => 'Сховати сітку';
+
+  @override
+  String get gridShow => 'Показати сітку';
+
+  @override
+  String get gridReset => 'Скинути сітку';
+
+  @override
+  String get gridExport => 'Експортувати вирівняне зображення';
+
+  @override
+  String get gridOpenImage => 'Відкрити зображення';
+
+  @override
+  String get gridOpenHint => 'Відкрий фото свого заповненого шаблону';
+
+  @override
+  String get gridDragHint =>
+      'Перетягни 4 кути, щоб сітка лягла на фото,\nпотім експортуй зображення з виправленою перспективою.';
+
+  @override
+  String sheetCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count шрифту',
+      many: '$count шрифтів',
+      few: '$count шрифти',
+      one: '$count шрифт',
+    );
+    return '$_temp0';
   }
 
   @override
-  String get openAnotherImage => 'Відкрити інше зображення';
+  String presetCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count пресета',
+      many: '$count пресетів',
+      few: '$count пресети',
+      one: '$count пресет',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get hideGrid => 'Сховати сітку';
+  String emojiCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count емодзі',
+      many: '$count емодзі',
+      few: '$count емодзі',
+      one: '$count емодзі',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get showGrid => 'Показати сітку';
+  String presetsList(String names) {
+    return 'Пресети: $names';
+  }
 
   @override
-  String get resetGrid => 'Скинути сітку';
+  String get unlimitedPresets => 'Необмежено власних пресетів';
 
   @override
-  String get exportAlignedImage => 'Експортувати вирівняне зображення';
+  String get buyOnceKeepForever =>
+      'Купуєш один раз — твоє назавжди, і на інших пристроях теж';
 
   @override
-  String get openTemplatePhoto => 'Відкрий фото свого заповненого шаблону';
+  String get featuresStayFree =>
+      'Усі функції застосунку залишаються безкоштовними';
 
   @override
-  String get openImage => 'Відкрити зображення';
+  String get loadingPrice => 'Завантаження ціни…';
 
   @override
-  String get gridInstructions =>
-      'Перетягни 4 кути, щоб сітка лягла на фото,\nпотім експортуй зображення з виправленою перспективою.';
+  String get statsToggle => 'Анонімна статистика використання';
+
+  @override
+  String get statsToggleSubtitle =>
+      'Які екрани й функції використовуються, щоб застосунок ставав кращим. Ніколи те, що ти пишеш, без акаунта й без ідентифікатора.';
+
+  @override
+  String get rateApp => 'Оцінити застосунок';
 }

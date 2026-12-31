@@ -9,10 +9,10 @@ class AppLocalizationsJa extends AppLocalizations {
   AppLocalizationsJa([String locale = 'ja']) : super(locale);
 
   @override
-  String get navTextEditor => 'テキストエディタ';
+  String get navEditor => 'テキストエディタ';
 
   @override
-  String get navGridAlignment => 'グリッド調整';
+  String get navGrid => 'グリッド調整';
 
   @override
   String get editorTitle => '手書きテキスト';
@@ -21,22 +21,22 @@ class AppLocalizationsJa extends AppLocalizations {
   String get packs => 'パック';
 
   @override
-  String get emojiForMessage => 'メッセージに絵文字';
+  String get aboutAndLicences => 'アプリについてとライセンス';
+
+  @override
+  String get emojiTag => 'メッセージに絵文字';
+
+  @override
+  String get emojiRecent => '最近使った項目';
+
+  @override
+  String get noEmoji => '絵文字なし';
 
   @override
   String get saveToGallery => 'ギャラリーに保存';
 
   @override
   String get share => '共有';
-
-  @override
-  String get previewEmpty => '下に何か書いてみよう…';
-
-  @override
-  String get textHint => 'ここにテキストを入力…';
-
-  @override
-  String get advancedSettings => '詳細設定';
 
   @override
   String get savedToGallery => 'ギャラリーに保存しました！';
@@ -48,20 +48,16 @@ class AppLocalizationsJa extends AppLocalizations {
   String get shareFailed => '共有できませんでした';
 
   @override
-  String presetSheetMissing(String preset, String sheet) {
-    return 'プリセット「$preset」のフォントは使用できないため、$sheet を使用します。';
-  }
+  String get emptyCanvasHint => '下に何か書いてみよう…';
 
   @override
-  String presetDefaultName(String sheet, DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
-    final String dateString = dateDateFormat.format(date);
-
-    return '$sheet – $dateString';
-  }
+  String get textHint => 'ここにテキストを入力…';
 
   @override
-  String get presetFallbackName => 'プリセット';
+  String get advancedSettings => '詳細設定';
+
+  @override
+  String get presetDefaultName => 'プリセット';
 
   @override
   String get newPreset => '新しいプリセット';
@@ -70,59 +66,62 @@ class AppLocalizationsJa extends AppLocalizations {
   String get renamePreset => 'プリセット名を変更';
 
   @override
+  String presetSheetMissing(String preset, String sheet) {
+    return 'プリセット「$preset」のフォントは使用できないため、$sheet を使用します。';
+  }
+
+  @override
+  String get save => '保存';
+
+  @override
+  String get savePresetTooltip => '現在のフォントとスタイルをプリセットとして保存';
+
+  @override
+  String get saveAsNewPreset => '現在の設定を新しいプリセットとして保存';
+
+  @override
+  String get overwritePreset => '現在の設定で上書き';
+
+  @override
+  String get rename => '名前を変更';
+
+  @override
+  String get delete => '削除';
+
+  @override
+  String get cancel => 'キャンセル';
+
+  @override
+  String get nameLabel => '名前';
+
+  @override
+  String get deletePresetTitle => 'プリセットを削除しますか？';
+
+  @override
+  String deletePresetBody(String name) {
+    return '「$name」を削除します。エディタのテキストは残ります。';
+  }
+
+  @override
   String get restorePurchases => '購入を復元';
 
   @override
   String get purchasesRestored => '購入を復元しました。';
 
   @override
-  String get packsIntro => 'アプリの機能はすべて無料です。パックでフォントとプリセットが増えます。';
+  String get purchasesRestoredUnlocked => '購入を復元しました。購入済みのものはすべて使えます。';
 
   @override
   String get owned => '購入済み';
 
   @override
-  String fontCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 書体',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String presetCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count プリセット',
-    );
-    return '$_temp0';
-  }
+  String get packsIntro => 'アプリの機能はすべて無料です。パックでフォントとプリセットが増えます。';
 
   @override
   String get purchasePending => '購入は承認待ちです。承認されると自動でロックが解除されます。';
 
   @override
   String get purchaseFailed => '購入できませんでした。もう一度お試しください。';
-
-  @override
-  String get purchasesRestoredUnlocked => '購入を復元しました。購入済みのものはすべて使えます。';
-
-  @override
-  String paywallPresets(String names) {
-    return 'プリセット：$names';
-  }
-
-  @override
-  String get unlimitedPresets => '自分のプリセットを無制限に';
-
-  @override
-  String get buyOnce => '一度買えばずっと使えて、ほかのデバイスでも使えます';
-
-  @override
-  String get allFeaturesFree => 'アプリの機能はすべて無料のまま';
 
   @override
   String get storeUnavailable => '現在ストアを利用できません。後でもう一度お試しください。';
@@ -133,46 +132,11 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get notForSale => 'まだ販売されていません';
+  String get notForSaleYet => 'まだ販売されていません';
 
   @override
-  String get loadingPrice => '価格を読み込み中…';
-
-  @override
-  String buyAllFor(String bundle, String price) {
-    return '$bundle：全パックを $price で';
-  }
-
-  @override
-  String get save => '保存';
-
-  @override
-  String get presetSaveTooltip => '現在のフォントとスタイルをプリセットとして保存';
-
-  @override
-  String get presetSaveAsNew => '現在の設定を新しいプリセットとして保存';
-
-  @override
-  String get presetOverwrite => '現在の設定で上書き';
-
-  @override
-  String get rename => '名前を変更';
-
-  @override
-  String get delete => '削除';
-
-  @override
-  String get presetName => '名前';
-
-  @override
-  String get cancel => 'キャンセル';
-
-  @override
-  String get deletePresetTitle => 'プリセットを削除しますか？';
-
-  @override
-  String deletePresetBody(String name) {
-    return '「$name」を削除します。エディタのテキストは残ります。';
+  String allPacksFor(String name, String price) {
+    return '$name：全パックを $price で';
   }
 
   @override
@@ -209,47 +173,96 @@ class AppLocalizationsJa extends AppLocalizations {
   String get categoryMaterial => '素材';
 
   @override
-  String get noEmoji => '絵文字なし';
-
-  @override
-  String get saveAlignedImage => '調整した画像を保存';
-
-  @override
-  String savedPath(String path) {
+  String gridSaved(String path) {
     return '保存しました：$path';
   }
 
   @override
-  String errorMessage(String error) {
+  String gridError(String error) {
     return 'エラー：$error';
   }
 
   @override
-  String gridAlignmentFile(String file) {
-    return 'グリッド調整 — $file';
+  String get gridSaveDialogTitle => '調整した画像を保存';
+
+  @override
+  String get gridOpenAnother => '別の画像を開く';
+
+  @override
+  String get gridHide => 'グリッドを隠す';
+
+  @override
+  String get gridShow => 'グリッドを表示';
+
+  @override
+  String get gridReset => 'グリッドをリセット';
+
+  @override
+  String get gridExport => '調整した画像を書き出す';
+
+  @override
+  String get gridOpenImage => '画像を開く';
+
+  @override
+  String get gridOpenHint => '記入したテンプレートの写真を開いてください';
+
+  @override
+  String get gridDragHint => '4つの角をドラッグしてグリッドを写真に合わせ、\n遠近を補正した画像を書き出します。';
+
+  @override
+  String sheetCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 書体',
+    );
+    return '$_temp0';
   }
 
   @override
-  String get openAnotherImage => '別の画像を開く';
+  String presetCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count プリセット',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get hideGrid => 'グリッドを隠す';
+  String emojiCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 絵文字',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get showGrid => 'グリッドを表示';
+  String presetsList(String names) {
+    return 'プリセット：$names';
+  }
 
   @override
-  String get resetGrid => 'グリッドをリセット';
+  String get unlimitedPresets => '自分のプリセットを無制限に';
 
   @override
-  String get exportAlignedImage => '調整した画像を書き出す';
+  String get buyOnceKeepForever => '一度買えばずっと使えて、ほかのデバイスでも使えます';
 
   @override
-  String get openTemplatePhoto => '記入したテンプレートの写真を開いてください';
+  String get featuresStayFree => 'アプリの機能はすべて無料のまま';
 
   @override
-  String get openImage => '画像を開く';
+  String get loadingPrice => '価格を読み込み中…';
 
   @override
-  String get gridInstructions => '4つの角をドラッグしてグリッドを写真に合わせ、\n遠近を補正した画像を書き出します。';
+  String get statsToggle => '匿名の利用統計';
+
+  @override
+  String get statsToggleSubtitle =>
+      'どの画面や機能が使われているかを、アプリを改善するために集計します。入力した内容は一切含まれず、アカウントも識別子もありません。';
+
+  @override
+  String get rateApp => 'アプリを評価';
 }

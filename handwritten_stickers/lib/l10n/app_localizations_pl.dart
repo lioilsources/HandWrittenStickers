@@ -9,10 +9,10 @@ class AppLocalizationsPl extends AppLocalizations {
   AppLocalizationsPl([String locale = 'pl']) : super(locale);
 
   @override
-  String get navTextEditor => 'Edytor tekstu';
+  String get navEditor => 'Edytor tekstu';
 
   @override
-  String get navGridAlignment => 'Wyrównanie siatki';
+  String get navGrid => 'Wyrównanie siatki';
 
   @override
   String get editorTitle => 'Tekst pisany odręcznie';
@@ -21,22 +21,22 @@ class AppLocalizationsPl extends AppLocalizations {
   String get packs => 'Pakiety';
 
   @override
-  String get emojiForMessage => 'Emoji do wiadomości';
+  String get aboutAndLicences => 'O aplikacji i licencje';
+
+  @override
+  String get emojiTag => 'Emoji do wiadomości';
+
+  @override
+  String get emojiRecent => 'Ostatnie';
+
+  @override
+  String get noEmoji => 'Bez emoji';
 
   @override
   String get saveToGallery => 'Zapisz w galerii';
 
   @override
   String get share => 'Udostępnij';
-
-  @override
-  String get previewEmpty => 'Napisz coś poniżej…';
-
-  @override
-  String get textHint => 'Wpisz tutaj swój tekst…';
-
-  @override
-  String get advancedSettings => 'Ustawienia zaawansowane';
 
   @override
   String get savedToGallery => 'Zapisano w galerii!';
@@ -48,20 +48,16 @@ class AppLocalizationsPl extends AppLocalizations {
   String get shareFailed => 'Nie udało się udostępnić';
 
   @override
-  String presetSheetMissing(String preset, String sheet) {
-    return 'Czcionka presetu „$preset” jest niedostępna, użyto $sheet.';
-  }
+  String get emptyCanvasHint => 'Napisz coś poniżej…';
 
   @override
-  String presetDefaultName(String sheet, DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
-    final String dateString = dateDateFormat.format(date);
-
-    return '$sheet – $dateString';
-  }
+  String get textHint => 'Wpisz tutaj swój tekst…';
 
   @override
-  String get presetFallbackName => 'Preset';
+  String get advancedSettings => 'Ustawienia zaawansowane';
+
+  @override
+  String get presetDefaultName => 'Preset';
 
   @override
   String get newPreset => 'Nowy preset';
@@ -70,43 +66,58 @@ class AppLocalizationsPl extends AppLocalizations {
   String get renamePreset => 'Zmień nazwę presetu';
 
   @override
+  String presetSheetMissing(String preset, String sheet) {
+    return 'Czcionka presetu „$preset” jest niedostępna, użyto $sheet.';
+  }
+
+  @override
+  String get save => 'Zapisz';
+
+  @override
+  String get savePresetTooltip => 'Zapisz bieżącą czcionkę i styl jako preset';
+
+  @override
+  String get saveAsNewPreset => 'Zapisz bieżące jako nowy preset';
+
+  @override
+  String get overwritePreset => 'Nadpisz bieżącymi ustawieniami';
+
+  @override
+  String get rename => 'Zmień nazwę';
+
+  @override
+  String get delete => 'Usuń';
+
+  @override
+  String get cancel => 'Anuluj';
+
+  @override
+  String get nameLabel => 'Nazwa';
+
+  @override
+  String get deletePresetTitle => 'Usunąć preset?';
+
+  @override
+  String deletePresetBody(String name) {
+    return '„$name” zostanie usunięty. Tekst w edytorze zostaje.';
+  }
+
+  @override
   String get restorePurchases => 'Przywróć zakupy';
 
   @override
   String get purchasesRestored => 'Zakupy przywrócone.';
 
   @override
-  String get packsIntro =>
-      'Wszystkie funkcje aplikacji są bezpłatne. Pakiety dodają kolejne czcionki i presety.';
+  String get purchasesRestoredUnlocked =>
+      'Zakupy przywrócone. Wszystko, co kupiłeś(-aś), jest odblokowane.';
 
   @override
   String get owned => 'Kupione';
 
   @override
-  String fontCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count czcionki',
-      many: '$count czcionek',
-      few: '$count czcionki',
-      one: '$count czcionka',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String presetCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count presetu',
-      many: '$count presetów',
-      few: '$count presety',
-      one: '$count preset',
-    );
-    return '$_temp0';
-  }
+  String get packsIntro =>
+      'Wszystkie funkcje aplikacji są bezpłatne. Pakiety dodają kolejne czcionki i presety.';
 
   @override
   String get purchasePending =>
@@ -114,26 +125,6 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get purchaseFailed => 'Zakup się nie powiódł. Spróbuj ponownie.';
-
-  @override
-  String get purchasesRestoredUnlocked =>
-      'Zakupy przywrócone. Wszystko, co kupiłeś(-aś), jest odblokowane.';
-
-  @override
-  String paywallPresets(String names) {
-    return 'Presety: $names';
-  }
-
-  @override
-  String get unlimitedPresets => 'Nieograniczona liczba własnych presetów';
-
-  @override
-  String get buyOnce =>
-      'Kupujesz raz, masz na zawsze, także na innych urządzeniach';
-
-  @override
-  String get allFeaturesFree =>
-      'Wszystkie funkcje aplikacji pozostają bezpłatne';
 
   @override
   String get storeUnavailable =>
@@ -145,46 +136,11 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get notForSale => 'Jeszcze niedostępne w sprzedaży';
+  String get notForSaleYet => 'Jeszcze niedostępne w sprzedaży';
 
   @override
-  String get loadingPrice => 'Wczytywanie ceny…';
-
-  @override
-  String buyAllFor(String bundle, String price) {
-    return '$bundle: wszystkie pakiety za $price';
-  }
-
-  @override
-  String get save => 'Zapisz';
-
-  @override
-  String get presetSaveTooltip => 'Zapisz bieżącą czcionkę i styl jako preset';
-
-  @override
-  String get presetSaveAsNew => 'Zapisz bieżące jako nowy preset';
-
-  @override
-  String get presetOverwrite => 'Nadpisz bieżącymi ustawieniami';
-
-  @override
-  String get rename => 'Zmień nazwę';
-
-  @override
-  String get delete => 'Usuń';
-
-  @override
-  String get presetName => 'Nazwa';
-
-  @override
-  String get cancel => 'Anuluj';
-
-  @override
-  String get deletePresetTitle => 'Usunąć preset?';
-
-  @override
-  String deletePresetBody(String name) {
-    return '„$name” zostanie usunięty. Tekst w edytorze zostaje.';
+  String allPacksFor(String name, String price) {
+    return '$name: wszystkie pakiety za $price';
   }
 
   @override
@@ -221,48 +177,108 @@ class AppLocalizationsPl extends AppLocalizations {
   String get categoryMaterial => 'Materiały';
 
   @override
-  String get noEmoji => 'Bez emoji';
-
-  @override
-  String get saveAlignedImage => 'Zapisz wyrównany obraz';
-
-  @override
-  String savedPath(String path) {
+  String gridSaved(String path) {
     return 'Zapisano: $path';
   }
 
   @override
-  String errorMessage(String error) {
+  String gridError(String error) {
     return 'Błąd: $error';
   }
 
   @override
-  String gridAlignmentFile(String file) {
-    return 'Wyrównanie siatki — $file';
+  String get gridSaveDialogTitle => 'Zapisz wyrównany obraz';
+
+  @override
+  String get gridOpenAnother => 'Otwórz inny obraz';
+
+  @override
+  String get gridHide => 'Ukryj siatkę';
+
+  @override
+  String get gridShow => 'Pokaż siatkę';
+
+  @override
+  String get gridReset => 'Resetuj siatkę';
+
+  @override
+  String get gridExport => 'Eksportuj wyrównany obraz';
+
+  @override
+  String get gridOpenImage => 'Otwórz obraz';
+
+  @override
+  String get gridOpenHint => 'Otwórz zdjęcie wypełnionego szablonu';
+
+  @override
+  String get gridDragHint =>
+      'Przeciągnij 4 rogi, aby siatka pasowała do zdjęcia,\na potem wyeksportuj obraz z poprawioną perspektywą.';
+
+  @override
+  String sheetCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count czcionki',
+      many: '$count czcionek',
+      few: '$count czcionki',
+      one: '$count czcionka',
+    );
+    return '$_temp0';
   }
 
   @override
-  String get openAnotherImage => 'Otwórz inny obraz';
+  String presetCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count presetu',
+      many: '$count presetów',
+      few: '$count presety',
+      one: '$count preset',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get hideGrid => 'Ukryj siatkę';
+  String emojiCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count emoji',
+      many: '$count emoji',
+      few: '$count emoji',
+      one: '$count emoji',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get showGrid => 'Pokaż siatkę';
+  String presetsList(String names) {
+    return 'Presety: $names';
+  }
 
   @override
-  String get resetGrid => 'Resetuj siatkę';
+  String get unlimitedPresets => 'Nieograniczona liczba własnych presetów';
 
   @override
-  String get exportAlignedImage => 'Eksportuj wyrównany obraz';
+  String get buyOnceKeepForever =>
+      'Kupujesz raz, masz na zawsze, także na innych urządzeniach';
 
   @override
-  String get openTemplatePhoto => 'Otwórz zdjęcie wypełnionego szablonu';
+  String get featuresStayFree =>
+      'Wszystkie funkcje aplikacji pozostają bezpłatne';
 
   @override
-  String get openImage => 'Otwórz obraz';
+  String get loadingPrice => 'Wczytywanie ceny…';
 
   @override
-  String get gridInstructions =>
-      'Przeciągnij 4 rogi, aby siatka pasowała do zdjęcia,\na potem wyeksportuj obraz z poprawioną perspektywą.';
+  String get statsToggle => 'Anonimowe statystyki użycia';
+
+  @override
+  String get statsToggleSubtitle =>
+      'Które ekrany i funkcje są używane, żeby aplikacja mogła się ulepszać. Nigdy to, co piszesz; bez konta i bez identyfikatora.';
+
+  @override
+  String get rateApp => 'Oceń aplikację';
 }

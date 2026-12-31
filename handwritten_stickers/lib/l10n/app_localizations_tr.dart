@@ -9,10 +9,10 @@ class AppLocalizationsTr extends AppLocalizations {
   AppLocalizationsTr([String locale = 'tr']) : super(locale);
 
   @override
-  String get navTextEditor => 'Metin düzenleyici';
+  String get navEditor => 'Metin düzenleyici';
 
   @override
-  String get navGridAlignment => 'Izgara hizalama';
+  String get navGrid => 'Izgara hizalama';
 
   @override
   String get editorTitle => 'El yazısı metin';
@@ -21,22 +21,22 @@ class AppLocalizationsTr extends AppLocalizations {
   String get packs => 'Paketler';
 
   @override
-  String get emojiForMessage => 'Mesaj için emoji';
+  String get aboutAndLicences => 'Uygulama hakkında ve lisanslar';
+
+  @override
+  String get emojiTag => 'Mesaj için emoji';
+
+  @override
+  String get emojiRecent => 'Son kullanılanlar';
+
+  @override
+  String get noEmoji => 'Emoji yok';
 
   @override
   String get saveToGallery => 'Galeriye kaydet';
 
   @override
   String get share => 'Paylaş';
-
-  @override
-  String get previewEmpty => 'Aşağıya bir şey yaz…';
-
-  @override
-  String get textHint => 'Metnini buraya yaz…';
-
-  @override
-  String get advancedSettings => 'Gelişmiş ayarlar';
 
   @override
   String get savedToGallery => 'Galeriye kaydedildi!';
@@ -48,20 +48,16 @@ class AppLocalizationsTr extends AppLocalizations {
   String get shareFailed => 'Paylaşım başarısız oldu';
 
   @override
-  String presetSheetMissing(String preset, String sheet) {
-    return '“$preset” ön ayarının yazı tipi kullanılamıyor, $sheet kullanılıyor.';
-  }
+  String get emptyCanvasHint => 'Aşağıya bir şey yaz…';
 
   @override
-  String presetDefaultName(String sheet, DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
-    final String dateString = dateDateFormat.format(date);
-
-    return '$sheet – $dateString';
-  }
+  String get textHint => 'Metnini buraya yaz…';
 
   @override
-  String get presetFallbackName => 'Ön ayar';
+  String get advancedSettings => 'Gelişmiş ayarlar';
+
+  @override
+  String get presetDefaultName => 'Ön ayar';
 
   @override
   String get newPreset => 'Yeni ön ayar';
@@ -70,39 +66,59 @@ class AppLocalizationsTr extends AppLocalizations {
   String get renamePreset => 'Ön ayarı yeniden adlandır';
 
   @override
+  String presetSheetMissing(String preset, String sheet) {
+    return '“$preset” ön ayarının yazı tipi kullanılamıyor, $sheet kullanılıyor.';
+  }
+
+  @override
+  String get save => 'Kaydet';
+
+  @override
+  String get savePresetTooltip =>
+      'Geçerli yazı tipini ve stili ön ayar olarak kaydet';
+
+  @override
+  String get saveAsNewPreset => 'Geçerli ayarı yeni ön ayar olarak kaydet';
+
+  @override
+  String get overwritePreset => 'Geçerli ayarlarla üzerine yaz';
+
+  @override
+  String get rename => 'Yeniden adlandır';
+
+  @override
+  String get delete => 'Sil';
+
+  @override
+  String get cancel => 'İptal';
+
+  @override
+  String get nameLabel => 'Ad';
+
+  @override
+  String get deletePresetTitle => 'Ön ayar silinsin mi?';
+
+  @override
+  String deletePresetBody(String name) {
+    return '“$name” silinecek. Düzenleyicideki metin kalır.';
+  }
+
+  @override
   String get restorePurchases => 'Satın alımları geri yükle';
 
   @override
   String get purchasesRestored => 'Satın alımlar geri yüklendi.';
 
   @override
-  String get packsIntro =>
-      'Uygulamanın tüm özellikleri ücretsizdir. Paketler yeni yazı tipleri ve ön ayarlar ekler.';
+  String get purchasesRestoredUnlocked =>
+      'Satın alımlar geri yüklendi. Aldığın her şeyin kilidi açık.';
 
   @override
   String get owned => 'Satın alındı';
 
   @override
-  String fontCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count yazı tipi',
-      one: '$count yazı tipi',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String presetCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count ön ayar',
-      one: '$count ön ayar',
-    );
-    return '$_temp0';
-  }
+  String get packsIntro =>
+      'Uygulamanın tüm özellikleri ücretsizdir. Paketler yeni yazı tipleri ve ön ayarlar ekler.';
 
   @override
   String get purchasePending =>
@@ -110,24 +126,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get purchaseFailed => 'Satın alma başarısız oldu. Lütfen tekrar dene.';
-
-  @override
-  String get purchasesRestoredUnlocked =>
-      'Satın alımlar geri yüklendi. Aldığın her şeyin kilidi açık.';
-
-  @override
-  String paywallPresets(String names) {
-    return 'Ön ayarlar: $names';
-  }
-
-  @override
-  String get unlimitedPresets => 'Sınırsız kendi ön ayarın';
-
-  @override
-  String get buyOnce => 'Bir kez al, sonsuza dek senin, diğer cihazlarında da';
-
-  @override
-  String get allFeaturesFree => 'Uygulamanın tüm özellikleri ücretsiz kalır';
 
   @override
   String get storeUnavailable =>
@@ -139,47 +137,11 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get notForSale => 'Henüz satışta değil';
+  String get notForSaleYet => 'Henüz satışta değil';
 
   @override
-  String get loadingPrice => 'Fiyat yükleniyor…';
-
-  @override
-  String buyAllFor(String bundle, String price) {
-    return '$bundle: tüm paketler $price';
-  }
-
-  @override
-  String get save => 'Kaydet';
-
-  @override
-  String get presetSaveTooltip =>
-      'Geçerli yazı tipini ve stili ön ayar olarak kaydet';
-
-  @override
-  String get presetSaveAsNew => 'Geçerli ayarı yeni ön ayar olarak kaydet';
-
-  @override
-  String get presetOverwrite => 'Geçerli ayarlarla üzerine yaz';
-
-  @override
-  String get rename => 'Yeniden adlandır';
-
-  @override
-  String get delete => 'Sil';
-
-  @override
-  String get presetName => 'Ad';
-
-  @override
-  String get cancel => 'İptal';
-
-  @override
-  String get deletePresetTitle => 'Ön ayar silinsin mi?';
-
-  @override
-  String deletePresetBody(String name) {
-    return '“$name” silinecek. Düzenleyicideki metin kalır.';
+  String allPacksFor(String name, String price) {
+    return '$name: tüm paketler $price';
   }
 
   @override
@@ -216,48 +178,101 @@ class AppLocalizationsTr extends AppLocalizations {
   String get categoryMaterial => 'Malzemeler';
 
   @override
-  String get noEmoji => 'Emoji yok';
-
-  @override
-  String get saveAlignedImage => 'Hizalanmış görseli kaydet';
-
-  @override
-  String savedPath(String path) {
+  String gridSaved(String path) {
     return 'Kaydedildi: $path';
   }
 
   @override
-  String errorMessage(String error) {
+  String gridError(String error) {
     return 'Hata: $error';
   }
 
   @override
-  String gridAlignmentFile(String file) {
-    return 'Izgara hizalama — $file';
+  String get gridSaveDialogTitle => 'Hizalanmış görseli kaydet';
+
+  @override
+  String get gridOpenAnother => 'Başka görsel aç';
+
+  @override
+  String get gridHide => 'Izgarayı gizle';
+
+  @override
+  String get gridShow => 'Izgarayı göster';
+
+  @override
+  String get gridReset => 'Izgarayı sıfırla';
+
+  @override
+  String get gridExport => 'Hizalanmış görseli dışa aktar';
+
+  @override
+  String get gridOpenImage => 'Görsel aç';
+
+  @override
+  String get gridOpenHint => 'Doldurduğun şablonun fotoğrafını aç';
+
+  @override
+  String get gridDragHint =>
+      'Izgara fotoğrafa otursun diye 4 köşeyi sürükle,\nsonra perspektifi düzeltilmiş görseli dışa aktar.';
+
+  @override
+  String sheetCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count yazı tipi',
+      one: '$count yazı tipi',
+    );
+    return '$_temp0';
   }
 
   @override
-  String get openAnotherImage => 'Başka görsel aç';
+  String presetCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ön ayar',
+      one: '$count ön ayar',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get hideGrid => 'Izgarayı gizle';
+  String emojiCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count emoji',
+      one: '$count emoji',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get showGrid => 'Izgarayı göster';
+  String presetsList(String names) {
+    return 'Ön ayarlar: $names';
+  }
 
   @override
-  String get resetGrid => 'Izgarayı sıfırla';
+  String get unlimitedPresets => 'Sınırsız kendi ön ayarın';
 
   @override
-  String get exportAlignedImage => 'Hizalanmış görseli dışa aktar';
+  String get buyOnceKeepForever =>
+      'Bir kez al, sonsuza dek senin, diğer cihazlarında da';
 
   @override
-  String get openTemplatePhoto => 'Doldurduğun şablonun fotoğrafını aç';
+  String get featuresStayFree => 'Uygulamanın tüm özellikleri ücretsiz kalır';
 
   @override
-  String get openImage => 'Görsel aç';
+  String get loadingPrice => 'Fiyat yükleniyor…';
 
   @override
-  String get gridInstructions =>
-      'Izgara fotoğrafa otursun diye 4 köşeyi sürükle,\nsonra perspektifi düzeltilmiş görseli dışa aktar.';
+  String get statsToggle => 'Anonim kullanım istatistikleri';
+
+  @override
+  String get statsToggleSubtitle =>
+      'Uygulamanın daha iyi olabilmesi için hangi ekranların ve özelliklerin kullanıldığı. Yazdıkların asla, hesap yok, tanımlayıcı yok.';
+
+  @override
+  String get rateApp => 'Uygulamayı puanla';
 }

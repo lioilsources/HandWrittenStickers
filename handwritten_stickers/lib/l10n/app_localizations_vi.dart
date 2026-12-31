@@ -9,10 +9,10 @@ class AppLocalizationsVi extends AppLocalizations {
   AppLocalizationsVi([String locale = 'vi']) : super(locale);
 
   @override
-  String get navTextEditor => 'Trình soạn văn bản';
+  String get navEditor => 'Trình soạn văn bản';
 
   @override
-  String get navGridAlignment => 'Căn lưới';
+  String get navGrid => 'Căn lưới';
 
   @override
   String get editorTitle => 'Chữ viết tay';
@@ -21,22 +21,22 @@ class AppLocalizationsVi extends AppLocalizations {
   String get packs => 'Gói';
 
   @override
-  String get emojiForMessage => 'Emoji cho tin nhắn';
+  String get aboutAndLicences => 'Về ứng dụng và giấy phép';
+
+  @override
+  String get emojiTag => 'Emoji cho tin nhắn';
+
+  @override
+  String get emojiRecent => 'Gần đây';
+
+  @override
+  String get noEmoji => 'Không emoji';
 
   @override
   String get saveToGallery => 'Lưu vào thư viện';
 
   @override
   String get share => 'Chia sẻ';
-
-  @override
-  String get previewEmpty => 'Hãy viết gì đó bên dưới…';
-
-  @override
-  String get textHint => 'Nhập văn bản của bạn tại đây…';
-
-  @override
-  String get advancedSettings => 'Cài đặt nâng cao';
 
   @override
   String get savedToGallery => 'Đã lưu vào thư viện!';
@@ -48,20 +48,16 @@ class AppLocalizationsVi extends AppLocalizations {
   String get shareFailed => 'Chia sẻ thất bại';
 
   @override
-  String presetSheetMissing(String preset, String sheet) {
-    return 'Phông chữ của mẫu “$preset” không có sẵn, đang dùng $sheet.';
-  }
+  String get emptyCanvasHint => 'Hãy viết gì đó bên dưới…';
 
   @override
-  String presetDefaultName(String sheet, DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
-    final String dateString = dateDateFormat.format(date);
-
-    return '$sheet – $dateString';
-  }
+  String get textHint => 'Nhập văn bản của bạn tại đây…';
 
   @override
-  String get presetFallbackName => 'Mẫu';
+  String get advancedSettings => 'Cài đặt nâng cao';
+
+  @override
+  String get presetDefaultName => 'Mẫu';
 
   @override
   String get newPreset => 'Mẫu mới';
@@ -70,37 +66,58 @@ class AppLocalizationsVi extends AppLocalizations {
   String get renamePreset => 'Đổi tên mẫu';
 
   @override
+  String presetSheetMissing(String preset, String sheet) {
+    return 'Phông chữ của mẫu “$preset” không có sẵn, đang dùng $sheet.';
+  }
+
+  @override
+  String get save => 'Lưu';
+
+  @override
+  String get savePresetTooltip => 'Lưu phông chữ và kiểu hiện tại thành mẫu';
+
+  @override
+  String get saveAsNewPreset => 'Lưu hiện tại thành mẫu mới';
+
+  @override
+  String get overwritePreset => 'Ghi đè bằng cài đặt hiện tại';
+
+  @override
+  String get rename => 'Đổi tên';
+
+  @override
+  String get delete => 'Xóa';
+
+  @override
+  String get cancel => 'Hủy';
+
+  @override
+  String get nameLabel => 'Tên';
+
+  @override
+  String get deletePresetTitle => 'Xóa mẫu?';
+
+  @override
+  String deletePresetBody(String name) {
+    return '“$name” sẽ bị xóa. Văn bản trong trình soạn vẫn giữ nguyên.';
+  }
+
+  @override
   String get restorePurchases => 'Khôi phục giao dịch mua';
 
   @override
   String get purchasesRestored => 'Đã khôi phục giao dịch mua.';
 
   @override
-  String get packsIntro =>
-      'Mọi tính năng của ứng dụng đều miễn phí. Các gói thêm phông chữ và mẫu mới.';
+  String get purchasesRestoredUnlocked =>
+      'Đã khôi phục giao dịch mua. Mọi thứ bạn đã mua đều được mở khóa.';
 
   @override
   String get owned => 'Đã sở hữu';
 
   @override
-  String fontCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count phông chữ',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String presetCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count mẫu',
-    );
-    return '$_temp0';
-  }
+  String get packsIntro =>
+      'Mọi tính năng của ứng dụng đều miễn phí. Các gói thêm phông chữ và mẫu mới.';
 
   @override
   String get purchasePending =>
@@ -108,24 +125,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get purchaseFailed => 'Mua không thành công. Vui lòng thử lại.';
-
-  @override
-  String get purchasesRestoredUnlocked =>
-      'Đã khôi phục giao dịch mua. Mọi thứ bạn đã mua đều được mở khóa.';
-
-  @override
-  String paywallPresets(String names) {
-    return 'Mẫu: $names';
-  }
-
-  @override
-  String get unlimitedPresets => 'Không giới hạn mẫu của riêng bạn';
-
-  @override
-  String get buyOnce => 'Mua một lần, dùng mãi mãi, cả trên các thiết bị khác';
-
-  @override
-  String get allFeaturesFree => 'Mọi tính năng của ứng dụng vẫn miễn phí';
 
   @override
   String get storeUnavailable =>
@@ -137,46 +136,11 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get notForSale => 'Chưa được bán';
+  String get notForSaleYet => 'Chưa được bán';
 
   @override
-  String get loadingPrice => 'Đang tải giá…';
-
-  @override
-  String buyAllFor(String bundle, String price) {
-    return '$bundle: tất cả các gói với giá $price';
-  }
-
-  @override
-  String get save => 'Lưu';
-
-  @override
-  String get presetSaveTooltip => 'Lưu phông chữ và kiểu hiện tại thành mẫu';
-
-  @override
-  String get presetSaveAsNew => 'Lưu hiện tại thành mẫu mới';
-
-  @override
-  String get presetOverwrite => 'Ghi đè bằng cài đặt hiện tại';
-
-  @override
-  String get rename => 'Đổi tên';
-
-  @override
-  String get delete => 'Xóa';
-
-  @override
-  String get presetName => 'Tên';
-
-  @override
-  String get cancel => 'Hủy';
-
-  @override
-  String get deletePresetTitle => 'Xóa mẫu?';
-
-  @override
-  String deletePresetBody(String name) {
-    return '“$name” sẽ bị xóa. Văn bản trong trình soạn vẫn giữ nguyên.';
+  String allPacksFor(String name, String price) {
+    return '$name: tất cả các gói với giá $price';
   }
 
   @override
@@ -213,48 +177,98 @@ class AppLocalizationsVi extends AppLocalizations {
   String get categoryMaterial => 'Chất liệu';
 
   @override
-  String get noEmoji => 'Không emoji';
-
-  @override
-  String get saveAlignedImage => 'Lưu ảnh đã căn';
-
-  @override
-  String savedPath(String path) {
+  String gridSaved(String path) {
     return 'Đã lưu: $path';
   }
 
   @override
-  String errorMessage(String error) {
+  String gridError(String error) {
     return 'Lỗi: $error';
   }
 
   @override
-  String gridAlignmentFile(String file) {
-    return 'Căn lưới — $file';
+  String get gridSaveDialogTitle => 'Lưu ảnh đã căn';
+
+  @override
+  String get gridOpenAnother => 'Mở ảnh khác';
+
+  @override
+  String get gridHide => 'Ẩn lưới';
+
+  @override
+  String get gridShow => 'Hiện lưới';
+
+  @override
+  String get gridReset => 'Đặt lại lưới';
+
+  @override
+  String get gridExport => 'Xuất ảnh đã căn';
+
+  @override
+  String get gridOpenImage => 'Mở ảnh';
+
+  @override
+  String get gridOpenHint => 'Mở ảnh chụp mẫu bạn đã viết tay';
+
+  @override
+  String get gridDragHint =>
+      'Kéo 4 góc để lưới khớp với ảnh,\nrồi xuất ảnh đã chỉnh phối cảnh.';
+
+  @override
+  String sheetCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count phông chữ',
+    );
+    return '$_temp0';
   }
 
   @override
-  String get openAnotherImage => 'Mở ảnh khác';
+  String presetCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mẫu',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get hideGrid => 'Ẩn lưới';
+  String emojiCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count emoji',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get showGrid => 'Hiện lưới';
+  String presetsList(String names) {
+    return 'Mẫu: $names';
+  }
 
   @override
-  String get resetGrid => 'Đặt lại lưới';
+  String get unlimitedPresets => 'Không giới hạn mẫu của riêng bạn';
 
   @override
-  String get exportAlignedImage => 'Xuất ảnh đã căn';
+  String get buyOnceKeepForever =>
+      'Mua một lần, dùng mãi mãi, cả trên các thiết bị khác';
 
   @override
-  String get openTemplatePhoto => 'Mở ảnh chụp mẫu bạn đã viết tay';
+  String get featuresStayFree => 'Mọi tính năng của ứng dụng vẫn miễn phí';
 
   @override
-  String get openImage => 'Mở ảnh';
+  String get loadingPrice => 'Đang tải giá…';
 
   @override
-  String get gridInstructions =>
-      'Kéo 4 góc để lưới khớp với ảnh,\nrồi xuất ảnh đã chỉnh phối cảnh.';
+  String get statsToggle => 'Thống kê sử dụng ẩn danh';
+
+  @override
+  String get statsToggleSubtitle =>
+      'Màn hình và tính năng nào được dùng, để ứng dụng tốt hơn. Không bao giờ là nội dung bạn viết, không tài khoản, không mã định danh.';
+
+  @override
+  String get rateApp => 'Đánh giá ứng dụng';
 }

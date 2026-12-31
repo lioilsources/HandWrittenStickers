@@ -2,7 +2,9 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:ol1n_telemetry/ol1n_telemetry.dart';
 
+import '../l10n/l10n.dart';
 import '../models/content_pack.dart';
 import '../models/emoji_tag.dart';
 import '../models/glyph.dart';
@@ -14,6 +16,8 @@ import '../services/glyph_loader.dart';
 import '../services/glyph_renderer.dart';
 import '../services/image_exporter.dart';
 import '../services/preset_store.dart';
+import '../services/rating.dart';
+import '../telemetry/telemetry_dictionary.dart';
 import '../widgets/emoji_picker.dart';
 import '../widgets/emoji_sticker.dart';
 import 'packs_screen.dart';
@@ -22,8 +26,6 @@ import '../widgets/paywall_sheet.dart';
 import '../widgets/preset_selector.dart';
 import '../widgets/sheet_selector.dart';
 import '../widgets/style_params_panel.dart';
-import '../l10n/app_localizations.dart';
-import '../l10n/content_language.dart';
 
 /// Main editor screen for creating handwritten text
 class CanvasEditorScreen extends StatefulWidget {
@@ -58,9 +60,10 @@ class _CanvasEditorScreenState extends State<CanvasEditorScreen> {
   GlyphSheet? _sheet;
   late GlyphRenderer _renderer;
 
-  /// Language of preset and pack names, from the app locale; set before
-  /// anything loads (see [didChangeDependencies]).
-  late final String _language;
+  /// Language of pack and built-in preset names, from the first locale.
+  String _language = 'en';
+  bool _started = false;
+
   late final PresetStore _presets =
       widget.presetStore ?? PresetStore(language: _language);
   late final EntitlementService _entitlements =
@@ -82,20 +85,20 @@ class _CanvasEditorScreenState extends State<CanvasEditorScreen> {
   static const double _canvasWidth = 800;
   static const double _baseGlyphHeight = 30;
 
-  bool _started = false;
-
   @override
   void initState() {
     super.initState();
     _textController.addListener(_onTextChanged);
   }
 
+  /// Loading starts here, not in [initState]: content names need the
+  /// locale.
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (_started) return;
     _started = true;
-    _language = contentLanguageOf(Localizations.localeOf(context));
+    _language = context.contentLanguage;
     _initializeSheets();
     _initializeEntitlements();
     _loadEmoji();
@@ -145,7 +148,7 @@ class _CanvasEditorScreenState extends State<CanvasEditorScreen> {
   }
 
   /// Pack the current look needs and the user does not own: the sheet's,
-  /// else that of the applied (unchanged) preset.
+  /// else that of the applied (unchanged) preset, else the emoji style's.
   ContentPack? get _lockedPack {
     final sheet = _sheet;
     if (sheet != null && !_entitlements.canUseSheet(sheet)) {
@@ -155,22 +158,29 @@ class _CanvasEditorScreenState extends State<CanvasEditorScreen> {
     if (preset != null && !_modified && !_entitlements.canUsePreset(preset)) {
       return _entitlements.packs.byId(preset.pack);
     }
+    final style = _emojiIndex?.styleById(_emoji?.style);
+    if (style != null && !_entitlements.ownsPack(style.pack)) {
+      return _entitlements.packs.byId(style.pack);
+    }
     return null;
   }
 
   Future<GlyphLoader> _sampleLoader(GlyphSheet sheet) async =>
       _loaderFor(sheet);
 
-  /// Offers [pack]; true once the user owns it.
-  Future<bool> _offerPack(ContentPack pack) async {
+  /// Offers [pack]; true once the user owns it. [source] says what opened
+  /// the offer (anonymous statistics).
+  Future<bool> _offerPack(ContentPack pack, {required String source}) async {
     final owned = await showPaywall(
       context,
       entitlements: _entitlements,
       pack: pack,
+      source: source,
       contents: PackContents.of(
         pack,
         sheets: _sheetIndex?.sheets ?? const [],
         presets: _presets.builtIns,
+        emoji: _emojiIndex,
       ),
       loaderFor: _sampleLoader,
     );
@@ -182,7 +192,7 @@ class _CanvasEditorScreenState extends State<CanvasEditorScreen> {
   Future<bool> _ensureOwned() async {
     final pack = _lockedPack;
     if (pack == null) return true;
-    return _offerPack(pack);
+    return _offerPack(pack, source: 'export');
   }
 
   /// Saving the user's own presets is the `presets` pack.
@@ -190,16 +200,24 @@ class _CanvasEditorScreenState extends State<CanvasEditorScreen> {
     if (_entitlements.canSavePresets) return true;
     final pack = _entitlements.packs.forFeature(ContentPack.savePresetsFeature);
     if (pack == null) return true;
-    return _offerPack(pack);
+    return _offerPack(pack, source: 'preset_save');
+  }
+
+  /// A tap on a sheet or preset from a pack the user does not own.
+  void _reportLocked(String? packId) {
+    if (kPackIds.contains(packId)) Telemetry.lockedTap(packId!);
   }
 
   void _openPacks() {
+    Telemetry.feature('packs_open');
     Navigator.of(context).push(
       MaterialPageRoute<void>(
+        settings: const RouteSettings(name: '/packs'),
         builder: (_) => PacksScreen(
           entitlements: _entitlements,
           sheets: _sheetIndex?.sheets ?? const [],
           presets: _presets.builtIns,
+          emoji: _emojiIndex,
           loaderFor: _sampleLoader,
         ),
       ),
@@ -208,18 +226,40 @@ class _CanvasEditorScreenState extends State<CanvasEditorScreen> {
 
   Future<void> _loadEmoji() async {
     try {
-      final index = await EmojiIndex.load();
+      final index = await EmojiIndex.load(language: _language);
       if (mounted) setState(() => _emojiIndex = index);
     } catch (e) {
       debugPrint('CanvasEditor: no emoji stickers ($e)');
     }
   }
 
+  /// The sticker the empty emoji spot shows, faded, as the add button: a
+  /// smiley if the index has one.
+  EmojiTag? get _placeholderEmoji {
+    final tags = _emojiIndex?.tags ?? const <EmojiTag>[];
+    for (final e in const ['😊', '🙂', '😀', '😄']) {
+      for (final t in tags) {
+        if (t.emoji == e) return t;
+      }
+    }
+    return tags.isEmpty ? null : tags.first;
+  }
+
   Future<void> _pickEmoji() async {
     final index = _emojiIndex;
     if (index == null) return;
-    final tag = await showEmojiPicker(context, index: index, selected: _emoji);
-    if (mounted) setState(() => _emoji = tag);
+    final tag = await showEmojiPicker(
+      context,
+      index: index,
+      selected: _emoji,
+      recentIds: _presets.recentEmoji,
+      style: _presets.emojiStyle,
+      isLocked: (s) => !_entitlements.ownsPack(s.pack),
+    );
+    if (!mounted) return;
+    if (tag != null && tag != _emoji) Telemetry.feature('emoji');
+    setState(() => _emoji = tag);
+    if (tag != null) _presets.noteEmojiUsed(tag.id, style: tag.style);
   }
 
   Future<void> _initializeSheets() async {
@@ -227,6 +267,7 @@ class _CanvasEditorScreenState extends State<CanvasEditorScreen> {
     try {
       index = await GlyphSheetIndex.load(
         includeUnbundled: widget.includeUnbundledSheets,
+        language: _language,
       );
     } catch (e) {
       debugPrint(
@@ -271,6 +312,8 @@ class _CanvasEditorScreenState extends State<CanvasEditorScreen> {
 
   Future<void> _onSheetChanged(GlyphSheet sheet) async {
     if (sheet == _sheet) return;
+    Telemetry.feature('sheet_change');
+    if (!_entitlements.canUseSheet(sheet)) _reportLocked(sheet.pack);
     final loader = await _prepareLoader(sheet, _sheetIndex);
     if (!mounted) return;
     setState(() {
@@ -328,15 +371,16 @@ class _CanvasEditorScreenState extends State<CanvasEditorScreen> {
   Future<void> _applyPreset(Preset preset) async {
     final index = _sheetIndex;
     if (index == null) return;
+    Telemetry.feature('preset_apply');
+    if (!_entitlements.canUsePreset(preset)) _reportLocked(preset.pack);
     var sheet = index.byId(preset.sheetId);
     if (sheet == null) {
       sheet = index.defaultSheet;
+      Telemetry.errorShown('preset_sheet');
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            AppLocalizations.of(
-              context,
-            ).presetSheetMissing(preset.name, sheet.name),
+            context.l10n.presetSheetMissing(preset.name, sheet.name),
           ),
         ),
       );
@@ -354,11 +398,9 @@ class _CanvasEditorScreenState extends State<CanvasEditorScreen> {
   }
 
   String _defaultPresetName() {
-    final l = AppLocalizations.of(context);
-    return l.presetDefaultName(
-      _sheet?.name ?? l.presetFallbackName,
-      DateTime.now(),
-    );
+    final now = DateTime.now();
+    final name = _sheet?.name ?? context.l10n.presetDefaultName;
+    return '$name – ${now.day}. ${now.month}.';
   }
 
   Future<void> _saveAsNewPreset() async {
@@ -367,7 +409,7 @@ class _CanvasEditorScreenState extends State<CanvasEditorScreen> {
     final sheet = _sheet!;
     final name = await showPresetNameDialog(
       context,
-      title: AppLocalizations.of(context).newPreset,
+      title: context.l10n.newPreset,
       initial: _defaultPresetName(),
     );
     if (name == null || !mounted) return;
@@ -376,6 +418,7 @@ class _CanvasEditorScreenState extends State<CanvasEditorScreen> {
       sheetId: sheet.id,
       style: _styleParams,
     );
+    Telemetry.feature('preset_save');
     if (!mounted) return;
     setState(() => _appliedPreset = preset);
     _scheduleSaveState();
@@ -407,7 +450,7 @@ class _CanvasEditorScreenState extends State<CanvasEditorScreen> {
         if (!await _ensureCanSavePresets() || !mounted) return;
         final name = await showPresetNameDialog(
           context,
-          title: AppLocalizations.of(context).renamePreset,
+          title: context.l10n.renamePreset,
           initial: preset.name,
         );
         if (name == null) return;
@@ -464,6 +507,7 @@ class _CanvasEditorScreenState extends State<CanvasEditorScreen> {
   }
 
   void _onStyleParamsChanged(StyleParams params) {
+    Telemetry.feature('style_adjust');
     setState(() {
       _styleParams = params;
     });
@@ -482,8 +526,30 @@ class _CanvasEditorScreenState extends State<CanvasEditorScreen> {
     }
   }
 
+  /// An export flow with what the sticker is made of: catalogue ids and
+  /// counts only, never the text itself.
+  TelemetryFlow _exportFlow(String target) {
+    final sheet = _sheet;
+    final preset = _appliedPreset;
+    final end = {'target': target, 'animated': _emoji != null};
+    return Telemetry.flow('export', {
+      ...end,
+      'sheet': telemetrySheet(sheet?.id),
+      'category': sheet?.category.name ?? 'handwriting',
+      'pack': telemetryPack(sheet?.pack),
+      'preset': telemetryPreset(
+        id: preset?.id,
+        builtIn: preset?.builtIn ?? false,
+      ),
+      'modified': _modified,
+      'chars': _textController.text.characters.length.clamp(0, 10000),
+    }, () => end);
+  }
+
   Future<void> _exportImage() async {
     if (!await _ensureOwned() || !mounted) return;
+    Telemetry.feature('save_gallery');
+    final flow = _exportFlow('gallery');
     final success = await _withExport(
       () => ImageExporter.saveToGallery(
         glyphs: _glyphs,
@@ -492,14 +558,24 @@ class _CanvasEditorScreenState extends State<CanvasEditorScreen> {
       ),
     );
 
+    final end = {'target': 'gallery', 'animated': _emoji != null};
+    if (success == null) {
+      flow.end('cancel', end); // another export was running
+    } else if (success) {
+      flow.end('ok', end);
+      Telemetry.activation();
+      Rating.stickerExported();
+    } else {
+      flow.end('error', end);
+      Telemetry.errorShown('save');
+      Rating.exportFailed();
+    }
     if (!mounted || success == null) return;
 
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
-          success
-              ? AppLocalizations.of(context).savedToGallery
-              : AppLocalizations.of(context).saveFailed,
+          success ? context.l10n.savedToGallery : context.l10n.saveFailed,
         ),
       ),
     );
@@ -515,22 +591,97 @@ class _CanvasEditorScreenState extends State<CanvasEditorScreen> {
     final origin = box == null
         ? null
         : box.localToGlobal(Offset.zero) & box.size;
+    Telemetry.feature('share');
+    final flow = _exportFlow('share');
+    final end = {'target': 'share', 'animated': _emoji != null};
     try {
-      await _withExport(
-        () => ImageExporter.shareImage(
+      final done = await _withExport(() async {
+        await ImageExporter.shareImage(
           glyphs: _glyphs,
           style: _styleParams,
           emoji: _emoji,
           origin: origin,
-        ),
-      );
+        );
+        return true;
+      });
+      if (done == null) {
+        flow.end('cancel', end); // another export was running
+      } else {
+        flow.end('ok', end);
+        Telemetry.activation();
+        Rating.stickerExported();
+      }
     } catch (e) {
       debugPrint('CanvasEditor: share failed ($e)');
+      flow.end('error', end);
+      Telemetry.errorShown('share');
+      Rating.exportFailed();
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(AppLocalizations.of(context).shareFailed)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(context.l10n.shareFailed)));
     }
+  }
+
+  void _openLicences() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        settings: const RouteSettings(name: '/licences'),
+        builder: (_) =>
+            const LicensePage(applicationName: 'Handwritten Stickers'),
+      ),
+    );
+  }
+
+  /// Licences, Rate the app, and the statistics switch when the build can
+  /// send any.
+  void _openAbout() {
+    showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      builder: (context) => SafeArea(
+        child: StatefulBuilder(
+          builder: (context, setSheetState) {
+            final l10n = context.l10n;
+            return Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                ListTile(
+                  key: const ValueKey('about-licences'),
+                  leading: const Icon(Icons.description_outlined),
+                  title: Text(l10n.aboutAndLicences),
+                  onTap: () {
+                    Navigator.pop(context);
+                    _openLicences();
+                  },
+                ),
+                ListTile(
+                  key: const ValueKey('about-rate'),
+                  leading: const Icon(Icons.star_outline),
+                  title: Text(l10n.rateApp),
+                  onTap: () {
+                    Navigator.pop(context);
+                    Rating.openStorePage();
+                  },
+                ),
+                if (Telemetry.isConfigured)
+                  SwitchListTile(
+                    key: const ValueKey('about-stats'),
+                    secondary: const Icon(Icons.insights_outlined),
+                    title: Text(l10n.statsToggle),
+                    subtitle: Text(l10n.statsToggleSubtitle),
+                    value: Telemetry.isEnabled,
+                    onChanged: (on) async {
+                      await Telemetry.setEnabled(on);
+                      setSheetState(() {});
+                    },
+                  ),
+              ],
+            );
+          },
+        ),
+      ),
+    );
   }
 
   /// The sticker scaled to fit the preview box, never past [_maxPreviewZoom]
@@ -540,8 +691,12 @@ class _CanvasEditorScreenState extends State<CanvasEditorScreen> {
   Widget _buildPreview() {
     return LayoutBuilder(
       builder: (context, box) {
-        // Same geometry as the export, so the emoji sits where it will.
-        final layout = StickerLayout.of(_glyphs, withEmoji: _emoji != null);
+        // Same geometry as the export, so the emoji sits where it will. With
+        // no emoji yet the spot still shows, holding the add button.
+        final layout = StickerLayout.of(
+          _glyphs,
+          withEmoji: _emoji != null || _placeholderEmoji != null,
+        );
         const inset = 8.0;
         final zoom = [
           _maxPreviewZoom,
@@ -558,30 +713,53 @@ class _CanvasEditorScreenState extends State<CanvasEditorScreen> {
                 height: layout.height,
                 child: Stack(
                   children: [
+                    // The tag sits behind the end of the text, bottom right;
+                    // tap to change. Without one, the same spot adds it.
+                    if (_emoji != null)
+                      Positioned(
+                        left: layout.badgeOrigin.dx,
+                        top: layout.badgeOrigin.dy,
+                        child: Tooltip(
+                          message: context.l10n.emojiTag,
+                          child: GestureDetector(
+                            onTap: _pickEmoji,
+                            child: AnimatedEmojiSticker(
+                              key: const ValueKey('emoji-badge'),
+                              tag: _emoji!,
+                              size: layout.badge,
+                            ),
+                          ),
+                        ),
+                      )
+                    else if (_placeholderEmoji case final hint?)
+                      Positioned(
+                        left: layout.badgeOrigin.dx,
+                        top: layout.badgeOrigin.dy,
+                        width: layout.badge,
+                        height: layout.badge,
+                        child: Tooltip(
+                          message: context.l10n.emojiTag,
+                          child: GestureDetector(
+                            key: const ValueKey('emoji-add'),
+                            behavior: HitTestBehavior.opaque,
+                            onTap: _pickEmoji,
+                            child: _EmojiAddHint(tag: hint, size: layout.badge),
+                          ),
+                        ),
+                      ),
+                    // The handwriting covers the emoji; taps go through to it.
                     Positioned(
                       left: StickerLayout.padding,
                       top: StickerLayout.padding,
                       width: layout.text.width,
                       height: layout.text.height,
-                      child: HandwrittenCanvas(
-                        glyphs: _glyphs,
-                        style: _styleParams,
-                      ),
-                    ),
-                    // The tag rides along beside the text; tap to change.
-                    if (_emoji != null)
-                      Positioned(
-                        left: layout.badgeOrigin.dx,
-                        top: layout.badgeOrigin.dy,
-                        child: GestureDetector(
-                          onTap: _pickEmoji,
-                          child: AnimatedEmojiSticker(
-                            key: const ValueKey('emoji-badge'),
-                            tag: _emoji!,
-                            size: layout.badge,
-                          ),
+                      child: IgnorePointer(
+                        child: HandwrittenCanvas(
+                          glyphs: _glyphs,
+                          style: _styleParams,
                         ),
                       ),
+                    ),
                   ],
                 ),
               ),
@@ -594,27 +772,37 @@ class _CanvasEditorScreenState extends State<CanvasEditorScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
+    final l10n = context.l10n;
     return Scaffold(
       appBar: AppBar(
-        title: Text(l.editorTitle),
+        // The app icon instead of a title: four actions and a name do not
+        // fit a narrow phone.
+        title: Semantics(
+          label: l10n.editorTitle,
+          child: ClipRRect(
+            key: const ValueKey('app-icon'),
+            borderRadius: BorderRadius.circular(8),
+            child: Image.asset(
+              'assets/brand/app_icon.png',
+              width: 36,
+              height: 36,
+              excludeFromSemantics: true,
+            ),
+          ),
+        ),
         actions: [
           IconButton(
             key: const ValueKey('open-packs'),
             icon: const Icon(Icons.storefront_outlined),
             onPressed: _openPacks,
-            tooltip: l.packs,
+            tooltip: l10n.packs,
           ),
-          if (_emojiIndex != null)
-            IconButton(
-              icon: Icon(
-                _emoji == null
-                    ? Icons.add_reaction_outlined
-                    : Icons.add_reaction,
-              ),
-              onPressed: _pickEmoji,
-              tooltip: l.emojiForMessage,
-            ),
+          IconButton(
+            key: const ValueKey('open-about'),
+            icon: const Icon(Icons.info_outline),
+            onPressed: _openAbout,
+            tooltip: l10n.aboutAndLicences,
+          ),
           if (_exporting)
             const Padding(
               padding: EdgeInsets.all(12),
@@ -627,13 +815,13 @@ class _CanvasEditorScreenState extends State<CanvasEditorScreen> {
           IconButton(
             icon: const Icon(Icons.save_alt),
             onPressed: _glyphs.isNotEmpty && !_exporting ? _exportImage : null,
-            tooltip: l.saveToGallery,
+            tooltip: l10n.saveToGallery,
           ),
           IconButton(
             key: _shareButtonKey,
             icon: const Icon(Icons.share),
             onPressed: _glyphs.isNotEmpty && !_exporting ? _shareImage : null,
-            tooltip: l.share,
+            tooltip: l10n.share,
           ),
         ],
       ),
@@ -666,7 +854,7 @@ class _CanvasEditorScreenState extends State<CanvasEditorScreen> {
                               child: _glyphs.isEmpty
                                   ? Center(
                                       child: Text(
-                                        l.previewEmpty,
+                                        l10n.emptyCanvasHint,
                                         style: const TextStyle(
                                           color: Colors.grey,
                                           fontSize: 16,
@@ -676,12 +864,15 @@ class _CanvasEditorScreenState extends State<CanvasEditorScreen> {
                                   : _buildPreview(),
                             ),
                             if (_lockedPack != null && _glyphs.isNotEmpty)
-                              PositionedDirectional(
+                              Positioned(
                                 top: 6,
-                                end: 6,
+                                right: 6,
                                 child: _LockedBadge(
                                   pack: _lockedPack!,
-                                  onTap: () => _offerPack(_lockedPack!),
+                                  onTap: () {
+                                    _reportLocked(_lockedPack!.id);
+                                    _offerPack(_lockedPack!, source: 'badge');
+                                  },
                                 ),
                               ),
                           ],
@@ -697,7 +888,7 @@ class _CanvasEditorScreenState extends State<CanvasEditorScreen> {
                         minLines: 1,
                         maxLines: 2,
                         decoration: InputDecoration(
-                          hintText: l.textHint,
+                          hintText: l10n.textHint,
                           isDense: true,
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(12),
@@ -753,7 +944,7 @@ class _CanvasEditorScreenState extends State<CanvasEditorScreen> {
                             // Advanced settings toggle
                             ListTile(
                               dense: true,
-                              title: Text(l.advancedSettings),
+                              title: Text(l10n.advancedSettings),
                               trailing: Icon(
                                 _showAdvanced
                                     ? Icons.keyboard_arrow_up
@@ -827,6 +1018,45 @@ class _LockedBadge extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// The add-emoji button in the preview: a faded, still sticker with a "+"
+/// at its corner, behind the text in the spot the chosen emoji will take.
+/// The "+" sits in the part the text does not cover.
+class _EmojiAddHint extends StatelessWidget {
+  final EmojiTag tag;
+  final double size;
+
+  const _EmojiAddHint({required this.tag, required this.size});
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final plus = size * 0.36;
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        Opacity(
+          opacity: 0.35,
+          child: AnimatedEmojiSticker(tag: tag, size: size, animate: false),
+        ),
+        Positioned(
+          right: 0,
+          bottom: 0,
+          child: Container(
+            width: plus,
+            height: plus,
+            decoration: BoxDecoration(
+              color: scheme.primary,
+              shape: BoxShape.circle,
+              border: Border.all(color: Colors.white, width: plus * 0.1),
+            ),
+            child: Icon(Icons.add, size: plus * 0.7, color: scheme.onPrimary),
+          ),
+        ),
+      ],
     );
   }
 }

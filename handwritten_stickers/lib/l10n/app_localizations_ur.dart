@@ -9,10 +9,10 @@ class AppLocalizationsUr extends AppLocalizations {
   AppLocalizationsUr([String locale = 'ur']) : super(locale);
 
   @override
-  String get navTextEditor => 'ٹیکسٹ ایڈیٹر';
+  String get navEditor => 'ٹیکسٹ ایڈیٹر';
 
   @override
-  String get navGridAlignment => 'گرڈ کی سیدھ';
+  String get navGrid => 'گرڈ کی سیدھ';
 
   @override
   String get editorTitle => 'ہاتھ سے لکھا متن';
@@ -21,22 +21,22 @@ class AppLocalizationsUr extends AppLocalizations {
   String get packs => 'پیکس';
 
   @override
-  String get emojiForMessage => 'پیغام کے لیے ایموجی';
+  String get aboutAndLicences => 'ایپ کے بارے میں اور لائسنس';
+
+  @override
+  String get emojiTag => 'پیغام کے لیے ایموجی';
+
+  @override
+  String get emojiRecent => 'حالیہ';
+
+  @override
+  String get noEmoji => 'کوئی ایموجی نہیں';
 
   @override
   String get saveToGallery => 'گیلری میں محفوظ کریں';
 
   @override
   String get share => 'شیئر کریں';
-
-  @override
-  String get previewEmpty => 'نیچے کچھ لکھیں…';
-
-  @override
-  String get textHint => 'اپنا متن یہاں لکھیں…';
-
-  @override
-  String get advancedSettings => 'اعلیٰ ترتیبات';
 
   @override
   String get savedToGallery => 'گیلری میں محفوظ ہو گیا!';
@@ -48,20 +48,16 @@ class AppLocalizationsUr extends AppLocalizations {
   String get shareFailed => 'شیئر نہیں ہو سکا';
 
   @override
-  String presetSheetMissing(String preset, String sheet) {
-    return 'پری سیٹ “$preset” کا فونٹ دستیاب نہیں، $sheet استعمال کیا گیا۔';
-  }
+  String get emptyCanvasHint => 'نیچے کچھ لکھیں…';
 
   @override
-  String presetDefaultName(String sheet, DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
-    final String dateString = dateDateFormat.format(date);
-
-    return '$sheet – $dateString';
-  }
+  String get textHint => 'اپنا متن یہاں لکھیں…';
 
   @override
-  String get presetFallbackName => 'پری سیٹ';
+  String get advancedSettings => 'اعلیٰ ترتیبات';
+
+  @override
+  String get presetDefaultName => 'پری سیٹ';
 
   @override
   String get newPreset => 'نیا پری سیٹ';
@@ -70,39 +66,59 @@ class AppLocalizationsUr extends AppLocalizations {
   String get renamePreset => 'پری سیٹ کا نام بدلیں';
 
   @override
+  String presetSheetMissing(String preset, String sheet) {
+    return 'پری سیٹ “$preset” کا فونٹ دستیاب نہیں، $sheet استعمال کیا گیا۔';
+  }
+
+  @override
+  String get save => 'محفوظ کریں';
+
+  @override
+  String get savePresetTooltip =>
+      'موجودہ فونٹ اور انداز کو پری سیٹ کے طور پر محفوظ کریں';
+
+  @override
+  String get saveAsNewPreset => 'موجودہ کو نئے پری سیٹ کے طور پر محفوظ کریں';
+
+  @override
+  String get overwritePreset => 'موجودہ ترتیبات سے بدل دیں';
+
+  @override
+  String get rename => 'نام بدلیں';
+
+  @override
+  String get delete => 'حذف کریں';
+
+  @override
+  String get cancel => 'منسوخ کریں';
+
+  @override
+  String get nameLabel => 'نام';
+
+  @override
+  String get deletePresetTitle => 'پری سیٹ حذف کریں؟';
+
+  @override
+  String deletePresetBody(String name) {
+    return '“$name” حذف ہو جائے گا۔ ایڈیٹر میں متن باقی رہے گا۔';
+  }
+
+  @override
   String get restorePurchases => 'خریداریاں بحال کریں';
 
   @override
   String get purchasesRestored => 'خریداریاں بحال ہو گئیں۔';
 
   @override
-  String get packsIntro =>
-      'ایپ کی تمام خصوصیات مفت ہیں۔ پیکس مزید فونٹس اور پری سیٹس شامل کرتے ہیں۔';
+  String get purchasesRestoredUnlocked =>
+      'خریداریاں بحال ہو گئیں۔ آپ نے جو کچھ خریدا وہ کھل گیا ہے۔';
 
   @override
   String get owned => 'خریدا ہوا';
 
   @override
-  String fontCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count فونٹس',
-      one: '$count فونٹ',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String presetCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count پری سیٹس',
-      one: '$count پری سیٹ',
-    );
-    return '$_temp0';
-  }
+  String get packsIntro =>
+      'ایپ کی تمام خصوصیات مفت ہیں۔ پیکس مزید فونٹس اور پری سیٹس شامل کرتے ہیں۔';
 
   @override
   String get purchasePending =>
@@ -113,24 +129,6 @@ class AppLocalizationsUr extends AppLocalizations {
       'خریداری ناکام ہو گئی۔ براہ کرم دوبارہ کوشش کریں۔';
 
   @override
-  String get purchasesRestoredUnlocked =>
-      'خریداریاں بحال ہو گئیں۔ آپ نے جو کچھ خریدا وہ کھل گیا ہے۔';
-
-  @override
-  String paywallPresets(String names) {
-    return 'پری سیٹس: $names';
-  }
-
-  @override
-  String get unlimitedPresets => 'لامحدود اپنے پری سیٹس';
-
-  @override
-  String get buyOnce => 'ایک بار خریدیں، ہمیشہ کے لیے آپ کا، دوسرے آلات پر بھی';
-
-  @override
-  String get allFeaturesFree => 'ایپ کی تمام خصوصیات مفت رہتی ہیں';
-
-  @override
   String get storeUnavailable => 'اسٹور ابھی دستیاب نہیں۔ بعد میں کوشش کریں۔';
 
   @override
@@ -139,47 +137,11 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
-  String get notForSale => 'ابھی فروخت کے لیے نہیں';
+  String get notForSaleYet => 'ابھی فروخت کے لیے نہیں';
 
   @override
-  String get loadingPrice => 'قیمت لوڈ ہو رہی ہے…';
-
-  @override
-  String buyAllFor(String bundle, String price) {
-    return '$bundle: تمام پیکس $price میں';
-  }
-
-  @override
-  String get save => 'محفوظ کریں';
-
-  @override
-  String get presetSaveTooltip =>
-      'موجودہ فونٹ اور انداز کو پری سیٹ کے طور پر محفوظ کریں';
-
-  @override
-  String get presetSaveAsNew => 'موجودہ کو نئے پری سیٹ کے طور پر محفوظ کریں';
-
-  @override
-  String get presetOverwrite => 'موجودہ ترتیبات سے بدل دیں';
-
-  @override
-  String get rename => 'نام بدلیں';
-
-  @override
-  String get delete => 'حذف کریں';
-
-  @override
-  String get presetName => 'نام';
-
-  @override
-  String get cancel => 'منسوخ کریں';
-
-  @override
-  String get deletePresetTitle => 'پری سیٹ حذف کریں؟';
-
-  @override
-  String deletePresetBody(String name) {
-    return '“$name” حذف ہو جائے گا۔ ایڈیٹر میں متن باقی رہے گا۔';
+  String allPacksFor(String name, String price) {
+    return '$name: تمام پیکس $price میں';
   }
 
   @override
@@ -216,48 +178,101 @@ class AppLocalizationsUr extends AppLocalizations {
   String get categoryMaterial => 'مواد';
 
   @override
-  String get noEmoji => 'کوئی ایموجی نہیں';
-
-  @override
-  String get saveAlignedImage => 'سیدھی کی گئی تصویر محفوظ کریں';
-
-  @override
-  String savedPath(String path) {
+  String gridSaved(String path) {
     return 'محفوظ ہو گیا: $path';
   }
 
   @override
-  String errorMessage(String error) {
+  String gridError(String error) {
     return 'خرابی: $error';
   }
 
   @override
-  String gridAlignmentFile(String file) {
-    return 'گرڈ کی سیدھ — $file';
+  String get gridSaveDialogTitle => 'سیدھی کی گئی تصویر محفوظ کریں';
+
+  @override
+  String get gridOpenAnother => 'دوسری تصویر کھولیں';
+
+  @override
+  String get gridHide => 'گرڈ چھپائیں';
+
+  @override
+  String get gridShow => 'گرڈ دکھائیں';
+
+  @override
+  String get gridReset => 'گرڈ ری سیٹ کریں';
+
+  @override
+  String get gridExport => 'سیدھی کی گئی تصویر ایکسپورٹ کریں';
+
+  @override
+  String get gridOpenImage => 'تصویر کھولیں';
+
+  @override
+  String get gridOpenHint => 'اپنے بھرے ہوئے ٹیمپلیٹ کی تصویر کھولیں';
+
+  @override
+  String get gridDragHint =>
+      'چاروں کونے گھسیٹیں تاکہ گرڈ تصویر پر بیٹھ جائے،\nپھر درست زاویے والی تصویر ایکسپورٹ کریں۔';
+
+  @override
+  String sheetCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count فونٹس',
+      one: '$count فونٹ',
+    );
+    return '$_temp0';
   }
 
   @override
-  String get openAnotherImage => 'دوسری تصویر کھولیں';
+  String presetCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count پری سیٹس',
+      one: '$count پری سیٹ',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get hideGrid => 'گرڈ چھپائیں';
+  String emojiCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ایموجی',
+      one: '$count ایموجی',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get showGrid => 'گرڈ دکھائیں';
+  String presetsList(String names) {
+    return 'پری سیٹس: $names';
+  }
 
   @override
-  String get resetGrid => 'گرڈ ری سیٹ کریں';
+  String get unlimitedPresets => 'لامحدود اپنے پری سیٹس';
 
   @override
-  String get exportAlignedImage => 'سیدھی کی گئی تصویر ایکسپورٹ کریں';
+  String get buyOnceKeepForever =>
+      'ایک بار خریدیں، ہمیشہ کے لیے آپ کا، دوسرے آلات پر بھی';
 
   @override
-  String get openTemplatePhoto => 'اپنے بھرے ہوئے ٹیمپلیٹ کی تصویر کھولیں';
+  String get featuresStayFree => 'ایپ کی تمام خصوصیات مفت رہتی ہیں';
 
   @override
-  String get openImage => 'تصویر کھولیں';
+  String get loadingPrice => 'قیمت لوڈ ہو رہی ہے…';
 
   @override
-  String get gridInstructions =>
-      'چاروں کونے گھسیٹیں تاکہ گرڈ تصویر پر بیٹھ جائے،\nپھر درست زاویے والی تصویر ایکسپورٹ کریں۔';
+  String get statsToggle => 'گمنام استعمال کے اعدادوشمار';
+
+  @override
+  String get statsToggleSubtitle =>
+      'کون سی اسکرینیں اور خصوصیات استعمال ہوتی ہیں، تاکہ ایپ بہتر ہو سکے۔ آپ جو لکھتے ہیں وہ کبھی نہیں، کوئی اکاؤنٹ نہیں، کوئی شناخت کنندہ نہیں۔';
+
+  @override
+  String get rateApp => 'ایپ کو ریٹ کریں';
 }

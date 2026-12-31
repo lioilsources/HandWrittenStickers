@@ -9,10 +9,10 @@ class AppLocalizationsHe extends AppLocalizations {
   AppLocalizationsHe([String locale = 'he']) : super(locale);
 
   @override
-  String get navTextEditor => 'עורך טקסט';
+  String get navEditor => 'עורך טקסט';
 
   @override
-  String get navGridAlignment => 'יישור רשת';
+  String get navGrid => 'יישור רשת';
 
   @override
   String get editorTitle => 'טקסט בכתב יד';
@@ -21,22 +21,22 @@ class AppLocalizationsHe extends AppLocalizations {
   String get packs => 'חבילות';
 
   @override
-  String get emojiForMessage => 'אימוג׳י להודעה';
+  String get aboutAndLicences => 'על האפליקציה ורישיונות';
+
+  @override
+  String get emojiTag => 'אימוג׳י להודעה';
+
+  @override
+  String get emojiRecent => 'אחרונים';
+
+  @override
+  String get noEmoji => 'ללא אימוג׳י';
 
   @override
   String get saveToGallery => 'שמירה בגלריה';
 
   @override
   String get share => 'שיתוף';
-
-  @override
-  String get previewEmpty => 'כתבו משהו למטה…';
-
-  @override
-  String get textHint => 'כתבו כאן את הטקסט…';
-
-  @override
-  String get advancedSettings => 'הגדרות מתקדמות';
 
   @override
   String get savedToGallery => 'נשמר בגלריה!';
@@ -48,20 +48,16 @@ class AppLocalizationsHe extends AppLocalizations {
   String get shareFailed => 'השיתוף נכשל';
 
   @override
-  String presetSheetMissing(String preset, String sheet) {
-    return 'הגופן של ההגדרה השמורה „$preset” אינו זמין, נעשה שימוש ב־$sheet.';
-  }
+  String get emptyCanvasHint => 'כתבו משהו למטה…';
 
   @override
-  String presetDefaultName(String sheet, DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
-    final String dateString = dateDateFormat.format(date);
-
-    return '$sheet – $dateString';
-  }
+  String get textHint => 'כתבו כאן את הטקסט…';
 
   @override
-  String get presetFallbackName => 'הגדרה שמורה';
+  String get advancedSettings => 'הגדרות מתקדמות';
+
+  @override
+  String get presetDefaultName => 'הגדרה שמורה';
 
   @override
   String get newPreset => 'הגדרה שמורה חדשה';
@@ -70,64 +66,63 @@ class AppLocalizationsHe extends AppLocalizations {
   String get renamePreset => 'שינוי שם ההגדרה';
 
   @override
+  String presetSheetMissing(String preset, String sheet) {
+    return 'הגופן של ההגדרה השמורה „$preset” אינו זמין, נעשה שימוש ב־$sheet.';
+  }
+
+  @override
+  String get save => 'שמירה';
+
+  @override
+  String get savePresetTooltip => 'שמירת הגופן והסגנון הנוכחיים כהגדרה שמורה';
+
+  @override
+  String get saveAsNewPreset => 'שמירת הנוכחי כהגדרה חדשה';
+
+  @override
+  String get overwritePreset => 'החלפה בהגדרות הנוכחיות';
+
+  @override
+  String get rename => 'שינוי שם';
+
+  @override
+  String get delete => 'מחיקה';
+
+  @override
+  String get cancel => 'ביטול';
+
+  @override
+  String get nameLabel => 'שם';
+
+  @override
+  String get deletePresetTitle => 'למחוק את ההגדרה?';
+
+  @override
+  String deletePresetBody(String name) {
+    return '„$name” תימחק. הטקסט בעורך נשאר.';
+  }
+
+  @override
   String get restorePurchases => 'שחזור רכישות';
 
   @override
   String get purchasesRestored => 'הרכישות שוחזרו.';
 
   @override
-  String get packsIntro =>
-      'כל התכונות של האפליקציה חינמיות. חבילות מוסיפות גופנים והגדרות שמורות.';
+  String get purchasesRestoredUnlocked => 'הרכישות שוחזרו. כל מה שקניתם פתוח.';
 
   @override
   String get owned => 'נרכש';
 
   @override
-  String fontCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count גופנים',
-      two: '$count גופנים',
-      one: 'גופן אחד',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String presetCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count הגדרות שמורות',
-      two: '$count הגדרות שמורות',
-      one: 'הגדרה שמורה אחת',
-    );
-    return '$_temp0';
-  }
+  String get packsIntro =>
+      'כל התכונות של האפליקציה חינמיות. חבילות מוסיפות גופנים והגדרות שמורות.';
 
   @override
   String get purchasePending => 'הרכישה ממתינה לאישור. היא תיפתח מעצמה.';
 
   @override
   String get purchaseFailed => 'הרכישה נכשלה. נסו שוב.';
-
-  @override
-  String get purchasesRestoredUnlocked => 'הרכישות שוחזרו. כל מה שקניתם פתוח.';
-
-  @override
-  String paywallPresets(String names) {
-    return 'הגדרות שמורות: $names';
-  }
-
-  @override
-  String get unlimitedPresets => 'הגדרות שמורות משלכם ללא הגבלה';
-
-  @override
-  String get buyOnce => 'קונים פעם אחת, שלכם לתמיד, גם במכשירים האחרים';
-
-  @override
-  String get allFeaturesFree => 'כל התכונות של האפליקציה נשארות חינמיות';
 
   @override
   String get storeUnavailable => 'החנות אינה זמינה כרגע. נסו מאוחר יותר.';
@@ -138,46 +133,11 @@ class AppLocalizationsHe extends AppLocalizations {
   }
 
   @override
-  String get notForSale => 'עדיין לא במכירה';
+  String get notForSaleYet => 'עדיין לא במכירה';
 
   @override
-  String get loadingPrice => 'טוען מחיר…';
-
-  @override
-  String buyAllFor(String bundle, String price) {
-    return '$bundle: כל החבילות ב־$price';
-  }
-
-  @override
-  String get save => 'שמירה';
-
-  @override
-  String get presetSaveTooltip => 'שמירת הגופן והסגנון הנוכחיים כהגדרה שמורה';
-
-  @override
-  String get presetSaveAsNew => 'שמירת הנוכחי כהגדרה חדשה';
-
-  @override
-  String get presetOverwrite => 'החלפה בהגדרות הנוכחיות';
-
-  @override
-  String get rename => 'שינוי שם';
-
-  @override
-  String get delete => 'מחיקה';
-
-  @override
-  String get presetName => 'שם';
-
-  @override
-  String get cancel => 'ביטול';
-
-  @override
-  String get deletePresetTitle => 'למחוק את ההגדרה?';
-
-  @override
-  String deletePresetBody(String name) {
-    return '„$name” תימחק. הטקסט בעורך נשאר.';
+  String allPacksFor(String name, String price) {
+    return '$name: כל החבילות ב־$price';
   }
 
   @override
@@ -214,48 +174,104 @@ class AppLocalizationsHe extends AppLocalizations {
   String get categoryMaterial => 'חומרים';
 
   @override
-  String get noEmoji => 'ללא אימוג׳י';
-
-  @override
-  String get saveAlignedImage => 'שמירת התמונה המיושרת';
-
-  @override
-  String savedPath(String path) {
+  String gridSaved(String path) {
     return 'נשמר: $path';
   }
 
   @override
-  String errorMessage(String error) {
+  String gridError(String error) {
     return 'שגיאה: $error';
   }
 
   @override
-  String gridAlignmentFile(String file) {
-    return 'יישור רשת — $file';
+  String get gridSaveDialogTitle => 'שמירת התמונה המיושרת';
+
+  @override
+  String get gridOpenAnother => 'פתיחת תמונה אחרת';
+
+  @override
+  String get gridHide => 'הסתרת הרשת';
+
+  @override
+  String get gridShow => 'הצגת הרשת';
+
+  @override
+  String get gridReset => 'איפוס הרשת';
+
+  @override
+  String get gridExport => 'ייצוא התמונה המיושרת';
+
+  @override
+  String get gridOpenImage => 'פתיחת תמונה';
+
+  @override
+  String get gridOpenHint => 'פתחו תמונה של התבנית שמילאתם בכתב יד';
+
+  @override
+  String get gridDragHint =>
+      'גררו את 4 הפינות כך שהרשת תתאים לתמונה,\nואז ייצאו את התמונה עם הפרספקטיבה המתוקנת.';
+
+  @override
+  String sheetCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count גופנים',
+      two: '$count גופנים',
+      one: 'גופן אחד',
+    );
+    return '$_temp0';
   }
 
   @override
-  String get openAnotherImage => 'פתיחת תמונה אחרת';
+  String presetCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count הגדרות שמורות',
+      two: '$count הגדרות שמורות',
+      one: 'הגדרה שמורה אחת',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get hideGrid => 'הסתרת הרשת';
+  String emojiCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count אימוג׳ים',
+      two: '$count אימוג׳ים',
+      one: 'אימוג׳י אחד',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get showGrid => 'הצגת הרשת';
+  String presetsList(String names) {
+    return 'הגדרות שמורות: $names';
+  }
 
   @override
-  String get resetGrid => 'איפוס הרשת';
+  String get unlimitedPresets => 'הגדרות שמורות משלכם ללא הגבלה';
 
   @override
-  String get exportAlignedImage => 'ייצוא התמונה המיושרת';
+  String get buyOnceKeepForever =>
+      'קונים פעם אחת, שלכם לתמיד, גם במכשירים האחרים';
 
   @override
-  String get openTemplatePhoto => 'פתחו תמונה של התבנית שמילאתם בכתב יד';
+  String get featuresStayFree => 'כל התכונות של האפליקציה נשארות חינמיות';
 
   @override
-  String get openImage => 'פתיחת תמונה';
+  String get loadingPrice => 'טוען מחיר…';
 
   @override
-  String get gridInstructions =>
-      'גררו את 4 הפינות כך שהרשת תתאים לתמונה,\nואז ייצאו את התמונה עם הפרספקטיבה המתוקנת.';
+  String get statsToggle => 'סטטיסטיקות שימוש אנונימיות';
+
+  @override
+  String get statsToggleSubtitle =>
+      'אילו מסכים ופונקציות בשימוש, כדי שהאפליקציה תוכל להשתפר. אף פעם לא מה שאתם כותבים, בלי חשבון ובלי מזהה.';
+
+  @override
+  String get rateApp => 'דרגו את האפליקציה';
 }

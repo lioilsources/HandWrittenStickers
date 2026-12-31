@@ -12,7 +12,7 @@ permissions:
 jobs:
   build-ios:
     name: Build & Release iOS
-    runs-on: macos-26
+    runs-on: xcode-27
 
     steps:
       - name: Checkout
@@ -21,6 +21,8 @@ jobs:
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
+          # Same as ci.yml: newer stable needs a newer Gradle than android/ has.
+          flutter-version: '3.50.x'
           channel: stable
           cache: true
 
@@ -105,7 +107,7 @@ jobs:
 
       - name: Build Flutter iOS (no codesign)
         working-directory: handwritten_stickers
-        run: flutter build ios --release --no-codesign
+        run: flutter build ios --release --no-codesign --dart-define=RC_IOS_KEY=${{ secrets.RC_IOS_KEY }} --dart-define=PASS_KEYCHAIN_GROUP=${{ secrets.IOS_TEAM_ID }}.com.ol1n.pass --dart-define=TELEMETRY_KEY=${{ secrets.TELEMETRY_KEY }} --dart-define=TELEMETRY_HOST=${{ secrets.TELEMETRY_HOST }}
 
       - name: Archive with manual signing
         env:

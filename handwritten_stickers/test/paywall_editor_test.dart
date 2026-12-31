@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:handwritten_stickers/l10n/l10n.dart';
 import 'package:handwritten_stickers/screens/canvas_editor_screen.dart';
 import 'package:handwritten_stickers/services/entitlement_service.dart';
 import 'package:handwritten_stickers/services/preset_store.dart';
 import 'package:handwritten_stickers/services/purchases/purchase_backend.dart';
-import 'package:handwritten_stickers/l10n/app_localizations.dart';
 
 const _p = 'com.ol1n.handwrittenStickers.pack.';
 
@@ -31,9 +31,9 @@ void main() {
     entitlements = EntitlementService.fake(backend);
     await tester.pumpWidget(
       MaterialApp(
-        locale: const Locale('cs'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
+        locale: const Locale('cs'),
         home: CanvasEditorScreen(
           presetStore: PresetStore.inMemory(),
           entitlements: entitlements,

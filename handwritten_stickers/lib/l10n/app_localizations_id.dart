@@ -9,10 +9,10 @@ class AppLocalizationsId extends AppLocalizations {
   AppLocalizationsId([String locale = 'id']) : super(locale);
 
   @override
-  String get navTextEditor => 'Editor teks';
+  String get navEditor => 'Editor teks';
 
   @override
-  String get navGridAlignment => 'Penyelarasan kisi';
+  String get navGrid => 'Penyelarasan kisi';
 
   @override
   String get editorTitle => 'Teks tulisan tangan';
@@ -21,22 +21,22 @@ class AppLocalizationsId extends AppLocalizations {
   String get packs => 'Paket';
 
   @override
-  String get emojiForMessage => 'Emoji untuk pesan';
+  String get aboutAndLicences => 'Tentang aplikasi dan lisensi';
+
+  @override
+  String get emojiTag => 'Emoji untuk pesan';
+
+  @override
+  String get emojiRecent => 'Terbaru';
+
+  @override
+  String get noEmoji => 'Tanpa emoji';
 
   @override
   String get saveToGallery => 'Simpan ke galeri';
 
   @override
   String get share => 'Bagikan';
-
-  @override
-  String get previewEmpty => 'Tulis sesuatu di bawah…';
-
-  @override
-  String get textHint => 'Tulis teksmu di sini…';
-
-  @override
-  String get advancedSettings => 'Pengaturan lanjutan';
 
   @override
   String get savedToGallery => 'Tersimpan di galeri!';
@@ -48,20 +48,16 @@ class AppLocalizationsId extends AppLocalizations {
   String get shareFailed => 'Gagal membagikan';
 
   @override
-  String presetSheetMissing(String preset, String sheet) {
-    return 'Font preset “$preset” tidak tersedia, menggunakan $sheet.';
-  }
+  String get emptyCanvasHint => 'Tulis sesuatu di bawah…';
 
   @override
-  String presetDefaultName(String sheet, DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
-    final String dateString = dateDateFormat.format(date);
-
-    return '$sheet – $dateString';
-  }
+  String get textHint => 'Tulis teksmu di sini…';
 
   @override
-  String get presetFallbackName => 'Preset';
+  String get advancedSettings => 'Pengaturan lanjutan';
+
+  @override
+  String get presetDefaultName => 'Preset';
 
   @override
   String get newPreset => 'Preset baru';
@@ -70,37 +66,59 @@ class AppLocalizationsId extends AppLocalizations {
   String get renamePreset => 'Ganti nama preset';
 
   @override
+  String presetSheetMissing(String preset, String sheet) {
+    return 'Font preset “$preset” tidak tersedia, menggunakan $sheet.';
+  }
+
+  @override
+  String get save => 'Simpan';
+
+  @override
+  String get savePresetTooltip =>
+      'Simpan font dan gaya saat ini sebagai preset';
+
+  @override
+  String get saveAsNewPreset => 'Simpan yang sekarang sebagai preset baru';
+
+  @override
+  String get overwritePreset => 'Timpa dengan pengaturan saat ini';
+
+  @override
+  String get rename => 'Ganti nama';
+
+  @override
+  String get delete => 'Hapus';
+
+  @override
+  String get cancel => 'Batal';
+
+  @override
+  String get nameLabel => 'Nama';
+
+  @override
+  String get deletePresetTitle => 'Hapus preset?';
+
+  @override
+  String deletePresetBody(String name) {
+    return '“$name” akan dihapus. Teks di editor tetap ada.';
+  }
+
+  @override
   String get restorePurchases => 'Pulihkan pembelian';
 
   @override
   String get purchasesRestored => 'Pembelian dipulihkan.';
 
   @override
-  String get packsIntro =>
-      'Semua fitur aplikasi gratis. Paket menambahkan font dan preset baru.';
+  String get purchasesRestoredUnlocked =>
+      'Pembelian dipulihkan. Semua yang kamu beli sudah terbuka.';
 
   @override
   String get owned => 'Dimiliki';
 
   @override
-  String fontCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count font',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String presetCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count preset',
-    );
-    return '$_temp0';
-  }
+  String get packsIntro =>
+      'Semua fitur aplikasi gratis. Paket menambahkan font dan preset baru.';
 
   @override
   String get purchasePending =>
@@ -108,25 +126,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get purchaseFailed => 'Pembelian gagal. Silakan coba lagi.';
-
-  @override
-  String get purchasesRestoredUnlocked =>
-      'Pembelian dipulihkan. Semua yang kamu beli sudah terbuka.';
-
-  @override
-  String paywallPresets(String names) {
-    return 'Preset: $names';
-  }
-
-  @override
-  String get unlimitedPresets => 'Preset sendiri tanpa batas';
-
-  @override
-  String get buyOnce =>
-      'Beli sekali, milikmu selamanya, juga di perangkat lain';
-
-  @override
-  String get allFeaturesFree => 'Semua fitur aplikasi tetap gratis';
 
   @override
   String get storeUnavailable => 'Toko sedang tidak tersedia. Coba lagi nanti.';
@@ -137,47 +136,11 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get notForSale => 'Belum dijual';
+  String get notForSaleYet => 'Belum dijual';
 
   @override
-  String get loadingPrice => 'Memuat harga…';
-
-  @override
-  String buyAllFor(String bundle, String price) {
-    return '$bundle: semua paket seharga $price';
-  }
-
-  @override
-  String get save => 'Simpan';
-
-  @override
-  String get presetSaveTooltip =>
-      'Simpan font dan gaya saat ini sebagai preset';
-
-  @override
-  String get presetSaveAsNew => 'Simpan yang sekarang sebagai preset baru';
-
-  @override
-  String get presetOverwrite => 'Timpa dengan pengaturan saat ini';
-
-  @override
-  String get rename => 'Ganti nama';
-
-  @override
-  String get delete => 'Hapus';
-
-  @override
-  String get presetName => 'Nama';
-
-  @override
-  String get cancel => 'Batal';
-
-  @override
-  String get deletePresetTitle => 'Hapus preset?';
-
-  @override
-  String deletePresetBody(String name) {
-    return '“$name” akan dihapus. Teks di editor tetap ada.';
+  String allPacksFor(String name, String price) {
+    return '$name: semua paket seharga $price';
   }
 
   @override
@@ -214,48 +177,98 @@ class AppLocalizationsId extends AppLocalizations {
   String get categoryMaterial => 'Bahan';
 
   @override
-  String get noEmoji => 'Tanpa emoji';
-
-  @override
-  String get saveAlignedImage => 'Simpan gambar yang diselaraskan';
-
-  @override
-  String savedPath(String path) {
+  String gridSaved(String path) {
     return 'Tersimpan: $path';
   }
 
   @override
-  String errorMessage(String error) {
+  String gridError(String error) {
     return 'Kesalahan: $error';
   }
 
   @override
-  String gridAlignmentFile(String file) {
-    return 'Penyelarasan kisi — $file';
+  String get gridSaveDialogTitle => 'Simpan gambar yang diselaraskan';
+
+  @override
+  String get gridOpenAnother => 'Buka gambar lain';
+
+  @override
+  String get gridHide => 'Sembunyikan kisi';
+
+  @override
+  String get gridShow => 'Tampilkan kisi';
+
+  @override
+  String get gridReset => 'Atur ulang kisi';
+
+  @override
+  String get gridExport => 'Ekspor gambar yang diselaraskan';
+
+  @override
+  String get gridOpenImage => 'Buka gambar';
+
+  @override
+  String get gridOpenHint => 'Buka foto templat yang sudah kamu isi';
+
+  @override
+  String get gridDragHint =>
+      'Seret 4 sudut agar kisi pas dengan foto,\nlalu ekspor gambar dengan perspektif yang sudah dikoreksi.';
+
+  @override
+  String sheetCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count font',
+    );
+    return '$_temp0';
   }
 
   @override
-  String get openAnotherImage => 'Buka gambar lain';
+  String presetCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count preset',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get hideGrid => 'Sembunyikan kisi';
+  String emojiCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count emoji',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get showGrid => 'Tampilkan kisi';
+  String presetsList(String names) {
+    return 'Preset: $names';
+  }
 
   @override
-  String get resetGrid => 'Atur ulang kisi';
+  String get unlimitedPresets => 'Preset sendiri tanpa batas';
 
   @override
-  String get exportAlignedImage => 'Ekspor gambar yang diselaraskan';
+  String get buyOnceKeepForever =>
+      'Beli sekali, milikmu selamanya, juga di perangkat lain';
 
   @override
-  String get openTemplatePhoto => 'Buka foto templat yang sudah kamu isi';
+  String get featuresStayFree => 'Semua fitur aplikasi tetap gratis';
 
   @override
-  String get openImage => 'Buka gambar';
+  String get loadingPrice => 'Memuat harga…';
 
   @override
-  String get gridInstructions =>
-      'Seret 4 sudut agar kisi pas dengan foto,\nlalu ekspor gambar dengan perspektif yang sudah dikoreksi.';
+  String get statsToggle => 'Statistik penggunaan anonim';
+
+  @override
+  String get statsToggleSubtitle =>
+      'Layar dan fitur mana yang dipakai, supaya aplikasi bisa jadi lebih baik. Tidak pernah apa yang kamu tulis, tanpa akun, tanpa pengenal.';
+
+  @override
+  String get rateApp => 'Beri nilai aplikasi';
 }

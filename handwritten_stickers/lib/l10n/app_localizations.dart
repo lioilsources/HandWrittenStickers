@@ -119,8 +119,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -128,9 +127,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -184,17 +181,17 @@ abstract class AppLocalizations {
     Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant'),
   ];
 
-  /// No description provided for @navTextEditor.
+  /// No description provided for @navEditor.
   ///
   /// In en, this message translates to:
   /// **'Text Editor'**
-  String get navTextEditor;
+  String get navEditor;
 
-  /// No description provided for @navGridAlignment.
+  /// No description provided for @navGrid.
   ///
   /// In en, this message translates to:
   /// **'Grid Alignment'**
-  String get navGridAlignment;
+  String get navGrid;
 
   /// No description provided for @editorTitle.
   ///
@@ -202,17 +199,35 @@ abstract class AppLocalizations {
   /// **'Handwritten Text'**
   String get editorTitle;
 
-  /// Paid content packs (fonts and presets).
+  /// No description provided for @packs.
   ///
   /// In en, this message translates to:
   /// **'Packs'**
   String get packs;
 
-  /// No description provided for @emojiForMessage.
+  /// No description provided for @aboutAndLicences.
   ///
   /// In en, this message translates to:
-  /// **'Emoji for the message'**
-  String get emojiForMessage;
+  /// **'About and licences'**
+  String get aboutAndLicences;
+
+  /// No description provided for @emojiTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Emoji tag'**
+  String get emojiTag;
+
+  /// No description provided for @emojiRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent'**
+  String get emojiRecent;
+
+  /// No description provided for @noEmoji.
+  ///
+  /// In en, this message translates to:
+  /// **'No emoji'**
+  String get noEmoji;
 
   /// No description provided for @saveToGallery.
   ///
@@ -225,24 +240,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Share'**
   String get share;
-
-  /// No description provided for @previewEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'Type something below…'**
-  String get previewEmpty;
-
-  /// No description provided for @textHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Type your text here…'**
-  String get textHint;
-
-  /// No description provided for @advancedSettings.
-  ///
-  /// In en, this message translates to:
-  /// **'Advanced Settings'**
-  String get advancedSettings;
 
   /// No description provided for @savedToGallery.
   ///
@@ -262,23 +259,29 @@ abstract class AppLocalizations {
   /// **'Sharing failed'**
   String get shareFailed;
 
-  /// No description provided for @presetSheetMissing.
+  /// No description provided for @emptyCanvasHint.
   ///
   /// In en, this message translates to:
-  /// **'The font of preset “{preset}” is not available, using {sheet}.'**
-  String presetSheetMissing(String preset, String sheet);
+  /// **'Type something below...'**
+  String get emptyCanvasHint;
 
-  /// Default name of a new preset: font name and today's date.
+  /// No description provided for @textHint.
   ///
   /// In en, this message translates to:
-  /// **'{sheet} – {date}'**
-  String presetDefaultName(String sheet, DateTime date);
+  /// **'Type your text here...'**
+  String get textHint;
 
-  /// A preset = saved combination of font and style.
+  /// No description provided for @advancedSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced Settings'**
+  String get advancedSettings;
+
+  /// No description provided for @presetDefaultName.
   ///
   /// In en, this message translates to:
   /// **'Preset'**
-  String get presetFallbackName;
+  String get presetDefaultName;
 
   /// No description provided for @newPreset.
   ///
@@ -292,113 +295,11 @@ abstract class AppLocalizations {
   /// **'Rename preset'**
   String get renamePreset;
 
-  /// No description provided for @restorePurchases.
+  /// No description provided for @presetSheetMissing.
   ///
   /// In en, this message translates to:
-  /// **'Restore purchases'**
-  String get restorePurchases;
-
-  /// No description provided for @purchasesRestored.
-  ///
-  /// In en, this message translates to:
-  /// **'Purchases restored.'**
-  String get purchasesRestored;
-
-  /// No description provided for @packsIntro.
-  ///
-  /// In en, this message translates to:
-  /// **'Every feature of the app is free. Packs add more fonts and presets.'**
-  String get packsIntro;
-
-  /// No description provided for @owned.
-  ///
-  /// In en, this message translates to:
-  /// **'Owned'**
-  String get owned;
-
-  /// No description provided for @fontCount.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, one{{count} font} other{{count} fonts}}'**
-  String fontCount(int count);
-
-  /// No description provided for @presetCount.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, one{{count} preset} other{{count} presets}}'**
-  String presetCount(int count);
-
-  /// No description provided for @purchasePending.
-  ///
-  /// In en, this message translates to:
-  /// **'The purchase is waiting for approval. It unlocks by itself.'**
-  String get purchasePending;
-
-  /// No description provided for @purchaseFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'The purchase failed. Please try again.'**
-  String get purchaseFailed;
-
-  /// No description provided for @purchasesRestoredUnlocked.
-  ///
-  /// In en, this message translates to:
-  /// **'Purchases restored. Everything you bought is unlocked.'**
-  String get purchasesRestoredUnlocked;
-
-  /// No description provided for @paywallPresets.
-  ///
-  /// In en, this message translates to:
-  /// **'Presets: {names}'**
-  String paywallPresets(String names);
-
-  /// No description provided for @unlimitedPresets.
-  ///
-  /// In en, this message translates to:
-  /// **'Unlimited presets of your own'**
-  String get unlimitedPresets;
-
-  /// No description provided for @buyOnce.
-  ///
-  /// In en, this message translates to:
-  /// **'Buy once, keep forever, on your other devices too'**
-  String get buyOnce;
-
-  /// No description provided for @allFeaturesFree.
-  ///
-  /// In en, this message translates to:
-  /// **'Every feature of the app stays free'**
-  String get allFeaturesFree;
-
-  /// No description provided for @storeUnavailable.
-  ///
-  /// In en, this message translates to:
-  /// **'The store is not available right now. Try again later.'**
-  String get storeUnavailable;
-
-  /// No description provided for @buyFor.
-  ///
-  /// In en, this message translates to:
-  /// **'Buy for {price}'**
-  String buyFor(String price);
-
-  /// No description provided for @notForSale.
-  ///
-  /// In en, this message translates to:
-  /// **'Not on sale yet'**
-  String get notForSale;
-
-  /// No description provided for @loadingPrice.
-  ///
-  /// In en, this message translates to:
-  /// **'Loading price…'**
-  String get loadingPrice;
-
-  /// Button offering the bundle of every pack; bundle = its name.
-  ///
-  /// In en, this message translates to:
-  /// **'{bundle}: all packs for {price}'**
-  String buyAllFor(String bundle, String price);
+  /// **'The font of preset “{preset}” is not available, using {sheet}.'**
+  String presetSheetMissing(String preset, String sheet);
 
   /// No description provided for @save.
   ///
@@ -406,23 +307,23 @@ abstract class AppLocalizations {
   /// **'Save'**
   String get save;
 
-  /// No description provided for @presetSaveTooltip.
+  /// No description provided for @savePresetTooltip.
   ///
   /// In en, this message translates to:
   /// **'Save the current font and style as a preset'**
-  String get presetSaveTooltip;
+  String get savePresetTooltip;
 
-  /// No description provided for @presetSaveAsNew.
+  /// No description provided for @saveAsNewPreset.
   ///
   /// In en, this message translates to:
   /// **'Save current as a new preset'**
-  String get presetSaveAsNew;
+  String get saveAsNewPreset;
 
-  /// No description provided for @presetOverwrite.
+  /// No description provided for @overwritePreset.
   ///
   /// In en, this message translates to:
-  /// **'Overwrite with current settings'**
-  String get presetOverwrite;
+  /// **'Overwrite with the current settings'**
+  String get overwritePreset;
 
   /// No description provided for @rename.
   ///
@@ -436,17 +337,17 @@ abstract class AppLocalizations {
   /// **'Delete'**
   String get delete;
 
-  /// No description provided for @presetName.
-  ///
-  /// In en, this message translates to:
-  /// **'Name'**
-  String get presetName;
-
   /// No description provided for @cancel.
   ///
   /// In en, this message translates to:
   /// **'Cancel'**
   String get cancel;
+
+  /// No description provided for @nameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get nameLabel;
 
   /// No description provided for @deletePresetTitle.
   ///
@@ -459,6 +360,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'“{name}” will be deleted. The text in the editor stays.'**
   String deletePresetBody(String name);
+
+  /// No description provided for @restorePurchases.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore purchases'**
+  String get restorePurchases;
+
+  /// No description provided for @purchasesRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchases restored.'**
+  String get purchasesRestored;
+
+  /// No description provided for @purchasesRestoredUnlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchases restored. What you bought is unlocked.'**
+  String get purchasesRestoredUnlocked;
+
+  /// No description provided for @owned.
+  ///
+  /// In en, this message translates to:
+  /// **'Owned'**
+  String get owned;
+
+  /// No description provided for @packsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Every feature of the app is free. Packs add more fonts and presets.'**
+  String get packsIntro;
+
+  /// No description provided for @purchasePending.
+  ///
+  /// In en, this message translates to:
+  /// **'The purchase is waiting for approval. It will unlock by itself.'**
+  String get purchasePending;
+
+  /// No description provided for @purchaseFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The purchase failed. Please try again.'**
+  String get purchaseFailed;
+
+  /// No description provided for @storeUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The store is not available right now. Try again later.'**
+  String get storeUnavailable;
+
+  /// No description provided for @buyFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy for {price}'**
+  String buyFor(String price);
+
+  /// No description provided for @notForSaleYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not for sale yet'**
+  String get notForSaleYet;
+
+  /// No description provided for @allPacksFor.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: all packs for {price}'**
+  String allPacksFor(String name, String price);
 
   /// No description provided for @joinLetters.
   ///
@@ -520,89 +487,143 @@ abstract class AppLocalizations {
   /// **'Kids'**
   String get categoryKids;
 
-  /// Sheet category: letters made of materials (gingerbread, neon, plasticine).
+  /// No description provided for @categoryMaterial.
   ///
   /// In en, this message translates to:
   /// **'Material'**
   String get categoryMaterial;
 
-  /// No description provided for @noEmoji.
-  ///
-  /// In en, this message translates to:
-  /// **'No emoji'**
-  String get noEmoji;
-
-  /// No description provided for @saveAlignedImage.
-  ///
-  /// In en, this message translates to:
-  /// **'Save Aligned Image'**
-  String get saveAlignedImage;
-
-  /// No description provided for @savedPath.
+  /// No description provided for @gridSaved.
   ///
   /// In en, this message translates to:
   /// **'Saved: {path}'**
-  String savedPath(String path);
+  String gridSaved(String path);
 
-  /// No description provided for @errorMessage.
+  /// No description provided for @gridError.
   ///
   /// In en, this message translates to:
   /// **'Error: {error}'**
-  String errorMessage(String error);
+  String gridError(String error);
 
-  /// No description provided for @gridAlignmentFile.
+  /// No description provided for @gridSaveDialogTitle.
   ///
   /// In en, this message translates to:
-  /// **'Grid Alignment — {file}'**
-  String gridAlignmentFile(String file);
+  /// **'Save Aligned Image'**
+  String get gridSaveDialogTitle;
 
-  /// No description provided for @openAnotherImage.
+  /// No description provided for @gridOpenAnother.
   ///
   /// In en, this message translates to:
   /// **'Open Another Image'**
-  String get openAnotherImage;
+  String get gridOpenAnother;
 
-  /// No description provided for @hideGrid.
+  /// No description provided for @gridHide.
   ///
   /// In en, this message translates to:
   /// **'Hide Grid'**
-  String get hideGrid;
+  String get gridHide;
 
-  /// No description provided for @showGrid.
+  /// No description provided for @gridShow.
   ///
   /// In en, this message translates to:
   /// **'Show Grid'**
-  String get showGrid;
+  String get gridShow;
 
-  /// No description provided for @resetGrid.
+  /// No description provided for @gridReset.
   ///
   /// In en, this message translates to:
   /// **'Reset Grid'**
-  String get resetGrid;
+  String get gridReset;
 
-  /// No description provided for @exportAlignedImage.
+  /// No description provided for @gridExport.
   ///
   /// In en, this message translates to:
   /// **'Export Aligned Image'**
-  String get exportAlignedImage;
+  String get gridExport;
 
-  /// No description provided for @openTemplatePhoto.
-  ///
-  /// In en, this message translates to:
-  /// **'Open a photo of your handwriting template'**
-  String get openTemplatePhoto;
-
-  /// No description provided for @openImage.
+  /// No description provided for @gridOpenImage.
   ///
   /// In en, this message translates to:
   /// **'Open Image'**
-  String get openImage;
+  String get gridOpenImage;
 
-  /// No description provided for @gridInstructions.
+  /// No description provided for @gridOpenHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Open a photo of your handwriting template'**
+  String get gridOpenHint;
+
+  /// No description provided for @gridDragHint.
   ///
   /// In en, this message translates to:
   /// **'Drag the 4 corners to align the grid on the photo,\nthen export the perspective-corrected image.'**
-  String get gridInstructions;
+  String get gridDragHint;
+
+  /// No description provided for @sheetCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 font} other{{count} fonts}}'**
+  String sheetCount(int count);
+
+  /// No description provided for @presetCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 preset} other{{count} presets}}'**
+  String presetCount(int count);
+
+  /// No description provided for @emojiCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 emoji} other{{count} emoji}}'**
+  String emojiCount(int count);
+
+  /// No description provided for @presetsList.
+  ///
+  /// In en, this message translates to:
+  /// **'Presets: {names}'**
+  String presetsList(String names);
+
+  /// No description provided for @unlimitedPresets.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited presets of your own'**
+  String get unlimitedPresets;
+
+  /// No description provided for @buyOnceKeepForever.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy once, keep forever, on your other devices too'**
+  String get buyOnceKeepForever;
+
+  /// No description provided for @featuresStayFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Every feature of the app stays free'**
+  String get featuresStayFree;
+
+  /// No description provided for @loadingPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading price…'**
+  String get loadingPrice;
+
+  /// No description provided for @statsToggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Anonymous usage statistics'**
+  String get statsToggle;
+
+  /// No description provided for @statsToggleSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Which screens and features get used, so the app can get better. Never what you type, no account, no identifier.'**
+  String get statsToggleSubtitle;
+
+  /// No description provided for @rateApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate the app'**
+  String get rateApp;
 }
 
 class _AppLocalizationsDelegate

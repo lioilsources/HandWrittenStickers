@@ -1,8 +1,8 @@
 A Handwritten Stickers betűről betűre rakja össze a szövegedet valódi kézzel írt karakterekből, és átlátszó matricaként menti, amelyet bármelyik üzenetküldőben elküldhetsz.
 
-• Több mint száz betűkészlet: egy gyerek valódi kézírása, kézírásos betűtípusok, kalligráfia, plakátbetűk, valamint buborék, gyurma, mézeskalács és neon.
+• 85 betűkészlet: egy gyerek valódi kézírása, kézírásos betűtípusok, kalligráfia, plakátbetűk, valamint buborék, gyurma, mézeskalács és neon.
 • Előbeállítások a térközhöz, sormagassághoz, hullámzó alapvonalhoz, betűmérethez és elforgatáshoz, vagy mentsd el a sajátjaidat.
-• 41 kézzel rajzolt emoji matrica, amely finoman lengedezik; az üzenetet animált GIF-ként exportálhatod.
+• 160+ kézzel rajzolt emoji matrica, amely finoman lengedezik; az üzenetet animált GIF-ként exportálhatod.
 • Exportálás átlátszó PNG-ként, megosztás vagy mentés a Fotókba.
 • Egy rácsos eszköz kiegyenesíti a lefényképezett kézírás-sablont.
 

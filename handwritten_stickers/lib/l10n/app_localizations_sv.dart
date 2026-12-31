@@ -9,10 +9,10 @@ class AppLocalizationsSv extends AppLocalizations {
   AppLocalizationsSv([String locale = 'sv']) : super(locale);
 
   @override
-  String get navTextEditor => 'Textredigerare';
+  String get navEditor => 'Textredigerare';
 
   @override
-  String get navGridAlignment => 'Justera rutnät';
+  String get navGrid => 'Justera rutnät';
 
   @override
   String get editorTitle => 'Handskriven text';
@@ -21,22 +21,22 @@ class AppLocalizationsSv extends AppLocalizations {
   String get packs => 'Paket';
 
   @override
-  String get emojiForMessage => 'Emoji till meddelandet';
+  String get aboutAndLicences => 'Om appen och licenser';
+
+  @override
+  String get emojiTag => 'Emoji till meddelandet';
+
+  @override
+  String get emojiRecent => 'Senaste';
+
+  @override
+  String get noEmoji => 'Ingen emoji';
 
   @override
   String get saveToGallery => 'Spara i galleriet';
 
   @override
   String get share => 'Dela';
-
-  @override
-  String get previewEmpty => 'Skriv något nedan…';
-
-  @override
-  String get textHint => 'Skriv din text här…';
-
-  @override
-  String get advancedSettings => 'Avancerade inställningar';
 
   @override
   String get savedToGallery => 'Sparat i galleriet!';
@@ -48,20 +48,16 @@ class AppLocalizationsSv extends AppLocalizations {
   String get shareFailed => 'Delningen misslyckades';
 
   @override
-  String presetSheetMissing(String preset, String sheet) {
-    return 'Typsnittet i förinställningen ”$preset” är inte tillgängligt, $sheet används.';
-  }
+  String get emptyCanvasHint => 'Skriv något nedan…';
 
   @override
-  String presetDefaultName(String sheet, DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
-    final String dateString = dateDateFormat.format(date);
-
-    return '$sheet – $dateString';
-  }
+  String get textHint => 'Skriv din text här…';
 
   @override
-  String get presetFallbackName => 'Förinställning';
+  String get advancedSettings => 'Avancerade inställningar';
+
+  @override
+  String get presetDefaultName => 'Förinställning';
 
   @override
   String get newPreset => 'Ny förinställning';
@@ -70,39 +66,59 @@ class AppLocalizationsSv extends AppLocalizations {
   String get renamePreset => 'Byt namn på förinställning';
 
   @override
+  String presetSheetMissing(String preset, String sheet) {
+    return 'Typsnittet i förinställningen ”$preset” är inte tillgängligt, $sheet används.';
+  }
+
+  @override
+  String get save => 'Spara';
+
+  @override
+  String get savePresetTooltip =>
+      'Spara aktuellt typsnitt och stil som förinställning';
+
+  @override
+  String get saveAsNewPreset => 'Spara aktuell som ny förinställning';
+
+  @override
+  String get overwritePreset => 'Skriv över med aktuella inställningar';
+
+  @override
+  String get rename => 'Byt namn';
+
+  @override
+  String get delete => 'Radera';
+
+  @override
+  String get cancel => 'Avbryt';
+
+  @override
+  String get nameLabel => 'Namn';
+
+  @override
+  String get deletePresetTitle => 'Radera förinställningen?';
+
+  @override
+  String deletePresetBody(String name) {
+    return '”$name” raderas. Texten i redigeraren finns kvar.';
+  }
+
+  @override
   String get restorePurchases => 'Återställ köp';
 
   @override
   String get purchasesRestored => 'Köpen har återställts.';
 
   @override
-  String get packsIntro =>
-      'Alla appens funktioner är gratis. Paket ger fler typsnitt och förinställningar.';
+  String get purchasesRestoredUnlocked =>
+      'Köpen har återställts. Allt du har köpt är upplåst.';
 
   @override
   String get owned => 'Köpt';
 
   @override
-  String fontCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count typsnitt',
-      one: '$count typsnitt',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String presetCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count förinställningar',
-      one: '$count förinställning',
-    );
-    return '$_temp0';
-  }
+  String get packsIntro =>
+      'Alla appens funktioner är gratis. Paket ger fler typsnitt och förinställningar.';
 
   @override
   String get purchasePending =>
@@ -110,25 +126,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get purchaseFailed => 'Köpet misslyckades. Försök igen.';
-
-  @override
-  String get purchasesRestoredUnlocked =>
-      'Köpen har återställts. Allt du har köpt är upplåst.';
-
-  @override
-  String paywallPresets(String names) {
-    return 'Förinställningar: $names';
-  }
-
-  @override
-  String get unlimitedPresets => 'Obegränsat med egna förinställningar';
-
-  @override
-  String get buyOnce =>
-      'Köp en gång, behåll för alltid, även på dina andra enheter';
-
-  @override
-  String get allFeaturesFree => 'Alla appens funktioner förblir gratis';
 
   @override
   String get storeUnavailable =>
@@ -140,47 +137,11 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
-  String get notForSale => 'Inte till salu än';
+  String get notForSaleYet => 'Inte till salu än';
 
   @override
-  String get loadingPrice => 'Hämtar pris…';
-
-  @override
-  String buyAllFor(String bundle, String price) {
-    return '$bundle: alla paket för $price';
-  }
-
-  @override
-  String get save => 'Spara';
-
-  @override
-  String get presetSaveTooltip =>
-      'Spara aktuellt typsnitt och stil som förinställning';
-
-  @override
-  String get presetSaveAsNew => 'Spara aktuell som ny förinställning';
-
-  @override
-  String get presetOverwrite => 'Skriv över med aktuella inställningar';
-
-  @override
-  String get rename => 'Byt namn';
-
-  @override
-  String get delete => 'Radera';
-
-  @override
-  String get presetName => 'Namn';
-
-  @override
-  String get cancel => 'Avbryt';
-
-  @override
-  String get deletePresetTitle => 'Radera förinställningen?';
-
-  @override
-  String deletePresetBody(String name) {
-    return '”$name” raderas. Texten i redigeraren finns kvar.';
+  String allPacksFor(String name, String price) {
+    return '$name: alla paket för $price';
   }
 
   @override
@@ -217,48 +178,101 @@ class AppLocalizationsSv extends AppLocalizations {
   String get categoryMaterial => 'Material';
 
   @override
-  String get noEmoji => 'Ingen emoji';
-
-  @override
-  String get saveAlignedImage => 'Spara justerad bild';
-
-  @override
-  String savedPath(String path) {
+  String gridSaved(String path) {
     return 'Sparad: $path';
   }
 
   @override
-  String errorMessage(String error) {
+  String gridError(String error) {
     return 'Fel: $error';
   }
 
   @override
-  String gridAlignmentFile(String file) {
-    return 'Justera rutnät — $file';
+  String get gridSaveDialogTitle => 'Spara justerad bild';
+
+  @override
+  String get gridOpenAnother => 'Öppna en annan bild';
+
+  @override
+  String get gridHide => 'Dölj rutnät';
+
+  @override
+  String get gridShow => 'Visa rutnät';
+
+  @override
+  String get gridReset => 'Återställ rutnät';
+
+  @override
+  String get gridExport => 'Exportera justerad bild';
+
+  @override
+  String get gridOpenImage => 'Öppna bild';
+
+  @override
+  String get gridOpenHint => 'Öppna ett foto av din ifyllda mall';
+
+  @override
+  String get gridDragHint =>
+      'Dra de 4 hörnen så att rutnätet passar på fotot\noch exportera sedan bilden med korrigerat perspektiv.';
+
+  @override
+  String sheetCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count typsnitt',
+      one: '$count typsnitt',
+    );
+    return '$_temp0';
   }
 
   @override
-  String get openAnotherImage => 'Öppna en annan bild';
+  String presetCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count förinställningar',
+      one: '$count förinställning',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get hideGrid => 'Dölj rutnät';
+  String emojiCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count emojier',
+      one: '$count emoji',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get showGrid => 'Visa rutnät';
+  String presetsList(String names) {
+    return 'Förinställningar: $names';
+  }
 
   @override
-  String get resetGrid => 'Återställ rutnät';
+  String get unlimitedPresets => 'Obegränsat med egna förinställningar';
 
   @override
-  String get exportAlignedImage => 'Exportera justerad bild';
+  String get buyOnceKeepForever =>
+      'Köp en gång, behåll för alltid, även på dina andra enheter';
 
   @override
-  String get openTemplatePhoto => 'Öppna ett foto av din ifyllda mall';
+  String get featuresStayFree => 'Alla appens funktioner förblir gratis';
 
   @override
-  String get openImage => 'Öppna bild';
+  String get loadingPrice => 'Hämtar pris…';
 
   @override
-  String get gridInstructions =>
-      'Dra de 4 hörnen så att rutnätet passar på fotot\noch exportera sedan bilden med korrigerat perspektiv.';
+  String get statsToggle => 'Anonym användningsstatistik';
+
+  @override
+  String get statsToggleSubtitle =>
+      'Vilka skärmar och funktioner som används, så att appen kan bli bättre. Aldrig det du skriver, inget konto och ingen identifierare.';
+
+  @override
+  String get rateApp => 'Betygsätt appen';
 }

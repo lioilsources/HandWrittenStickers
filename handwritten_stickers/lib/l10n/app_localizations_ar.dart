@@ -9,10 +9,10 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
-  String get navTextEditor => 'محرر النص';
+  String get navEditor => 'محرر النص';
 
   @override
-  String get navGridAlignment => 'محاذاة الشبكة';
+  String get navGrid => 'محاذاة الشبكة';
 
   @override
   String get editorTitle => 'نص بخط اليد';
@@ -21,22 +21,22 @@ class AppLocalizationsAr extends AppLocalizations {
   String get packs => 'الحزم';
 
   @override
-  String get emojiForMessage => 'إيموجي للرسالة';
+  String get aboutAndLicences => 'حول التطبيق والتراخيص';
+
+  @override
+  String get emojiTag => 'إيموجي للرسالة';
+
+  @override
+  String get emojiRecent => 'الأحدث';
+
+  @override
+  String get noEmoji => 'بدون إيموجي';
 
   @override
   String get saveToGallery => 'حفظ في المعرض';
 
   @override
   String get share => 'مشاركة';
-
-  @override
-  String get previewEmpty => 'اكتب شيئًا في الأسفل…';
-
-  @override
-  String get textHint => 'اكتب نصك هنا…';
-
-  @override
-  String get advancedSettings => 'إعدادات متقدمة';
 
   @override
   String get savedToGallery => 'تم الحفظ في المعرض!';
@@ -48,20 +48,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shareFailed => 'تعذّرت المشاركة';
 
   @override
-  String presetSheetMissing(String preset, String sheet) {
-    return 'خط الإعداد المسبق «$preset» غير متاح، تم استخدام $sheet.';
-  }
+  String get emptyCanvasHint => 'اكتب شيئًا في الأسفل…';
 
   @override
-  String presetDefaultName(String sheet, DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
-    final String dateString = dateDateFormat.format(date);
-
-    return '$sheet – $dateString';
-  }
+  String get textHint => 'اكتب نصك هنا…';
 
   @override
-  String get presetFallbackName => 'إعداد مسبق';
+  String get advancedSettings => 'إعدادات متقدمة';
+
+  @override
+  String get presetDefaultName => 'إعداد مسبق';
 
   @override
   String get newPreset => 'إعداد مسبق جديد';
@@ -70,47 +66,58 @@ class AppLocalizationsAr extends AppLocalizations {
   String get renamePreset => 'إعادة تسمية الإعداد المسبق';
 
   @override
+  String presetSheetMissing(String preset, String sheet) {
+    return 'خط الإعداد المسبق «$preset» غير متاح، تم استخدام $sheet.';
+  }
+
+  @override
+  String get save => 'حفظ';
+
+  @override
+  String get savePresetTooltip => 'حفظ الخط والنمط الحاليين كإعداد مسبق';
+
+  @override
+  String get saveAsNewPreset => 'حفظ الحالي كإعداد مسبق جديد';
+
+  @override
+  String get overwritePreset => 'استبدال بالإعدادات الحالية';
+
+  @override
+  String get rename => 'إعادة تسمية';
+
+  @override
+  String get delete => 'حذف';
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get nameLabel => 'الاسم';
+
+  @override
+  String get deletePresetTitle => 'حذف الإعداد المسبق؟';
+
+  @override
+  String deletePresetBody(String name) {
+    return 'سيُحذف «$name». يبقى النص في المحرر.';
+  }
+
+  @override
   String get restorePurchases => 'استعادة المشتريات';
 
   @override
   String get purchasesRestored => 'تمت استعادة المشتريات.';
 
   @override
-  String get packsIntro =>
-      'كل ميزات التطبيق مجانية. تضيف الحزم مزيدًا من الخطوط والإعدادات المسبقة.';
+  String get purchasesRestoredUnlocked =>
+      'تمت استعادة المشتريات. كل ما اشتريته أصبح مفتوحًا.';
 
   @override
   String get owned => 'تم الشراء';
 
   @override
-  String fontCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count خط',
-      many: '$count خطًا',
-      few: '$count خطوط',
-      two: 'خطّان',
-      one: 'خط واحد',
-      zero: 'لا خطوط',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String presetCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count إعداد مسبق',
-      many: '$count إعدادًا مسبقًا',
-      few: '$count إعدادات مسبقة',
-      two: 'إعدادان مسبقان',
-      one: 'إعداد مسبق واحد',
-      zero: 'لا إعدادات مسبقة',
-    );
-    return '$_temp0';
-  }
+  String get packsIntro =>
+      'كل ميزات التطبيق مجانية. تضيف الحزم مزيدًا من الخطوط والإعدادات المسبقة.';
 
   @override
   String get purchasePending =>
@@ -118,25 +125,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get purchaseFailed => 'فشلت عملية الشراء. حاول مرة أخرى.';
-
-  @override
-  String get purchasesRestoredUnlocked =>
-      'تمت استعادة المشتريات. كل ما اشتريته أصبح مفتوحًا.';
-
-  @override
-  String paywallPresets(String names) {
-    return 'الإعدادات المسبقة: $names';
-  }
-
-  @override
-  String get unlimitedPresets => 'إعدادات مسبقة خاصة بك بلا حدود';
-
-  @override
-  String get buyOnce =>
-      'اشترِ مرة واحدة واحتفظ به للأبد، وعلى أجهزتك الأخرى أيضًا';
-
-  @override
-  String get allFeaturesFree => 'تبقى كل ميزات التطبيق مجانية';
 
   @override
   String get storeUnavailable => 'المتجر غير متاح الآن. حاول لاحقًا.';
@@ -147,46 +135,11 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get notForSale => 'غير معروض للبيع بعد';
+  String get notForSaleYet => 'غير معروض للبيع بعد';
 
   @override
-  String get loadingPrice => 'جارٍ تحميل السعر…';
-
-  @override
-  String buyAllFor(String bundle, String price) {
-    return '$bundle: كل الحزم مقابل $price';
-  }
-
-  @override
-  String get save => 'حفظ';
-
-  @override
-  String get presetSaveTooltip => 'حفظ الخط والنمط الحاليين كإعداد مسبق';
-
-  @override
-  String get presetSaveAsNew => 'حفظ الحالي كإعداد مسبق جديد';
-
-  @override
-  String get presetOverwrite => 'استبدال بالإعدادات الحالية';
-
-  @override
-  String get rename => 'إعادة تسمية';
-
-  @override
-  String get delete => 'حذف';
-
-  @override
-  String get presetName => 'الاسم';
-
-  @override
-  String get cancel => 'إلغاء';
-
-  @override
-  String get deletePresetTitle => 'حذف الإعداد المسبق؟';
-
-  @override
-  String deletePresetBody(String name) {
-    return 'سيُحذف «$name». يبقى النص في المحرر.';
+  String allPacksFor(String name, String price) {
+    return '$name: كل الحزم مقابل $price';
   }
 
   @override
@@ -223,48 +176,113 @@ class AppLocalizationsAr extends AppLocalizations {
   String get categoryMaterial => 'خامات';
 
   @override
-  String get noEmoji => 'بدون إيموجي';
-
-  @override
-  String get saveAlignedImage => 'حفظ الصورة المحاذاة';
-
-  @override
-  String savedPath(String path) {
+  String gridSaved(String path) {
     return 'تم الحفظ: $path';
   }
 
   @override
-  String errorMessage(String error) {
+  String gridError(String error) {
     return 'خطأ: $error';
   }
 
   @override
-  String gridAlignmentFile(String file) {
-    return 'محاذاة الشبكة — $file';
+  String get gridSaveDialogTitle => 'حفظ الصورة المحاذاة';
+
+  @override
+  String get gridOpenAnother => 'فتح صورة أخرى';
+
+  @override
+  String get gridHide => 'إخفاء الشبكة';
+
+  @override
+  String get gridShow => 'إظهار الشبكة';
+
+  @override
+  String get gridReset => 'إعادة ضبط الشبكة';
+
+  @override
+  String get gridExport => 'تصدير الصورة المحاذاة';
+
+  @override
+  String get gridOpenImage => 'فتح صورة';
+
+  @override
+  String get gridOpenHint => 'افتح صورة القالب الذي ملأته بخط يدك';
+
+  @override
+  String get gridDragHint =>
+      'اسحب الزوايا الأربع لتنطبق الشبكة على الصورة،\nثم صدّر الصورة بعد تصحيح المنظور.';
+
+  @override
+  String sheetCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count خط',
+      many: '$count خطًا',
+      few: '$count خطوط',
+      two: 'خطّان',
+      one: 'خط واحد',
+      zero: 'لا خطوط',
+    );
+    return '$_temp0';
   }
 
   @override
-  String get openAnotherImage => 'فتح صورة أخرى';
+  String presetCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count إعداد مسبق',
+      many: '$count إعدادًا مسبقًا',
+      few: '$count إعدادات مسبقة',
+      two: 'إعدادان مسبقان',
+      one: 'إعداد مسبق واحد',
+      zero: 'لا إعدادات مسبقة',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get hideGrid => 'إخفاء الشبكة';
+  String emojiCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count إيموجي',
+      many: '$count إيموجي',
+      few: '$count إيموجي',
+      two: 'إيموجيان',
+      one: 'إيموجي واحد',
+      zero: 'لا إيموجي',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get showGrid => 'إظهار الشبكة';
+  String presetsList(String names) {
+    return 'الإعدادات المسبقة: $names';
+  }
 
   @override
-  String get resetGrid => 'إعادة ضبط الشبكة';
+  String get unlimitedPresets => 'إعدادات مسبقة خاصة بك بلا حدود';
 
   @override
-  String get exportAlignedImage => 'تصدير الصورة المحاذاة';
+  String get buyOnceKeepForever =>
+      'اشترِ مرة واحدة واحتفظ به للأبد، وعلى أجهزتك الأخرى أيضًا';
 
   @override
-  String get openTemplatePhoto => 'افتح صورة القالب الذي ملأته بخط يدك';
+  String get featuresStayFree => 'تبقى كل ميزات التطبيق مجانية';
 
   @override
-  String get openImage => 'فتح صورة';
+  String get loadingPrice => 'جارٍ تحميل السعر…';
 
   @override
-  String get gridInstructions =>
-      'اسحب الزوايا الأربع لتنطبق الشبكة على الصورة،\nثم صدّر الصورة بعد تصحيح المنظور.';
+  String get statsToggle => 'إحصاءات استخدام مجهولة';
+
+  @override
+  String get statsToggleSubtitle =>
+      'أي الشاشات والميزات تُستخدم، لكي يتحسّن التطبيق. لا نجمع أبدًا ما تكتبه، ولا حسابًا، ولا معرّفًا.';
+
+  @override
+  String get rateApp => 'قيّم التطبيق';
 }

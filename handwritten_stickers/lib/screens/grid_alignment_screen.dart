@@ -4,9 +4,9 @@ import 'dart:ui' as ui;
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 
+import '../l10n/l10n.dart';
 import '../services/perspective_transformer.dart';
 import '../widgets/grid_painter.dart';
-import '../l10n/app_localizations.dart';
 
 /// Interactive screen for aligning a grid overlay on a photo of the
 /// handwriting template, then exporting a perspective-corrected image.
@@ -58,13 +58,10 @@ class _GridAlignmentScreenState extends State<GridAlignmentScreen> {
   }
 
   Future<void> _pickImage() async {
-    final result = await FilePicker.platform.pickFiles(
-      type: FileType.image,
-      allowMultiple: false,
-    );
-    if (result == null || result.files.single.path == null) return;
+    final picked = await FilePicker.pickFile(type: FileType.image);
+    if (picked == null || picked.path == null) return;
 
-    final path = result.files.single.path!;
+    final path = picked.path!;
     final bytes = await File(path).readAsBytes();
     final codec = await ui.instantiateImageCodec(bytes);
     final frame = await codec.getNextFrame();
@@ -78,7 +75,7 @@ class _GridAlignmentScreenState extends State<GridAlignmentScreen> {
 
   Future<void> _exportAligned() async {
     if (_image == null || _corners.length != 4) return;
-    final l = AppLocalizations.of(context);
+    final l10n = context.l10n;
 
     setState(() => _isProcessing = true);
 
@@ -93,32 +90,23 @@ class _GridAlignmentScreenState extends State<GridAlignmentScreen> {
           : 'aligned';
       final fileName = '${baseName}_aligned.png';
 
-      final savePath = await FilePicker.platform.saveFile(
-        dialogTitle: l.saveAlignedImage,
+      final saved = await FilePicker.saveFile(
+        dialogTitle: l10n.gridSaveDialogTitle,
         fileName: fileName,
-        type: FileType.custom,
-        allowedExtensions: ['png'],
+        mimeType: 'image/png',
         bytes: pngBytes,
       );
 
-      if (savePath != null && mounted) {
-        final file = File(
-          savePath.endsWith('.png') ? savePath : '$savePath.png',
+      if (saved != null && mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(l10n.gridSaved(saved.toFilePath()))),
         );
-        if (!await file.exists()) {
-          await file.writeAsBytes(pngBytes);
-        }
-        if (mounted) {
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(SnackBar(content: Text(l.savedPath(file.path))));
-        }
       }
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(l.errorMessage('$e')),
+            content: Text(l10n.gridError('$e')),
             backgroundColor: Colors.red,
           ),
         );
@@ -187,30 +175,30 @@ class _GridAlignmentScreenState extends State<GridAlignmentScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
+    final l10n = context.l10n;
     return Scaffold(
       appBar: AppBar(
         title: Text(
           _imagePath != null
-              ? l.gridAlignmentFile(_imagePath!.split('/').last)
-              : l.navGridAlignment,
+              ? '${l10n.navGrid} \u2014 ${_imagePath!.split('/').last}'
+              : l10n.navGrid,
         ),
         actions: [
           if (_image != null) ...[
             IconButton(
               icon: const Icon(Icons.folder_open),
               onPressed: _pickImage,
-              tooltip: l.openAnotherImage,
+              tooltip: l10n.gridOpenAnother,
             ),
             IconButton(
               icon: Icon(_showGrid ? Icons.grid_on : Icons.grid_off),
               onPressed: () => setState(() => _showGrid = !_showGrid),
-              tooltip: _showGrid ? l.hideGrid : l.showGrid,
+              tooltip: _showGrid ? l10n.gridHide : l10n.gridShow,
             ),
             IconButton(
               icon: const Icon(Icons.refresh),
               onPressed: () => setState(() => _initCorners()),
-              tooltip: l.resetGrid,
+              tooltip: l10n.gridReset,
             ),
             const SizedBox(width: 8),
             IconButton(
@@ -222,7 +210,7 @@ class _GridAlignmentScreenState extends State<GridAlignmentScreen> {
                     )
                   : const Icon(Icons.check_circle),
               onPressed: _isProcessing ? null : _exportAligned,
-              tooltip: l.exportAlignedImage,
+              tooltip: l10n.gridExport,
             ),
           ],
         ],
@@ -232,7 +220,7 @@ class _GridAlignmentScreenState extends State<GridAlignmentScreen> {
   }
 
   Widget _buildEmptyState() {
-    final l = AppLocalizations.of(context);
+    final l10n = context.l10n;
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -244,18 +232,18 @@ class _GridAlignmentScreenState extends State<GridAlignmentScreen> {
           ),
           const SizedBox(height: 16),
           Text(
-            l.openTemplatePhoto,
+            l10n.gridOpenHint,
             style: TextStyle(color: Colors.grey.shade600, fontSize: 16),
           ),
           const SizedBox(height: 24),
           FilledButton.icon(
             onPressed: _pickImage,
             icon: const Icon(Icons.folder_open),
-            label: Text(l.openImage),
+            label: Text(l10n.gridOpenImage),
           ),
           const SizedBox(height: 12),
           Text(
-            l.gridInstructions,
+            l10n.gridDragHint,
             textAlign: TextAlign.center,
             style: TextStyle(color: Colors.grey.shade500, fontSize: 13),
           ),
