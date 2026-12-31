@@ -39,7 +39,7 @@ Data flow: `GlyphSheetIndex` → `GlyphLoader` → `GlyphRenderer.layoutText()` 
 - Uppercase glyphs are stored as `cap_A.png` so names stay unique on case-insensitive volumes (every iOS build); `CharToFilename` adds the prefix, `glyph_sheets_test.dart` guards it.
 - `fontset`, `extract` and `assemble` normalise the capital H to 0.70 em (`-cap-ratio`); the renderer scales by `cellHeightPx`, not by `emHeight`.
 - Manifest v3 writes a single variant as a plain string, so v2 readers keep working.
-- `paintGlyphs` (`glyph_painter.dart`) is the one place glyphs and joins are drawn, for preview and export alike.
+- `paintGlyphs` (`handwritten_stickers/lib/services/glyph_painter.dart`) is the one place glyphs and joins are drawn, for preview and export alike.
 - Content packs: all features free except saving presets; everything else paid is content. No `pack` = free (`packs_test.dart` pins the free sheet list).
 - Anonymous statistics (`ol1n_telemetry`): the event dictionary is `lib/telemetry/telemetry_dictionary.dart` = `docs/telemetry.md`, kept in step by `test/telemetry_test.dart`; details in `docs/architecture.md`.
 - Privacy manifests (`ios/` and `macos/Runner/PrivacyInfo.xcprivacy`), `store/privacy-answers.md` and the policy in `site/` change together with any new telemetry event or property.
